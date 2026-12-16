@@ -1,5 +1,7 @@
 package io.github.tah00r.breaknet.fault;
 
+import io.github.tah00r.breaknet.fault.corruption.CorruptionMode;
+
 public record FaultConfig(
         boolean enabled,
         long latencyMs,
@@ -10,8 +12,21 @@ public record FaultConfig(
         long downloadBytesPerSecond,
         double corruptionRate,
         double disconnectRate,
-        boolean blackout
+        boolean blackout,
+        CorruptionMode corruptionMode
 ) {
+    public FaultConfig(boolean enabled, long latencyMs, long jitterMs, double failureRate,
+                       int failureStatus, long uploadBytesPerSecond, long downloadBytesPerSecond,
+                       double corruptionRate, double disconnectRate, boolean blackout) {
+        this(enabled, latencyMs, jitterMs, failureRate, failureStatus, uploadBytesPerSecond,
+                downloadBytesPerSecond, corruptionRate, disconnectRate, blackout, null);
+    }
+
+    public FaultConfig withMode(CorruptionMode mode) {
+        return new FaultConfig(enabled, latencyMs, jitterMs, failureRate, failureStatus,
+                uploadBytesPerSecond, downloadBytesPerSecond, corruptionRate, disconnectRate, blackout, mode);
+    }
+
 
     public FaultConfig {
         if (latencyMs < 0 || latencyMs > 60_000) {
@@ -96,7 +111,7 @@ public record FaultConfig(
                 downloadBytesPerSecond,
                 corruptionRate,
                 disconnectRate,
-                blackout
+                blackout, corruptionMode
         );
     }
 
@@ -114,7 +129,7 @@ public record FaultConfig(
                 downloadBytesPerSecond,
                 corruptionRate,
                 disconnectRate,
-                blackout
+                blackout, corruptionMode
         );
     }
 
@@ -132,7 +147,7 @@ public record FaultConfig(
                 downloadBytesPerSecond,
                 corruptionRate,
                 disconnectRate,
-                blackout
+                blackout, corruptionMode
         );
     }
 
@@ -150,7 +165,7 @@ public record FaultConfig(
                 download,
                 corruptionRate,
                 disconnectRate,
-                blackout
+                blackout, corruptionMode
         );
     }
 
@@ -165,7 +180,7 @@ public record FaultConfig(
                 downloadBytesPerSecond,
                 rate,
                 disconnectRate,
-                blackout
+                blackout, corruptionMode
         );
     }
 
@@ -180,7 +195,7 @@ public record FaultConfig(
                 downloadBytesPerSecond,
                 corruptionRate,
                 rate,
-                blackout
+                blackout, corruptionMode
         );
     }
 
@@ -195,7 +210,7 @@ public record FaultConfig(
                 downloadBytesPerSecond,
                 corruptionRate,
                 disconnectRate,
-                value
+                value, corruptionMode
         );
     }
 }

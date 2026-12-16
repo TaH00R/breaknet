@@ -7,6 +7,7 @@ import io.github.tah00r.breaknet.fault.FaultConfigStore;
 import io.github.tah00r.breaknet.fault.FaultEngine;
 import io.github.tah00r.breaknet.fault.FaultPreset;
 import io.github.tah00r.breaknet.fault.corruption.CorruptionMode;
+import io.github.tah00r.breaknet.management.ManagementServer;
 import io.github.tah00r.breaknet.metrics.MetricsReporter;
 import io.github.tah00r.breaknet.proxy.ReverseProxy;
 import io.github.tah00r.breaknet.scenario.Scenario;
@@ -33,87 +34,85 @@ public final class ProxyCommand implements Callable<Integer> {
             description = "Upstream HTTP server URL")
     private URI target;
 
-    @Option(names = {"-p", "--port"}, defaultValue = "9090",
-            description = "Local listening port")
+    @Option(names = {"-p", "--port"}, defaultValue = "9090")
     private int port;
 
-    @Option(names = "--host", defaultValue = "127.0.0.1",
-            description = "Local listening address")
+    @Option(names = "--host", defaultValue = "127.0.0.1")
     private String host;
 
-    @Option(names = "--connect-timeout", defaultValue = "5",
-            description = "Connection timeout in seconds")
+    @Option(names = "--connect-timeout", defaultValue = "5")
     private long connectTimeout;
 
-    @Option(names = "--request-timeout", defaultValue = "30",
-            description = "Upstream request timeout in seconds")
+    @Option(names = "--request-timeout", defaultValue = "30")
     private long requestTimeout;
 
-    @Option(names = "--max-concurrent", defaultValue = "1024",
-            description = "Maximum active proxied requests")
+    @Option(names = "--max-concurrent", defaultValue = "1024")
     private int maxConcurrentRequests;
 
-    @Option(names = "--latency",
-            description = "Artificial latency in milliseconds")
+    @Option(names = "--latency", description = "Latency in milliseconds")
     private Long latency;
 
-    @Option(names = "--jitter",
-            description = "Latency variation in milliseconds")
+    @Option(names = "--jitter", description = "Jitter in milliseconds")
     private Long jitter;
 
-    @Option(names = "--seed",
-            description = "Random seed for fault experiments")
+    @Option(names = "--seed")
     private Long seed;
 
     @Option(names = "--preset",
             description = "Network preset: ${COMPLETION-CANDIDATES}")
     private FaultPreset preset;
 
-    @Option(names = "--failure-rate",
-            description = "HTTP failure probability between 0 and 1")
+    @Option(names = "--failure-rate")
     private Double failureRate;
 
-    @Option(names = "--failure-status",
-            description = "Injected HTTP error status")
+    @Option(names = "--failure-status")
     private Integer failureStatus;
 
-    @Option(names = "--disconnect-rate",
-            description = "Response drop probability between 0 and 1")
+    @Option(names = "--disconnect-rate")
     private Double disconnectRate;
 
-    @Option(names = "--blackout",
-            description = "Reject all requests with HTTP 503")
+    @Option(names = "--blackout")
     private boolean blackout;
 
     @Option(names = "--upload-limit",
-            description = "Upload limit in KiB/s; 0 means unlimited")
+            description = "Upload limit in KiB/s")
     private Long uploadLimit;
 
     @Option(names = "--download-limit",
-            description = "Download limit in KiB/s; 0 means unlimited")
+            description = "Download limit in KiB/s")
     private Long downloadLimit;
 
-    @Option(names = "--corruption-rate",
-            description = "Response corruption probability between 0 and 1")
+    @Option(names = "--corruption-rate")
     private Double corruptionRate;
 
-    @Option(names = "--corruption-mode", defaultValue = "RANDOM",
-            description = "Corruption mode: ${COMPLETION-CANDIDATES}")
+    @Option(names = "--corruption-mode", defaultValue = "RANDOM")
     private CorruptionMode corruptionMode;
 
-    @Option(names = "--metrics-interval", defaultValue = "0",
-            description = "Console metrics interval in seconds; 0 disables reporting")
+    @Option(names = "--metrics-interval", defaultValue = "0")
     private long metricsInterval;
 
-    @Option(names = "--scenario",
-            description = "Path to a YAML scenario file")
+    @Option(names = "--scenario")
     private Path scenarioPath;
+
+    @Option(names = "--dashboard",
+            description = "Enable the local management dashboard")
+    private boolean dashboard;
+
+    @Option(names = "--management-port", defaultValue = "9091",
+            description = "Local management server port")
+    private int managementPort;
 
     @Override
     public Integer call() throws Exception {
         if (metricsInterval < 0) {
             throw new IllegalArgumentException(
                     "Metrics interval cannot be negative"
+            );
+        }
+
+        if (managementPort < 0 || managementPort > 65535) {
+            throw new IllegalArgumentException(
+                    "Invalid management port"
             );
         }
 
@@ -132,28 +131,43 @@ public final class ProxyCommand implements Callable<Integer> {
                 ? null
                 : new ScenarioLoader().load(scenarioPath);
 
-        FaultConfigStore faultStore =
-                new FaultConfigStore(faults);
-
-        FaultEngine faultEngine =
-                new FaultEngine(seed, corruptionMode);
+        FaultConfigStore store = new FaultConfigStore(faults);
+        FaultEngine engine = new FaultEngine(seed, corruptionMode);
 
         CountDownLatch shutdown = new CountDownLatch(1);
 
         try (
-                ReverseProxy proxy = new ReverseProxy(
-                        config, faultStore, faultEngine
-                );
+                ReverseProxy proxy =
+                        new ReverseProxy(config, store, engine);
 
                 ScenarioRunner runner =
-                        new ScenarioRunner(faultStore)
+                        new ScenarioRunner(store);
+
+                ManagementServer management = dashboard
+                        ? new ManagementServer(
+                                managementPort,
+                                store,
+                                proxy.metrics(),
+                                runner, config.host() + ":" + proxy.port(), config.target().toString(),
+                                corruptionMode.name()
+                        )
+                        : null
         ) {
             Thread hook = new Thread(() -> {
                 try {
-                    runner.close();
-                    proxy.close();
+                    if (management != null) {
+                        management.close();
+                    }
                 } finally {
-                    shutdown.countDown();
+                    try {
+                        runner.close();
+                    } finally {
+                        try {
+                            proxy.close();
+                        } finally {
+                            shutdown.countDown();
+                        }
+                    }
                 }
             }, "breaknet-shutdown");
 
@@ -166,18 +180,21 @@ public final class ProxyCommand implements Callable<Integer> {
 
                 proxy.start();
 
+                if (management != null) {
+                    management.start();
+                }
+
                 printStartup(
                         config,
-                        faultStore.snapshot(),
+                        store.snapshot(),
                         proxy.port(),
+                        management,
                         scenario
                 );
 
-                try (MetricsReporter reporter =
-                             new MetricsReporter(
-                                     proxy.metrics(),
-                                     metricsInterval
-                             )) {
+                try (var reporter = new MetricsReporter(
+                        proxy.metrics(), metricsInterval
+                )) {
                     shutdown.await();
                 }
 
@@ -185,8 +202,7 @@ public final class ProxyCommand implements Callable<Integer> {
 
             } finally {
                 try {
-                    Runtime.getRuntime()
-                            .removeShutdownHook(hook);
+                    Runtime.getRuntime().removeShutdownHook(hook);
                 } catch (IllegalStateException ignored) {
                 }
             }
@@ -254,8 +270,7 @@ public final class ProxyCommand implements Callable<Integer> {
             return Math.multiplyExact(kibibytes, 1024L);
         } catch (ArithmeticException exception) {
             throw new IllegalArgumentException(
-                    "Bandwidth limit is too large",
-                    exception
+                    "Bandwidth limit is too large", exception
             );
         }
     }
@@ -263,16 +278,14 @@ public final class ProxyCommand implements Callable<Integer> {
     private String formatBandwidth(long bytesPerSecond) {
         return bytesPerSecond == 0
                 ? "Unlimited"
-                : String.format(
-                        "%.2f KiB/s",
-                        bytesPerSecond / 1024.0
-                );
+                : String.format("%.2f KiB/s", bytesPerSecond / 1024.0);
     }
 
     private void printStartup(
             ProxyConfig config,
             FaultConfig faults,
             int actualPort,
+            ManagementServer management,
             Scenario scenario
     ) {
         System.out.println();
@@ -296,25 +309,23 @@ public final class ProxyCommand implements Callable<Integer> {
         System.out.println("========== FAULTS ==========");
 
         System.out.printf("Mode        : %s%n",
-                scenario != null
-                        ? "SCENARIO"
+                scenario != null ? "SCENARIO"
                         : faults.hasActiveFaults()
-                                ? "FAULT INJECTION"
-                                : "PASSTHROUGH");
+                        ? "FAULT INJECTION" : "PASSTHROUGH");
 
         System.out.printf("Preset      : %s%n",
-                scenario != null
-                        ? "SCENARIO CONTROLLED"
+                scenario != null ? "SCENARIO CONTROLLED"
                         : preset == null ? "CUSTOM" : preset.name());
 
         System.out.printf("Latency     : %d ms%n", faults.latencyMs());
         System.out.printf("Jitter      : +/- %d ms%n", faults.jitterMs());
-        System.out.printf("Failure     : %.1f%%%n", faults.failureRate() * 100);
+        System.out.printf("Failure     : %.1f%%%n",
+                faults.failureRate() * 100);
         System.out.printf("HTTP status : %d%n", faults.failureStatus());
-        System.out.printf("Disconnect  : %.1f%%%n", faults.disconnectRate() * 100);
+        System.out.printf("Disconnect  : %.1f%%%n",
+                faults.disconnectRate() * 100);
         System.out.printf("Blackout    : %s%n",
                 faults.blackout() ? "ON" : "OFF");
-
         System.out.printf("Upload      : %s%n",
                 formatBandwidth(faults.uploadBytesPerSecond()));
         System.out.printf("Download    : %s%n",
@@ -328,7 +339,6 @@ public final class ProxyCommand implements Callable<Integer> {
         if (scenario != null) {
             System.out.println();
             System.out.println("========== SCENARIO ==========");
-
             System.out.printf("Name        : %s%n", scenario.name());
             System.out.printf("Steps       : %d%n", scenario.steps().size());
             System.out.printf("Duration    : %d ms%n",
@@ -339,26 +349,31 @@ public final class ProxyCommand implements Callable<Integer> {
             for (int i = 0; i < scenario.steps().size(); i++) {
                 var step = scenario.steps().get(i);
 
-                System.out.printf(
-                        "  %02d. %-24s %d ms%n",
-                        i + 1,
-                        step.name(),
-                        step.duration().toMillis()
-                );
+                System.out.printf("  %02d. %-24s %d ms%n",
+                        i + 1, step.name(), step.duration().toMillis());
             }
         }
 
         System.out.println();
         System.out.println("========== METRICS ==========");
-
         System.out.println("Collection  : ON");
         System.out.println("History     : 4096 events");
         System.out.println("Rate window : 10 s");
-
         System.out.printf("Reporting   : %s%n",
-                metricsInterval == 0
-                        ? "OFF"
+                metricsInterval == 0 ? "OFF"
                         : "Every " + metricsInterval + " s");
+
+        System.out.println();
+        System.out.println("========== MANAGEMENT ==========");
+
+        if (management == null) {
+            System.out.println("Dashboard   : OFF");
+        } else {
+            System.out.printf("Dashboard   : http://127.0.0.1:%d%n",
+                    management.port());
+            System.out.println("Telemetry   : SSE");
+            System.out.println("Access      : LOCAL ONLY");
+        }
 
         System.out.println();
         System.out.println("Press Ctrl+C to stop.");

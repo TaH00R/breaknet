@@ -1,0 +1,4559 @@
+[
+  {
+    "state": "COMPLETED",
+    "config": {
+      "profile": "UNSTABLE_WIFI",
+      "seconds": 2,
+      "count": 20,
+      "concurrency": 4,
+      "payloadBytes": 2048,
+      "seed": 42,
+      "retries": 2,
+      "backoffMs": 50,
+      "maxBackoffMs": 500,
+      "timeoutMs": 400,
+      "deadlineMs": 1500,
+      "threshold": 3,
+      "cooldownMs": 400,
+      "fallback": true,
+      "serviceDelayMs": 0,
+      "serviceFailurePercent": 0
+    },
+    "elapsedMs": 2049,
+    "naive": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 17,
+      "failures": 3,
+      "fallbacks": 0,
+      "retries": 0,
+      "requests": 20,
+      "successRate": 85.0,
+      "p50": 108.71751,
+      "p95": 145.911029,
+      "p99": 183.293941,
+      "averageAttempts": 1.0,
+      "throughput": 9.760858955588091,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        0,
+        6,
+        3,
+        11,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 2046,
+          "operation": 19,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1921,
+          "operation": 18,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1783,
+          "operation": 17,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1630,
+          "operation": 16,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1523,
+          "operation": 15,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1449,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1342,
+          "operation": 12,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1335,
+          "operation": 13,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1239,
+          "operation": 11,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1095,
+          "operation": 10,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 942,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 924,
+          "operation": 8,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 810,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 696,
+          "operation": 6,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 640,
+          "operation": 5,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 518,
+          "operation": 4,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 320,
+          "operation": 3,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 315,
+          "operation": 2,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 243,
+          "operation": 1,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 184,
+          "operation": 0,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 243,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 320,
+          "success": 75.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 696,
+          "success": 85.71428571428571,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 942,
+          "success": 80.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 2
+        },
+        {
+          "time": 1239,
+          "success": 83.33333333333333,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 2
+        },
+        {
+          "time": 1449,
+          "success": 80.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        },
+        {
+          "time": 1630,
+          "success": 82.3529411764706,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        },
+        {
+          "time": 1921,
+          "success": 84.21052631578948,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        },
+        {
+          "time": 2046,
+          "success": 85.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        }
+      ],
+      "lastFallback": null
+    },
+    "resilient": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 20,
+      "failures": 0,
+      "fallbacks": 0,
+      "retries": 3,
+      "requests": 23,
+      "successRate": 100.0,
+      "p50": 121.661049,
+      "p95": 333.78538,
+      "p99": 350.079161,
+      "averageAttempts": 1.15,
+      "throughput": 9.760858955588091,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 3,
+      "cancelled": 0,
+      "distribution": [
+        0,
+        4,
+        4,
+        10,
+        2,
+        0
+      ],
+      "events": [
+        {
+          "time": 2046,
+          "operation": 19,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1921,
+          "operation": 18,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1783,
+          "operation": 17,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1630,
+          "operation": 16,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1565,
+          "operation": 15,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1519,
+          "operation": 13,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1449,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1346,
+          "operation": 12,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1340,
+          "operation": 13,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1247,
+          "operation": 11,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1150,
+          "operation": 8,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1090,
+          "operation": 10,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 946,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 924,
+          "operation": 8,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 813,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 692,
+          "operation": 6,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 640,
+          "operation": 5,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 557,
+          "operation": 4,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 533,
+          "operation": 2,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 320,
+          "operation": 3,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 315,
+          "operation": 2,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 243,
+          "operation": 1,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 184,
+          "operation": 0,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 243,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 320,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 692,
+          "success": 100.0,
+          "attempts": 1.1428571428571428,
+          "recovered": 1,
+          "failed": 0
+        },
+        {
+          "time": 946,
+          "success": 100.0,
+          "attempts": 1.1,
+          "recovered": 1,
+          "failed": 0
+        },
+        {
+          "time": 1247,
+          "success": 100.0,
+          "attempts": 1.1538461538461537,
+          "recovered": 2,
+          "failed": 0
+        },
+        {
+          "time": 1449,
+          "success": 100.0,
+          "attempts": 1.2,
+          "recovered": 2,
+          "failed": 0
+        },
+        {
+          "time": 1630,
+          "success": 100.0,
+          "attempts": 1.1764705882352942,
+          "recovered": 3,
+          "failed": 0
+        },
+        {
+          "time": 1921,
+          "success": 100.0,
+          "attempts": 1.15,
+          "recovered": 3,
+          "failed": 0
+        },
+        {
+          "time": 2046,
+          "success": 100.0,
+          "attempts": 1.15,
+          "recovered": 3,
+          "failed": 0
+        }
+      ],
+      "lastFallback": null
+    },
+    "breaker": {
+      "state": "CLOSED",
+      "transitions": []
+    }
+  },
+  {
+    "state": "COMPLETED",
+    "config": {
+      "profile": "SERVER_MELTDOWN",
+      "seconds": 2,
+      "count": 20,
+      "concurrency": 4,
+      "payloadBytes": 2048,
+      "seed": 42,
+      "retries": 2,
+      "backoffMs": 50,
+      "maxBackoffMs": 500,
+      "timeoutMs": 400,
+      "deadlineMs": 1500,
+      "threshold": 3,
+      "cooldownMs": 400,
+      "fallback": true,
+      "serviceDelayMs": 0,
+      "serviceFailurePercent": 0
+    },
+    "elapsedMs": 1970,
+    "naive": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 13,
+      "failures": 7,
+      "fallbacks": 0,
+      "retries": 0,
+      "requests": 20,
+      "successRate": 65.0,
+      "p50": 2.065092,
+      "p95": 14.753708,
+      "p99": 19.189786,
+      "averageAttempts": 1.0,
+      "throughput": 10.152284263959391,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        18,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1901,
+          "operation": 19,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1701,
+          "operation": 17,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1601,
+          "operation": 16,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1402,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1301,
+          "operation": 13,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1202,
+          "operation": 12,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1102,
+          "operation": 11,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1001,
+          "operation": 10,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 902,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 804,
+          "operation": 8,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 706,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 606,
+          "operation": 6,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 515,
+          "operation": 5,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 409,
+          "operation": 4,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 319,
+          "operation": 3,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 206,
+          "operation": 2,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 103,
+          "operation": 1,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 3,
+          "operation": 0,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 206,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 409,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 706,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 902,
+          "success": 90.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 1202,
+          "success": 92.3076923076923,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 1402,
+          "success": 86.66666666666667,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 2
+        },
+        {
+          "time": 1701,
+          "success": 72.22222222222223,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 5
+        },
+        {
+          "time": 1901,
+          "success": 65.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 7
+        }
+      ],
+      "lastFallback": null
+    },
+    "resilient": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 15,
+      "failures": 0,
+      "fallbacks": 5,
+      "retries": 10,
+      "requests": 29,
+      "successRate": 75.0,
+      "p50": 6.200214,
+      "p95": 169.84028,
+      "p99": 171.635723,
+      "averageAttempts": 1.45,
+      "throughput": 10.152284263959391,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 1,
+      "recovered": 2,
+      "cancelled": 0,
+      "distribution": [
+        12,
+        2,
+        2,
+        4,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1970,
+          "operation": 18,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1880,
+          "operation": 18,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1834,
+          "operation": 17,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1771,
+          "operation": 16,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1733,
+          "operation": 17,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1701,
+          "operation": 17,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1672,
+          "operation": 16,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1648,
+          "operation": 15,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1601,
+          "operation": 16,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1549,
+          "operation": 15,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1402,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1351,
+          "operation": 13,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1302,
+          "operation": 13,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1202,
+          "operation": 12,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1102,
+          "operation": 11,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1001,
+          "operation": 10,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 902,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 861,
+          "operation": 8,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 806,
+          "operation": 8,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 706,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 609,
+          "operation": 6,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 515,
+          "operation": 5,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 409,
+          "operation": 4,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 319,
+          "operation": 3,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 205,
+          "operation": 2,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 103,
+          "operation": 1,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 3,
+          "operation": 0,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 205,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 409,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 706,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 902,
+          "success": 100.0,
+          "attempts": 1.1,
+          "recovered": 1,
+          "failed": 0
+        },
+        {
+          "time": 1202,
+          "success": 100.0,
+          "attempts": 1.0769230769230769,
+          "recovered": 1,
+          "failed": 0
+        },
+        {
+          "time": 1402,
+          "success": 100.0,
+          "attempts": 1.1333333333333333,
+          "recovered": 2,
+          "failed": 0
+        },
+        {
+          "time": 1648,
+          "success": 93.75,
+          "attempts": 1.2941176470588236,
+          "recovered": 2,
+          "failed": 0
+        },
+        {
+          "time": 1970,
+          "success": 75.0,
+          "attempts": 1.45,
+          "recovered": 2,
+          "failed": 0
+        }
+      ],
+      "lastFallback": {
+        "operation": 18,
+        "response": "offline",
+        "time": 1970
+      }
+    },
+    "breaker": {
+      "state": "OPEN",
+      "transitions": [
+        {
+          "time": 1834,
+          "state": "OPEN"
+        }
+      ]
+    }
+  },
+  {
+    "state": "COMPLETED",
+    "config": {
+      "profile": "COMPLETE_BLACKOUT",
+      "seconds": 2,
+      "count": 20,
+      "concurrency": 4,
+      "payloadBytes": 2048,
+      "seed": 42,
+      "retries": 2,
+      "backoffMs": 50,
+      "maxBackoffMs": 500,
+      "timeoutMs": 400,
+      "deadlineMs": 1500,
+      "threshold": 3,
+      "cooldownMs": 400,
+      "fallback": true,
+      "serviceDelayMs": 0,
+      "serviceFailurePercent": 0
+    },
+    "elapsedMs": 1902,
+    "naive": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 0,
+      "failures": 20,
+      "fallbacks": 0,
+      "retries": 0,
+      "requests": 20,
+      "successRate": 0.0,
+      "p50": 1.388904,
+      "p95": 2.14352,
+      "p99": 2.214777,
+      "averageAttempts": 1.0,
+      "throughput": 10.515247108307046,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1901,
+          "operation": 19,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1701,
+          "operation": 17,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1601,
+          "operation": 16,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1401,
+          "operation": 14,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1301,
+          "operation": 13,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1201,
+          "operation": 12,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1101,
+          "operation": 11,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1002,
+          "operation": 10,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 902,
+          "operation": 9,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 702,
+          "operation": 7,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 601,
+          "operation": 6,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 501,
+          "operation": 5,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 401,
+          "operation": 4,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 301,
+          "operation": 3,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 201,
+          "operation": 2,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 101,
+          "operation": 1,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1,
+          "operation": 0,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 201,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        },
+        {
+          "time": 401,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 5
+        },
+        {
+          "time": 702,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 8
+        },
+        {
+          "time": 902,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 10
+        },
+        {
+          "time": 1201,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 13
+        },
+        {
+          "time": 1401,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 15
+        },
+        {
+          "time": 1701,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 18
+        },
+        {
+          "time": 1901,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 20
+        }
+      ],
+      "lastFallback": null
+    },
+    "resilient": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 0,
+      "failures": 0,
+      "fallbacks": 20,
+      "retries": 12,
+      "requests": 18,
+      "successRate": 0.0,
+      "p50": 0.003152,
+      "p95": 147.505658,
+      "p99": 154.344728,
+      "averageAttempts": 0.9,
+      "throughput": 10.515247108307046,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 14,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        14,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1512,
+          "operation": 14,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1450,
+          "operation": 14,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1401,
+          "operation": 14,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 943,
+          "operation": 8,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 853,
+          "operation": 8,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 417,
+          "operation": 3,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 347,
+          "operation": 2,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 337,
+          "operation": 3,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 301,
+          "operation": 3,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 275,
+          "operation": 2,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 206,
+          "operation": 1,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 201,
+          "operation": 2,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 154,
+          "operation": 0,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 131,
+          "operation": 1,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 101,
+          "operation": 1,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 53,
+          "operation": 0,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1,
+          "operation": 0,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 206,
+          "success": 0.0,
+          "attempts": 2.3333333333333335,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 417,
+          "success": 0.0,
+          "attempts": 2.4,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 700,
+          "success": 0.0,
+          "attempts": 1.5,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 943,
+          "success": 0.0,
+          "attempts": 1.5,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 1200,
+          "success": 0.0,
+          "attempts": 1.1538461538461537,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 1300,
+          "success": 0.0,
+          "attempts": 1.0714285714285714,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 1700,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 1900,
+          "success": 0.0,
+          "attempts": 0.9,
+          "recovered": 0,
+          "failed": 0
+        }
+      ],
+      "lastFallback": {
+        "operation": 19,
+        "response": "offline",
+        "time": 1900
+      }
+    },
+    "breaker": {
+      "state": "OPEN",
+      "transitions": [
+        {
+          "time": 347,
+          "state": "OPEN"
+        },
+        {
+          "time": 800,
+          "state": "HALF_OPEN"
+        },
+        {
+          "time": 943,
+          "state": "OPEN"
+        },
+        {
+          "time": 1400,
+          "state": "HALF_OPEN"
+        },
+        {
+          "time": 1512,
+          "state": "OPEN"
+        }
+      ]
+    }
+  },
+  {
+    "state": "COMPLETED",
+    "config": {
+      "profile": "NETWORK_RECOVERY",
+      "seconds": 2,
+      "count": 20,
+      "concurrency": 4,
+      "payloadBytes": 2048,
+      "seed": 42,
+      "retries": 2,
+      "backoffMs": 50,
+      "maxBackoffMs": 500,
+      "timeoutMs": 400,
+      "deadlineMs": 1500,
+      "threshold": 3,
+      "cooldownMs": 400,
+      "fallback": true,
+      "serviceDelayMs": 0,
+      "serviceFailurePercent": 0
+    },
+    "elapsedMs": 1913,
+    "naive": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 10,
+      "failures": 10,
+      "fallbacks": 0,
+      "retries": 0,
+      "requests": 20,
+      "successRate": 50.0,
+      "p50": 1.610864,
+      "p95": 2.095624,
+      "p99": 2.996299,
+      "averageAttempts": 1.0,
+      "throughput": 10.454783063251437,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1901,
+          "operation": 19,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1802,
+          "operation": 18,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1701,
+          "operation": 17,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1601,
+          "operation": 16,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1402,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1302,
+          "operation": 13,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1202,
+          "operation": 12,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1101,
+          "operation": 11,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1003,
+          "operation": 10,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 901,
+          "operation": 9,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 701,
+          "operation": 7,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 601,
+          "operation": 6,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 501,
+          "operation": 5,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 401,
+          "operation": 4,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 301,
+          "operation": 3,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 201,
+          "operation": 2,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 101,
+          "operation": 1,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1,
+          "operation": 0,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 201,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        },
+        {
+          "time": 401,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 5
+        },
+        {
+          "time": 701,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 8
+        },
+        {
+          "time": 902,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 10
+        },
+        {
+          "time": 1202,
+          "success": 23.076923076923077,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 10
+        },
+        {
+          "time": 1402,
+          "success": 33.333333333333336,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 10
+        },
+        {
+          "time": 1701,
+          "success": 44.44444444444444,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 10
+        },
+        {
+          "time": 1901,
+          "success": 50.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 10
+        }
+      ],
+      "lastFallback": null
+    },
+    "resilient": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 6,
+      "failures": 0,
+      "fallbacks": 14,
+      "retries": 10,
+      "requests": 21,
+      "successRate": 30.0,
+      "p50": 1.495099,
+      "p95": 146.395613,
+      "p99": 155.230458,
+      "averageAttempts": 1.05,
+      "throughput": 10.454783063251437,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 9,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        15,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1901,
+          "operation": 19,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1701,
+          "operation": 17,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1601,
+          "operation": 16,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1402,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 943,
+          "operation": 8,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 852,
+          "operation": 8,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 416,
+          "operation": 3,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 346,
+          "operation": 2,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 337,
+          "operation": 3,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 301,
+          "operation": 3,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 274,
+          "operation": 2,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 207,
+          "operation": 1,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 201,
+          "operation": 2,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 155,
+          "operation": 0,
+          "attempt": 3,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 132,
+          "operation": 1,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 101,
+          "operation": 1,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 53,
+          "operation": 0,
+          "attempt": 2,
+          "status": 503,
+          "result": "HTTP"
+        },
+        {
+          "time": 1,
+          "operation": 0,
+          "attempt": 1,
+          "status": 503,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 207,
+          "success": 0.0,
+          "attempts": 2.3333333333333335,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 416,
+          "success": 0.0,
+          "attempts": 2.4,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 700,
+          "success": 0.0,
+          "attempts": 1.5,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 943,
+          "success": 0.0,
+          "attempts": 1.5,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 1200,
+          "success": 0.0,
+          "attempts": 1.1538461538461537,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 1402,
+          "success": 6.666666666666667,
+          "attempts": 1.0666666666666667,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 1701,
+          "success": 22.22222222222222,
+          "attempts": 1.0555555555555556,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 1901,
+          "success": 30.0,
+          "attempts": 1.05,
+          "recovered": 0,
+          "failed": 0
+        }
+      ],
+      "lastFallback": {
+        "operation": 13,
+        "response": "offline",
+        "time": 1300
+      }
+    },
+    "breaker": {
+      "state": "CLOSED",
+      "transitions": [
+        {
+          "time": 346,
+          "state": "OPEN"
+        },
+        {
+          "time": 800,
+          "state": "HALF_OPEN"
+        },
+        {
+          "time": 943,
+          "state": "OPEN"
+        },
+        {
+          "time": 1400,
+          "state": "HALF_OPEN"
+        },
+        {
+          "time": 1402,
+          "state": "CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "state": "COMPLETED",
+    "config": {
+      "profile": "RETRY_STORM",
+      "seconds": 2,
+      "count": 20,
+      "concurrency": 4,
+      "payloadBytes": 2048,
+      "seed": 42,
+      "retries": 5,
+      "backoffMs": 10,
+      "maxBackoffMs": 500,
+      "timeoutMs": 400,
+      "deadlineMs": 1500,
+      "threshold": 100,
+      "cooldownMs": 400,
+      "fallback": true,
+      "serviceDelayMs": 0,
+      "serviceFailurePercent": 0
+    },
+    "elapsedMs": 2161,
+    "naive": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 2,
+      "failures": 18,
+      "fallbacks": 0,
+      "retries": 0,
+      "requests": 20,
+      "successRate": 10.0,
+      "p50": 1.033769,
+      "p95": 2.359299,
+      "p99": 3.335721,
+      "averageAttempts": 1.0,
+      "throughput": 9.254974548819991,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1903,
+          "operation": 19,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1700,
+          "operation": 17,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1601,
+          "operation": 16,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1401,
+          "operation": 14,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1301,
+          "operation": 13,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1201,
+          "operation": 12,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1101,
+          "operation": 11,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1001,
+          "operation": 10,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 901,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 702,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 601,
+          "operation": 6,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 501,
+          "operation": 5,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 401,
+          "operation": 4,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 301,
+          "operation": 3,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 201,
+          "operation": 2,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 101,
+          "operation": 1,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1,
+          "operation": 0,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 201,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        },
+        {
+          "time": 401,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 5
+        },
+        {
+          "time": 702,
+          "success": 12.5,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 7
+        },
+        {
+          "time": 901,
+          "success": 20.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 8
+        },
+        {
+          "time": 1201,
+          "success": 15.384615384615385,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 11
+        },
+        {
+          "time": 1401,
+          "success": 13.333333333333334,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 13
+        },
+        {
+          "time": 1700,
+          "success": 11.11111111111111,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 16
+        },
+        {
+          "time": 1903,
+          "success": 10.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 18
+        }
+      ],
+      "lastFallback": null
+    },
+    "resilient": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 12,
+      "failures": 0,
+      "fallbacks": 8,
+      "retries": 71,
+      "requests": 91,
+      "successRate": 60.0,
+      "p50": 183.071244,
+      "p95": 338.053354,
+      "p99": 421.099042,
+      "averageAttempts": 4.55,
+      "throughput": 9.254974548819991,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 10,
+      "cancelled": 0,
+      "distribution": [
+        2,
+        3,
+        1,
+        6,
+        8,
+        0
+      ],
+      "events": [
+        {
+          "time": 2160,
+          "operation": 19,
+          "attempt": 6,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 2111,
+          "operation": 18,
+          "attempt": 6,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 2011,
+          "operation": 19,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1971,
+          "operation": 18,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1955,
+          "operation": 19,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1932,
+          "operation": 19,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1912,
+          "operation": 19,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1903,
+          "operation": 19,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1897,
+          "operation": 18,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1883,
+          "operation": 17,
+          "attempt": 6,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1868,
+          "operation": 18,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1825,
+          "operation": 16,
+          "attempt": 6,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1813,
+          "operation": 18,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1796,
+          "operation": 17,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1768,
+          "operation": 15,
+          "attempt": 6,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1754,
+          "operation": 17,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1727,
+          "operation": 17,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1711,
+          "operation": 17,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1700,
+          "operation": 17,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1699,
+          "operation": 16,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1644,
+          "operation": 16,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1622,
+          "operation": 16,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1610,
+          "operation": 16,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1604,
+          "operation": 15,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1601,
+          "operation": 16,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1553,
+          "operation": 15,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1524,
+          "operation": 15,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1508,
+          "operation": 15,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1421,
+          "operation": 14,
+          "attempt": 3,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1411,
+          "operation": 12,
+          "attempt": 6,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1409,
+          "operation": 14,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1401,
+          "operation": 14,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1329,
+          "operation": 12,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1311,
+          "operation": 13,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1301,
+          "operation": 13,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1253,
+          "operation": 12,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1242,
+          "operation": 11,
+          "attempt": 5,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1229,
+          "operation": 12,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1208,
+          "operation": 12,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1201,
+          "operation": 12,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1164,
+          "operation": 11,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1130,
+          "operation": 11,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1109,
+          "operation": 11,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1101,
+          "operation": 11,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1057,
+          "operation": 8,
+          "attempt": 6,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1011,
+          "operation": 10,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1001,
+          "operation": 10,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 962,
+          "operation": 8,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 938,
+          "operation": 6,
+          "attempt": 6,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 906,
+          "operation": 8,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 902,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 866,
+          "operation": 8,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 825,
+          "operation": 5,
+          "attempt": 6,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 810,
+          "operation": 6,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 808,
+          "operation": 8,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 751,
+          "operation": 6,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 710,
+          "operation": 5,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 710,
+          "operation": 6,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 701,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 690,
+          "operation": 6,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 641,
+          "operation": 6,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 630,
+          "operation": 5,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 621,
+          "operation": 2,
+          "attempt": 6,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 613,
+          "operation": 3,
+          "attempt": 6,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 576,
+          "operation": 4,
+          "attempt": 4,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 568,
+          "operation": 5,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 552,
+          "operation": 5,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 504,
+          "operation": 3,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 502,
+          "operation": 4,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 501,
+          "operation": 5,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 459,
+          "operation": 2,
+          "attempt": 5,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 449,
+          "operation": 4,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 445,
+          "operation": 3,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 411,
+          "operation": 3,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 401,
+          "operation": 4,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 351,
+          "operation": 3,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 350,
+          "operation": 2,
+          "attempt": 4,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 309,
+          "operation": 2,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 301,
+          "operation": 3,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 249,
+          "operation": 2,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 241,
+          "operation": 2,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 198,
+          "operation": 1,
+          "attempt": 4,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 166,
+          "operation": 1,
+          "attempt": 3,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 151,
+          "operation": 1,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 117,
+          "operation": 0,
+          "attempt": 3,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 101,
+          "operation": 1,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 53,
+          "operation": 0,
+          "attempt": 2,
+          "status": 502,
+          "result": "HTTP"
+        },
+        {
+          "time": 1,
+          "operation": 0,
+          "attempt": 1,
+          "status": 502,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 198,
+          "success": 100.0,
+          "attempts": 3.5,
+          "recovered": 2,
+          "failed": 0
+        },
+        {
+          "time": 701,
+          "success": 83.33333333333333,
+          "attempts": 3.75,
+          "recovered": 4,
+          "failed": 0
+        },
+        {
+          "time": 938,
+          "success": 77.77777777777777,
+          "attempts": 4.1,
+          "recovered": 5,
+          "failed": 0
+        },
+        {
+          "time": 1242,
+          "success": 75.0,
+          "attempts": 4.076923076923077,
+          "recovered": 7,
+          "failed": 0
+        },
+        {
+          "time": 1421,
+          "success": 73.33333333333333,
+          "attempts": 4.066666666666666,
+          "recovered": 9,
+          "failed": 0
+        },
+        {
+          "time": 1883,
+          "success": 66.66666666666667,
+          "attempts": 4.315789473684211,
+          "recovered": 10,
+          "failed": 0
+        },
+        {
+          "time": 2160,
+          "success": 60.0,
+          "attempts": 4.55,
+          "recovered": 10,
+          "failed": 0
+        }
+      ],
+      "lastFallback": {
+        "operation": 19,
+        "response": "offline",
+        "time": 2160
+      }
+    },
+    "breaker": {
+      "state": "CLOSED",
+      "transitions": []
+    }
+  },
+  {
+    "state": "COMPLETED",
+    "config": {
+      "profile": "CORRUPTED_RESPONSES",
+      "seconds": 2,
+      "count": 20,
+      "concurrency": 4,
+      "payloadBytes": 2048,
+      "seed": 42,
+      "retries": 2,
+      "backoffMs": 50,
+      "maxBackoffMs": 500,
+      "timeoutMs": 400,
+      "deadlineMs": 1500,
+      "threshold": 3,
+      "cooldownMs": 400,
+      "fallback": true,
+      "serviceDelayMs": 0,
+      "serviceFailurePercent": 0
+    },
+    "elapsedMs": 1902,
+    "naive": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 14,
+      "failures": 6,
+      "fallbacks": 0,
+      "retries": 0,
+      "requests": 20,
+      "successRate": 70.0,
+      "p50": 1.442296,
+      "p95": 2.402311,
+      "p99": 2.490704,
+      "averageAttempts": 1.0,
+      "throughput": 10.515247108307046,
+      "deadlines": 0,
+      "corruptions": 6,
+      "rejections": 0,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1901,
+          "operation": 19,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1701,
+          "operation": 17,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1601,
+          "operation": 16,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1401,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1301,
+          "operation": 13,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1201,
+          "operation": 12,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1101,
+          "operation": 11,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1001,
+          "operation": 10,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 901,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 701,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 601,
+          "operation": 6,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 502,
+          "operation": 5,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 402,
+          "operation": 4,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 301,
+          "operation": 3,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 202,
+          "operation": 2,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 101,
+          "operation": 1,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 2,
+          "operation": 0,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 202,
+          "success": 66.66666666666667,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 402,
+          "success": 80.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 701,
+          "success": 87.5,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 901,
+          "success": 80.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 2
+        },
+        {
+          "time": 1201,
+          "success": 84.61538461538461,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 2
+        },
+        {
+          "time": 1401,
+          "success": 80.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        },
+        {
+          "time": 1701,
+          "success": 66.66666666666667,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 6
+        },
+        {
+          "time": 1901,
+          "success": 70.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 6
+        }
+      ],
+      "lastFallback": null
+    },
+    "resilient": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 19,
+      "failures": 0,
+      "fallbacks": 1,
+      "retries": 7,
+      "requests": 27,
+      "successRate": 95.0,
+      "p50": 1.537348,
+      "p95": 76.398712,
+      "p99": 147.94389,
+      "averageAttempts": 1.35,
+      "throughput": 10.515247108307046,
+      "deadlines": 0,
+      "corruptions": 8,
+      "rejections": 0,
+      "recovered": 5,
+      "cancelled": 0,
+      "distribution": [
+        13,
+        2,
+        4,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1901,
+          "operation": 19,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1733,
+          "operation": 17,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1701,
+          "operation": 17,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1673,
+          "operation": 16,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1648,
+          "operation": 15,
+          "attempt": 3,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1601,
+          "operation": 16,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1549,
+          "operation": 15,
+          "attempt": 2,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1401,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1350,
+          "operation": 13,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1301,
+          "operation": 13,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 1201,
+          "operation": 12,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1101,
+          "operation": 11,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1001,
+          "operation": 10,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 901,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 853,
+          "operation": 8,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 701,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 601,
+          "operation": 6,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 502,
+          "operation": 5,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 401,
+          "operation": 4,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 342,
+          "operation": 3,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 276,
+          "operation": 2,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 202,
+          "operation": 2,
+          "attempt": 1,
+          "status": 200,
+          "result": "INVALID"
+        },
+        {
+          "time": 101,
+          "operation": 1,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 2,
+          "operation": 0,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 101,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 401,
+          "success": 100.0,
+          "attempts": 1.2,
+          "recovered": 1,
+          "failed": 0
+        },
+        {
+          "time": 701,
+          "success": 100.0,
+          "attempts": 1.125,
+          "recovered": 1,
+          "failed": 0
+        },
+        {
+          "time": 901,
+          "success": 100.0,
+          "attempts": 1.2,
+          "recovered": 2,
+          "failed": 0
+        },
+        {
+          "time": 1201,
+          "success": 100.0,
+          "attempts": 1.1538461538461537,
+          "recovered": 2,
+          "failed": 0
+        },
+        {
+          "time": 1401,
+          "success": 100.0,
+          "attempts": 1.2,
+          "recovered": 3,
+          "failed": 0
+        },
+        {
+          "time": 1733,
+          "success": 94.44444444444444,
+          "attempts": 1.3888888888888888,
+          "recovered": 5,
+          "failed": 0
+        },
+        {
+          "time": 1901,
+          "success": 95.0,
+          "attempts": 1.35,
+          "recovered": 5,
+          "failed": 0
+        }
+      ],
+      "lastFallback": {
+        "operation": 15,
+        "response": "offline",
+        "time": 1648
+      }
+    },
+    "breaker": {
+      "state": "CLOSED",
+      "transitions": []
+    }
+  },
+  {
+    "state": "COMPLETED",
+    "config": {
+      "profile": "SLOW_MOBILE_NETWORK",
+      "seconds": 2,
+      "count": 20,
+      "concurrency": 4,
+      "payloadBytes": 2048,
+      "seed": 42,
+      "retries": 2,
+      "backoffMs": 50,
+      "maxBackoffMs": 500,
+      "timeoutMs": 400,
+      "deadlineMs": 1500,
+      "threshold": 3,
+      "cooldownMs": 400,
+      "fallback": true,
+      "serviceDelayMs": 0,
+      "serviceFailurePercent": 0
+    },
+    "elapsedMs": 3246,
+    "naive": {
+      "operations": 9,
+      "running": 0,
+      "completed": 9,
+      "successes": 0,
+      "failures": 9,
+      "fallbacks": 0,
+      "retries": 0,
+      "requests": 9,
+      "successRate": 0.0,
+      "p50": 400.523265,
+      "p95": 401.070327,
+      "p99": 401.070327,
+      "averageAttempts": 1.0,
+      "throughput": 2.7726432532347505,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        0,
+        0,
+        0,
+        0,
+        9,
+        0
+      ],
+      "events": [
+        {
+          "time": 2305,
+          "operation": 8,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 2014,
+          "operation": 7,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1905,
+          "operation": 6,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1804,
+          "operation": 5,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1710,
+          "operation": 4,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 700,
+          "operation": 3,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 601,
+          "operation": 2,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 500,
+          "operation": 1,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 401,
+          "operation": 0,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        }
+      ],
+      "history": [
+        {
+          "time": 401,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 700,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 4
+        },
+        {
+          "time": 1710,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 5
+        },
+        {
+          "time": 1905,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 7
+        },
+        {
+          "time": 2014,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 8
+        },
+        {
+          "time": 2305,
+          "success": 0.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 9
+        }
+      ],
+      "lastFallback": null
+    },
+    "resilient": {
+      "operations": 9,
+      "running": 0,
+      "completed": 9,
+      "successes": 0,
+      "failures": 0,
+      "fallbacks": 9,
+      "retries": 14,
+      "requests": 21,
+      "successRate": 0.0,
+      "p50": 1304.143409,
+      "p95": 1340.03208,
+      "p99": 1340.03208,
+      "averageAttempts": 2.3333333333333335,
+      "throughput": 2.7726432532347505,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 2,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        7
+      ],
+      "events": [
+        {
+          "time": 3245,
+          "operation": 8,
+          "attempt": 3,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 2755,
+          "operation": 8,
+          "attempt": 2,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 2735,
+          "operation": 5,
+          "attempt": 3,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 2600,
+          "operation": 4,
+          "attempt": 3,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 2305,
+          "operation": 8,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 2242,
+          "operation": 5,
+          "attempt": 2,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 2139,
+          "operation": 4,
+          "attempt": 2,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1804,
+          "operation": 5,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1710,
+          "operation": 4,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1614,
+          "operation": 3,
+          "attempt": 3,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1504,
+          "operation": 2,
+          "attempt": 3,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1403,
+          "operation": 1,
+          "attempt": 3,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1310,
+          "operation": 0,
+          "attempt": 3,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1135,
+          "operation": 3,
+          "attempt": 2,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 1032,
+          "operation": 2,
+          "attempt": 2,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 930,
+          "operation": 1,
+          "attempt": 2,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 850,
+          "operation": 0,
+          "attempt": 2,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 700,
+          "operation": 3,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 601,
+          "operation": 2,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 500,
+          "operation": 1,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        },
+        {
+          "time": 400,
+          "operation": 0,
+          "attempt": 1,
+          "status": 0,
+          "result": "TIMEOUT"
+        }
+      ],
+      "history": [
+        {
+          "time": 1403,
+          "success": 0.0,
+          "attempts": 2.6,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 1614,
+          "success": 0.0,
+          "attempts": 1.75,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 2735,
+          "success": 0.0,
+          "attempts": 2.2222222222222223,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 3245,
+          "success": 0.0,
+          "attempts": 2.3333333333333335,
+          "recovered": 0,
+          "failed": 0
+        }
+      ],
+      "lastFallback": {
+        "operation": 8,
+        "response": "offline",
+        "time": 3245
+      }
+    },
+    "breaker": {
+      "state": "OPEN",
+      "transitions": [
+        {
+          "time": 1504,
+          "state": "OPEN"
+        },
+        {
+          "time": 1905,
+          "state": "HALF_OPEN"
+        },
+        {
+          "time": 3245,
+          "state": "OPEN"
+        }
+      ]
+    }
+  },
+  {
+    "state": "COMPLETED",
+    "config": {
+      "profile": "RATE_LIMITED_API",
+      "seconds": 2,
+      "count": 20,
+      "concurrency": 4,
+      "payloadBytes": 2048,
+      "seed": 42,
+      "retries": 2,
+      "backoffMs": 50,
+      "maxBackoffMs": 500,
+      "timeoutMs": 400,
+      "deadlineMs": 1500,
+      "threshold": 3,
+      "cooldownMs": 400,
+      "fallback": true,
+      "serviceDelayMs": 0,
+      "serviceFailurePercent": 0
+    },
+    "elapsedMs": 1902,
+    "naive": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 13,
+      "failures": 7,
+      "fallbacks": 0,
+      "retries": 0,
+      "requests": 20,
+      "successRate": 65.0,
+      "p50": 1.196924,
+      "p95": 1.710961,
+      "p99": 2.872725,
+      "averageAttempts": 1.0,
+      "throughput": 10.515247108307046,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 0,
+      "cancelled": 0,
+      "distribution": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1901,
+          "operation": 19,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1700,
+          "operation": 17,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1600,
+          "operation": 16,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1401,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1300,
+          "operation": 13,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1201,
+          "operation": 12,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1101,
+          "operation": 11,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1001,
+          "operation": 10,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 901,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 701,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 601,
+          "operation": 6,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 501,
+          "operation": 5,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 401,
+          "operation": 4,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 301,
+          "operation": 3,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 201,
+          "operation": 2,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 102,
+          "operation": 1,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 2,
+          "operation": 0,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 201,
+          "success": 66.66666666666667,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 401,
+          "success": 80.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 1
+        },
+        {
+          "time": 701,
+          "success": 75.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 2
+        },
+        {
+          "time": 901,
+          "success": 70.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        },
+        {
+          "time": 1201,
+          "success": 76.92307692307692,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 3
+        },
+        {
+          "time": 1401,
+          "success": 73.33333333333333,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 4
+        },
+        {
+          "time": 1700,
+          "success": 61.111111111111114,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 7
+        },
+        {
+          "time": 1901,
+          "success": 65.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 7
+        }
+      ],
+      "lastFallback": null
+    },
+    "resilient": {
+      "operations": 20,
+      "running": 0,
+      "completed": 20,
+      "successes": 19,
+      "failures": 0,
+      "fallbacks": 1,
+      "retries": 9,
+      "requests": 29,
+      "successRate": 95.0,
+      "p50": 1.486347,
+      "p95": 146.858669,
+      "p99": 159.408024,
+      "averageAttempts": 1.45,
+      "throughput": 10.515247108307046,
+      "deadlines": 0,
+      "corruptions": 0,
+      "rejections": 0,
+      "recovered": 6,
+      "cancelled": 0,
+      "distribution": [
+        12,
+        3,
+        3,
+        2,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "time": 1901,
+          "operation": 19,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1801,
+          "operation": 18,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1732,
+          "operation": 17,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1700,
+          "operation": 17,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1672,
+          "operation": 16,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1647,
+          "operation": 15,
+          "attempt": 3,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1600,
+          "operation": 16,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1548,
+          "operation": 15,
+          "attempt": 2,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1501,
+          "operation": 15,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1401,
+          "operation": 14,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1350,
+          "operation": 13,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1300,
+          "operation": 13,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 1201,
+          "operation": 12,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1101,
+          "operation": 11,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 1001,
+          "operation": 10,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 901,
+          "operation": 9,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 852,
+          "operation": 8,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 801,
+          "operation": 8,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 759,
+          "operation": 6,
+          "attempt": 3,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 701,
+          "operation": 7,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 642,
+          "operation": 6,
+          "attempt": 2,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 601,
+          "operation": 6,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 501,
+          "operation": 5,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 401,
+          "operation": 4,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 342,
+          "operation": 3,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 274,
+          "operation": 2,
+          "attempt": 2,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 201,
+          "operation": 2,
+          "attempt": 1,
+          "status": 429,
+          "result": "HTTP"
+        },
+        {
+          "time": 102,
+          "operation": 1,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        },
+        {
+          "time": 2,
+          "operation": 0,
+          "attempt": 1,
+          "status": 200,
+          "result": "HTTP"
+        }
+      ],
+      "history": [
+        {
+          "time": 102,
+          "success": 100.0,
+          "attempts": 1.0,
+          "recovered": 0,
+          "failed": 0
+        },
+        {
+          "time": 401,
+          "success": 100.0,
+          "attempts": 1.2,
+          "recovered": 1,
+          "failed": 0
+        },
+        {
+          "time": 701,
+          "success": 100.0,
+          "attempts": 1.25,
+          "recovered": 1,
+          "failed": 0
+        },
+        {
+          "time": 901,
+          "success": 100.0,
+          "attempts": 1.4,
+          "recovered": 3,
+          "failed": 0
+        },
+        {
+          "time": 1201,
+          "success": 100.0,
+          "attempts": 1.3076923076923077,
+          "recovered": 3,
+          "failed": 0
+        },
+        {
+          "time": 1401,
+          "success": 100.0,
+          "attempts": 1.3333333333333333,
+          "recovered": 4,
+          "failed": 0
+        },
+        {
+          "time": 1732,
+          "success": 94.44444444444444,
+          "attempts": 1.5,
+          "recovered": 6,
+          "failed": 0
+        },
+        {
+          "time": 1901,
+          "success": 95.0,
+          "attempts": 1.45,
+          "recovered": 6,
+          "failed": 0
+        }
+      ],
+      "lastFallback": {
+        "operation": 15,
+        "response": "offline",
+        "time": 1647
+      }
+    },
+    "breaker": {
+      "state": "CLOSED",
+      "transitions": []
+    }
+  }
+]

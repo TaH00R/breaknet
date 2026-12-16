@@ -4,17 +4,17 @@ import io.github.tah00r.breaknet.fault.FaultConfig;
 import io.github.tah00r.breaknet.fault.FaultConfigStore;
 
 import java.util.Objects;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 public final class ScenarioRunner implements AutoCloseable {
 
     private final FaultConfigStore store;
-    private final ScheduledExecutorService scheduler;
+    private final ScheduledThreadPoolExecutor scheduler;
 
     private Scenario scenario;
+    private java.util.List<ScenarioStatus.Step> timeline = java.util.List.of();
     private FaultConfig baseline;
     private ScheduledFuture<?> pending;
 
@@ -31,12 +31,13 @@ public final class ScenarioRunner implements AutoCloseable {
         this.store = Objects.requireNonNull(store);
 
         this.scheduler =
-                Executors.newSingleThreadScheduledExecutor(
+                new ScheduledThreadPoolExecutor(1,
                         Thread.ofPlatform()
                                 .daemon()
                                 .name("breaknet-scenario")
                                 .factory()
                 );
+        scheduler.setRemoveOnCancelPolicy(true);
     }
 
     public synchronized void start(Scenario scenario) {
@@ -55,6 +56,8 @@ public final class ScenarioRunner implements AutoCloseable {
         }
 
         this.scenario = scenario;
+        timeline = scenario.steps().stream().map(step ->
+                new ScenarioStatus.Step(step.name(), step.duration().toMillis())).toList();
         this.baseline = store.snapshot();
         this.completedCycles = 0;
         this.stepIndex = 0;
@@ -155,7 +158,7 @@ public final class ScenarioRunner implements AutoCloseable {
                 scenario == null ? 0 : scenario.steps().size(),
                 completedCycles,
                 remaining,
-                scenario != null && scenario.repeat()
+                scenario != null && scenario.repeat(), timeline
         );
     }
 

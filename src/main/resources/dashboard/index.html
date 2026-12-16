@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>BreakNet / Network lab</title>
+        <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+        <link rel="stylesheet" href="/style.css" />
+        <script defer src="/app.js"></script>
+    </head>
+    <body>
+        <header>
+            <b class="brand"><img src="/logo.svg" width="32" height="32" alt="" />BREAKNET</b>
+            <nav id="nav"></nav>
+            <span id="connection">Connecting</span><time id="uptime"></time>
+        </header>
+        <div id="notice" role="alert" hidden></div>
+        <main>
+            <section id="Overview">
+                <div class="bar">
+                    <h1>Network overview</h1>
+                    <code id="route"></code><b id="current"></b>
+                </div>
+                <div class="metrics" id="metrics"></div>
+                <div class="split">
+                    <div class="stack">
+                        <article>
+                            <div class="bar">
+                                <h2>HTTP event replay</h2>
+                                <small>Illustrative timing · no packet capture</small
+                                ><output id="activity"></output>
+                            </div>
+                            <svg
+                                id="map"
+                                viewBox="0 0 880 125"
+                                role="img"
+                                aria-label="Client to fault engine to upstream and back"
+                            >
+                                <defs>
+                                    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+                                        <circle cx="1" cy="1" r=".85" fill="#30343c" />
+                                    </pattern>
+                                </defs>
+                                <rect width="880" height="125" fill="url(#dots)" />
+                                <g fill="none" stroke-width="1.6">
+                                    <path
+                                        stroke="#507f74"
+                                        d="M122 40H398l-7 -5m7 5 -7 5M482 40H758l-7 -5m7 5 -7 5"
+                                    />
+                                    <path
+                                        stroke="#496489"
+                                        d="M758 66H482l7 -5m-7 5 7 5M398 66H122l7 -5m-7 5 7 5"
+                                    />
+                                    <g stroke="#c3cddc" stroke-width="2.4" stroke-linejoin="round">
+                                        <path d="M56 33h48v33H56zM80 67v8m-14 0h28M66 42l7 7-7 7m12 0h13" />
+                                        <path
+                                            d="M777 30h46v18h-46zM777 55h46v18h-46zM784 39h5m-5 25h5m12-25h15m-15 25h15"
+                                        />
+                                    </g>
+                                    <path
+                                        stroke="#ff535b"
+                                        fill="#251619"
+                                        d="M440 18l31 17v35l-31 17-31-17V35z"
+                                    />
+                                    <path
+                                        stroke="#ff555d"
+                                        stroke-width="3"
+                                        d="M417 53h12l7-16 8 32 7-16h12"
+                                    />
+                                </g>
+                                <g text-anchor="middle" fill="#dde1e8">
+                                    <text x="80" y="105">Client</text>
+                                    <text x="440" y="105">BreakNet</text>
+                                    <text x="800" y="105">Upstream</text>
+                                    <g fill="#91a0b4" font-size="11">
+                                        <text x="260" y="30">REQUEST →</text>
+                                        <text x="620" y="85">← RESPONSE</text>
+                                    </g>
+                                </g>
+                                <g id="pulses"></g>
+                            </svg>
+                            <div class="legend" id="states"></div>
+                        </article>
+                        <article>
+                            <div class="bar">
+                                <h2>Signals</h2>
+                                <small id="samples"></small
+                                ><select id="range" aria-label="Chart range">
+                                    <option value="60">Last 1 min</option>
+                                    <option value="300">Last 5 min</option>
+                                    <option value="900">Last 15 min</option>
+                                </select>
+                            </div>
+                            <div class="charts" id="charts"></div>
+                        </article>
+                        <article>
+                            <div class="bar">
+                                <h2>Recent activity</h2>
+                                <a href="#Traffic">Inspect traffic →</a>
+                            </div>
+                            <div id="recent" class="scroll"></div>
+                        </article>
+                    </div>
+                    <article class="rail">
+                        <div class="bar">
+                            <h2>Fault engine</h2>
+                            <output id="pending"></output>
+                        </div>
+                        <fieldset id="controls" disabled>
+                            <div class="bar">
+                                <label><input type="checkbox" id="enabled" /> Enabled</label
+                                ><label class="red"><input type="checkbox" id="blackout" /> Blackout</label>
+                            </div>
+                            <select id="preset" aria-label="Fault preset"></select>
+                            <div id="fields"></div>
+                            <div class="bar">
+                                <label><input type="checkbox" id="live" /> Live apply</label
+                                ><button id="undo">Revert</button
+                                ><button id="apply" class="primary">Apply</button>
+                            </div>
+                        </fieldset>
+                        <a id="locked" href="#Scenarios" hidden>Scenario running · manage →</a>
+                    </article>
+                </div>
+            </section>
+            <section id="Traffic" hidden>
+                <div class="bar">
+                    <h1>Traffic inspector</h1>
+                    <small id="count"></small><button id="pause">Pause</button
+                    ><button id="clear">Clear view</button>
+                </div>
+                <div class="bar" id="filters">
+                    <input id="search" placeholder="Search path" aria-label="Search path" /><small
+                        >View only · backend counters retained</small
+                    >
+                </div>
+                <article class="scroll" id="table"></article>
+                <aside id="inspect" hidden></aside>
+            </section>
+            <section id="Scenarios" hidden>
+                <div class="bar">
+                    <h1>Scenarios</h1>
+                    <output id="phase"></output><button id="stop">Stop</button
+                    ><button id="start" class="primary">Start scenario</button>
+                </div>
+                <article id="timeline"></article>
+                <div class="columns">
+                    <article>
+                        <div class="bar">
+                            <h2>Step builder</h2>
+                            <button id="add">+ Add step</button>
+                        </div>
+                        <fieldset id="builder"></fieldset>
+                    </article>
+                    <article>
+                        <div class="bar">
+                            <h2>YAML</h2>
+                            <select id="examples" aria-label="Load example"></select
+                            ><button id="import">Import</button
+                            ><input hidden id="file" type="file" accept=".yaml,.yml" /><button id="export">
+                                Export
+                            </button>
+                        </div>
+                        <textarea id="yaml" aria-label="Scenario YAML" spellcheck="false"></textarea>
+                        <div class="bar">
+                            <output id="validation"></output><button id="sync">Validate &amp; sync</button>
+                        </div>
+                        <small
+                            >Builder edits rewrite formatting and comments. Sync YAML before editing
+                            steps.</small
+                        >
+                    </article>
+                </div>
+            </section>
+            <section id="Playground" hidden>
+                <div class="bar">
+                    <h1>Chaos Playground</h1>
+                    <output id="runstate"></output><button id="reset">Reset</button
+                    ><button id="repeat">Repeat</button><button id="cancel">Cancel</button
+                    ><button id="run" class="primary">Run experiment</button>
+                </div>
+                <div class="split lab">
+                    <article class="rail">
+                        <div class="bar">
+                            <h2>Experiment</h2>
+                            <small>Isolated · GET</small>
+                        </div>
+                        <fieldset id="experiment"></fieldset>
+                    </article>
+                    <div class="stack">
+                        <div class="bar">
+                            <h2>Paired workload</h2>
+                            <small>Same operation seeds · slower client limits intake</small
+                            ><button id="json">JSON ↓</button><button id="csv">CSV ↓</button>
+                        </div>
+                        <article>
+                            <div class="bar">
+                                <h2>Circuit breaker</h2>
+                                <output id="breaker"></output>
+                            </div>
+                            <div id="transitions"></div>
+                        </article>
+                        <div class="columns" id="clients"></div>
+                        <div class="columns" id="logs"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="Settings" hidden>
+                <h1>Settings</h1>
+                <article>
+                    <h2>Display</h2>
+                    <label><input type="checkbox" id="motion" /> Disable replay motion</label>
+                    <label><input type="checkbox" id="compact" /> Compact traffic rows</label>
+                    <h2>Session</h2>
+                    <dl id="info"></dl>
+                </article>
+            </section>
+        </main>
+        <div id="tip" hidden></div>
+    </body>
+</html>

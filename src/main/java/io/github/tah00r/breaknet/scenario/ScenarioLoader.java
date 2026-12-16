@@ -34,6 +34,7 @@ public final class ScenarioLoader {
             "failureRate",
             "failureStatus",
             "disconnectRate",
+            "corruptionMode",
             "corruptionRate",
             "uploadBytesPerSecond",
             "downloadBytesPerSecond",
@@ -70,6 +71,12 @@ public final class ScenarioLoader {
         return parseTree(mapper.readTree(yaml));
     }
 
+    public JsonNode document(String yaml) throws IOException {
+        JsonNode tree = mapper.readTree(yaml);
+        parseTree(tree);
+        return tree;
+    }
+
     private Scenario parseTree(JsonNode root) {
         validateObject(root, ROOT_FIELDS, "scenario");
 
@@ -92,7 +99,7 @@ public final class ScenarioLoader {
         for (int i = 0; i < stepsNode.size(); i++) {
             try {
                 steps.add(parseStep(stepsNode.get(i), i));
-            } catch (IllegalArgumentException exception) {
+            } catch (IllegalArgumentException | ArithmeticException exception) {
                 throw new IllegalArgumentException(
                         "Invalid step " + (i + 1)
                                 + ": " + exception.getMessage(),
@@ -180,6 +187,10 @@ public final class ScenarioLoader {
                 .withBandwidth(upload, download)
                 .withBlackout(blackout)
                 .withEnabled(enabled);
+        if (node.has("corruptionMode")) {
+            config = config.withMode(io.github.tah00r.breaknet.fault.corruption.CorruptionMode
+                    .valueOf(text(node, "corruptionMode", null)));
+        }
 
         return new ScenarioStep(
                 name,

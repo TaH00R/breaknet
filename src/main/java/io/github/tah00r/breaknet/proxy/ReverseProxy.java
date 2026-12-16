@@ -38,6 +38,7 @@ import java.util.random.RandomGenerator;
 
 public final class ReverseProxy implements AutoCloseable {
 
+    private final java.util.function.Function<String, FaultConfig> experiment;
     private final ProxyConfig config;
     private final FaultConfigStore faultStore;
     private final FaultEngine faultEngine;
@@ -47,6 +48,9 @@ public final class ReverseProxy implements AutoCloseable {
     private final HttpClient client;
     private final ExecutorService executor;
     private final Semaphore requestPermits;
+    private final java.util.concurrent.ScheduledThreadPoolExecutor deadlines =
+            new java.util.concurrent.ScheduledThreadPoolExecutor(1,
+                    Thread.ofPlatform().daemon().name("breaknet-deadlines").factory());
 
     private final AtomicBoolean started = new AtomicBoolean();
     private final AtomicBoolean closed = new AtomicBoolean();
@@ -77,6 +81,14 @@ public final class ReverseProxy implements AutoCloseable {
             MetricsEngine metrics
     ) throws IOException {
 
+        this(config, faultStore, faultEngine, metrics, null);
+    }
+
+    public ReverseProxy(ProxyConfig config, FaultConfigStore faultStore,
+                        FaultEngine faultEngine, MetricsEngine metrics,
+                        java.util.function.Function<String, FaultConfig> experiment) throws IOException {
+        this.experiment = experiment;
+        deadlines.setRemoveOnCancelPolicy(true);
         this.config = Objects.requireNonNull(config);
         this.faultStore = Objects.requireNonNull(faultStore);
         this.faultEngine = Objects.requireNonNull(faultEngine);
@@ -94,7 +106,9 @@ public final class ReverseProxy implements AutoCloseable {
         this.executor =
                 Executors.newVirtualThreadPerTaskExecutor();
 
-        this.client = HttpClient.newBuilder()
+        var clientBuilder = HttpClient.newBuilder();
+        if (experiment != null) clientBuilder.proxy(HttpClient.Builder.NO_PROXY);
+        this.client = clientBuilder
                 .connectTimeout(config.connectTimeout())
                 .followRedirects(HttpClient.Redirect.NEVER)
                 .version(HttpClient.Version.HTTP_1_1)
@@ -165,7 +179,8 @@ public final class ReverseProxy implements AutoCloseable {
                 return;
             }
 
-            FaultConfig faults = faultStore.snapshot();
+            FaultConfig faults = experiment == null ? faultStore.snapshot()
+                    : experiment.apply(exchange.getRequestURI().getRawPath());
 
             if (faultEngine.isBlackout(faults)) {
                 trace.mark(FaultType.BLACKOUT);
@@ -308,6 +323,7 @@ public final class ReverseProxy implements AutoCloseable {
                 requestBody(exchange, faults, trace)
         );
 
+        long startedAt = System.nanoTime();
         HttpResponse<InputStream> response = client.send(
                 builder.build(),
                 HttpResponse.BodyHandlers.ofInputStream()
@@ -321,16 +337,24 @@ public final class ReverseProxy implements AutoCloseable {
                 return RequestOutcome.DROPPED;
             }
 
-            forwardResponse(
-                    exchange,
-                    response,
-                    body,
-                    faults,
-                    random,
-                    trace
-            );
-
-            return RequestOutcome.FORWARDED;
+            Thread handler = Thread.currentThread();
+            long remaining = config.requestTimeout().toNanos() - (System.nanoTime() - startedAt);
+            var expired = new AtomicBoolean();
+            var timer = deadlines.schedule(() -> {
+                expired.set(true);
+                handler.interrupt();
+            }, Math.max(0, remaining), java.util.concurrent.TimeUnit.NANOSECONDS);
+            try {
+                forwardResponse(exchange, response, body, faults, random, trace);
+                return expired.get() ? RequestOutcome.TIMEOUT : RequestOutcome.FORWARDED;
+            } catch (IOException failure) {
+                if (expired.get()) return RequestOutcome.TIMEOUT;
+                if (handler.isInterrupted() || failure instanceof java.io.InterruptedIOException)
+                    return RequestOutcome.INTERRUPTED;
+                throw failure;
+            } finally {
+                timer.cancel(false);
+            }
         }
     }
 
@@ -490,11 +514,10 @@ public final class ReverseProxy implements AutoCloseable {
                 && random != null
                 && faultEngine.shouldCorrupt(faults, random)) {
 
-            CorruptedBody corrupted = faultEngine.corrupt(
-                    body,
-                    length,
-                    random
-            );
+            CorruptedBody corrupted = faults.corruptionMode() == null
+                    ? faultEngine.corrupt(body, length, random)
+                    : io.github.tah00r.breaknet.fault.corruption.CorruptionFault.apply(
+                            body, length, faults.corruptionMode(), random);
 
             outgoing = corrupted.stream();
             length = corrupted.contentLength();
@@ -660,7 +683,8 @@ public final class ReverseProxy implements AutoCloseable {
     @Override
     public void close() {
         if (closed.compareAndSet(false, true)) {
-            server.stop(1);
+            server.stop(experiment == null ? 1 : 0);
+            deadlines.shutdownNow();
             executor.shutdownNow();
             client.shutdownNow();
         }

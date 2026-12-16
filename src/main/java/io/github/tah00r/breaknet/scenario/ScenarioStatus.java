@@ -8,6 +8,8 @@ public record ScenarioStatus(
         int totalSteps,
         long completedCycles,
         long remainingMs,
-        boolean repeat
+        boolean repeat,
+        java.util.List<Step> timeline
 ) {
+    public record Step(String name, long durationMs) {}
 }

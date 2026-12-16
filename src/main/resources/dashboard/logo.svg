@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BreakNet">
+  <title>BreakNet</title>
+  <path fill="#ff4b55" fill-rule="evenodd" d="M7 4h36l12 10v11l-6 5H31L45 9 15 37h12L7 58zm13 11v11h2l12-11z"/>
+  <path fill="#ff4b55" fill-rule="evenodd" d="M54 32l5 5v12L46 60H13l32-26h6zm-9 9-10 8h8l4-3v-5z"/>
+</svg>

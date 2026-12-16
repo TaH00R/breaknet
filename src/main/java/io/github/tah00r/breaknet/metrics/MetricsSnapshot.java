@@ -8,6 +8,7 @@ public record MetricsSnapshot(
         long completedRequests,
         long activeRequests,
         long faultedRequests,
+        long httpErrors,
         long uploadedBytes,
         long downloadedBytes,
         double requestsPerSecond,

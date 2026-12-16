@@ -19,6 +19,7 @@ public final class MetricsEngine {
     private final LongAdder total = new LongAdder();
     private final LongAdder completed = new LongAdder();
     private final LongAdder active = new LongAdder();
+    private long httpErrors;
     private final LongAdder faulted = new LongAdder();
     private final LongAdder uploaded = new LongAdder();
     private final LongAdder downloaded = new LongAdder();
@@ -57,7 +58,7 @@ public final class MetricsEngine {
         }
     }
 
-    public RequestTrace begin(String method, String path) {
+    public synchronized RequestTrace begin(String method, String path) {
         long id = sequence.incrementAndGet();
 
         total.increment();
@@ -87,7 +88,8 @@ public final class MetricsEngine {
         rateWindow.record(0, 0, bytes);
     }
 
-    void complete(RequestEvent event) {
+    synchronized void complete(RequestEvent event) {
+        if (event.status() >= 400) httpErrors++;
         completed.increment();
         active.decrement();
 
@@ -134,7 +136,7 @@ public final class MetricsEngine {
         }
     }
 
-    public MetricsSnapshot snapshot() {
+    public synchronized MetricsSnapshot snapshot() {
         long[] samples;
 
         synchronized (history) {
@@ -173,6 +175,7 @@ public final class MetricsEngine {
                 completed.sum(),
                 active.sum(),
                 faulted.sum(),
+                httpErrors,
                 uploaded.sum(),
                 downloaded.sum(),
                 rates.requestsPerSecond(),
