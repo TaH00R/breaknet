@@ -11,6 +11,11 @@ import io.github.tah00r.breaknet.fault.FaultEngine;
 import io.github.tah00r.breaknet.fault.bandwidth.BandwidthFault;
 import io.github.tah00r.breaknet.fault.corruption.CorruptedBody;
 import io.github.tah00r.breaknet.fault.corruption.CorruptionMode;
+import io.github.tah00r.breaknet.metrics.CountingInputStream;
+import io.github.tah00r.breaknet.metrics.FaultType;
+import io.github.tah00r.breaknet.metrics.MetricsEngine;
+import io.github.tah00r.breaknet.metrics.RequestOutcome;
+import io.github.tah00r.breaknet.metrics.RequestTrace;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -36,14 +41,15 @@ public final class ReverseProxy implements AutoCloseable {
     private final ProxyConfig config;
     private final FaultConfigStore faultStore;
     private final FaultEngine faultEngine;
+    private final MetricsEngine metrics;
 
     private final HttpServer server;
     private final HttpClient client;
     private final ExecutorService executor;
     private final Semaphore requestPermits;
 
-    private final AtomicBoolean started = new AtomicBoolean(false);
-    private final AtomicBoolean closed = new AtomicBoolean(false);
+    private final AtomicBoolean started = new AtomicBoolean();
+    private final AtomicBoolean closed = new AtomicBoolean();
 
     public ReverseProxy(ProxyConfig config) throws IOException {
         this(config, new FaultConfigStore(), new FaultEngine());
@@ -61,10 +67,20 @@ public final class ReverseProxy implements AutoCloseable {
             FaultConfigStore faultStore,
             FaultEngine faultEngine
     ) throws IOException {
+        this(config, faultStore, faultEngine, new MetricsEngine());
+    }
+
+    public ReverseProxy(
+            ProxyConfig config,
+            FaultConfigStore faultStore,
+            FaultEngine faultEngine,
+            MetricsEngine metrics
+    ) throws IOException {
 
         this.config = Objects.requireNonNull(config);
         this.faultStore = Objects.requireNonNull(faultStore);
         this.faultEngine = Objects.requireNonNull(faultEngine);
+        this.metrics = Objects.requireNonNull(metrics);
 
         this.requestPermits = new Semaphore(
                 config.maxConcurrentRequests()
@@ -106,42 +122,63 @@ public final class ReverseProxy implements AutoCloseable {
         return faultStore;
     }
 
-    private void handle(HttpExchange exchange) {
+    public MetricsEngine metrics() {
+        return metrics;
+    }
 
-        if (!requestPermits.tryAcquire()) {
-            try {
+    private void handle(HttpExchange exchange) {
+        RequestTrace trace = metrics.begin(
+                exchange.getRequestMethod(),
+                exchange.getRequestURI().getRawPath()
+        );
+
+        boolean admitted = false;
+
+        RequestOutcome outcome = RequestOutcome.PROXY_ERROR;
+
+        try {
+            admitted = requestPermits.tryAcquire();
+
+            if (!admitted) {
+                outcome = RequestOutcome.REJECTED;
+
                 sendError(
                         exchange,
                         503,
                         "BreakNet concurrency limit reached"
                 );
-            } finally {
-                exchange.close();
+
+                return;
             }
 
-            return;
-        }
-
-        try {
             if (exchange.getRequestMethod()
                     .equalsIgnoreCase("CONNECT")) {
+
+                outcome = RequestOutcome.INVALID_REQUEST;
+
                 sendError(
                         exchange,
                         501,
                         "CONNECT tunnelling is not supported"
                 );
+
                 return;
             }
 
             FaultConfig faults = faultStore.snapshot();
 
             if (faultEngine.isBlackout(faults)) {
+                trace.mark(FaultType.BLACKOUT);
+
+                outcome = RequestOutcome.BLACKOUT;
+
                 sendInjectedError(
                         exchange,
                         503,
                         "blackout",
                         "BreakNet simulated network blackout"
                 );
+
                 return;
             }
 
@@ -152,15 +189,25 @@ public final class ReverseProxy implements AutoCloseable {
             boolean disconnect = false;
 
             if (random != null) {
-                faultEngine.beforeRequest(faults, random);
+                long delay = faultEngine.beforeRequest(
+                        faults,
+                        random
+                );
+
+                trace.recordDelay(delay);
 
                 if (faultEngine.shouldFail(faults, random)) {
+                    trace.mark(FaultType.HTTP_ERROR);
+
+                    outcome = RequestOutcome.INJECTED_ERROR;
+
                     sendInjectedError(
                             exchange,
                             faults.failureStatus(),
                             "http-error",
                             "BreakNet injected HTTP failure"
                     );
+
                     return;
                 }
 
@@ -170,35 +217,70 @@ public final class ReverseProxy implements AutoCloseable {
                 );
             }
 
-            forward(exchange, faults, random, disconnect);
+            outcome = forward(
+                    exchange,
+                    faults,
+                    random,
+                    disconnect,
+                    trace
+            );
 
         } catch (HttpTimeoutException exception) {
+
+            outcome = RequestOutcome.TIMEOUT;
+
             sendError(exchange, 504, "Upstream timeout");
 
         } catch (InterruptedException exception) {
+
+            outcome = RequestOutcome.INTERRUPTED;
+
             Thread.currentThread().interrupt();
+
             sendError(exchange, 503, "Request interrupted");
 
         } catch (IOException exception) {
-            sendError(exchange, 502, "Upstream communication failed");
+
+            outcome = exchange.getResponseCode() == -1
+                    ? RequestOutcome.UPSTREAM_ERROR
+                    : RequestOutcome.PROXY_ERROR;
+
+            sendError(
+                    exchange,
+                    502,
+                    "Upstream communication failed"
+            );
 
         } catch (IllegalArgumentException exception) {
+
+            outcome = RequestOutcome.INVALID_REQUEST;
+
             sendError(exchange, 400, "Invalid request");
 
         } finally {
             try {
                 exchange.close();
             } finally {
-                requestPermits.release();
+                try {
+                    trace.finish(
+                            exchange.getResponseCode(),
+                            outcome
+                    );
+                } finally {
+                    if (admitted) {
+                        requestPermits.release();
+                    }
+                }
             }
         }
     }
 
-    private void forward(
+    private RequestOutcome forward(
             HttpExchange exchange,
             FaultConfig faults,
             RandomGenerator random,
-            boolean disconnect
+            boolean disconnect,
+            RequestTrace trace
     ) throws IOException, InterruptedException {
 
         URI destination = resolveTarget(
@@ -223,7 +305,7 @@ public final class ReverseProxy implements AutoCloseable {
 
         builder.method(
                 exchange.getRequestMethod(),
-                requestBody(exchange, faults)
+                requestBody(exchange, faults, trace)
         );
 
         HttpResponse<InputStream> response = client.send(
@@ -233,8 +315,10 @@ public final class ReverseProxy implements AutoCloseable {
 
         try (InputStream body = response.body()) {
             if (disconnect) {
+                trace.mark(FaultType.RESPONSE_DROP);
                 exchange.close();
-                return;
+
+                return RequestOutcome.DROPPED;
             }
 
             forwardResponse(
@@ -242,14 +326,40 @@ public final class ReverseProxy implements AutoCloseable {
                     response,
                     body,
                     faults,
-                    random
+                    random,
+                    trace
             );
+
+            return RequestOutcome.FORWARDED;
         }
+    }
+
+    private InputStream uploadStream(
+            HttpExchange exchange,
+            FaultConfig faults,
+            RequestTrace trace
+    ) {
+        InputStream input = BandwidthFault.wrapUpload(
+                faults,
+                exchange.getRequestBody()
+        );
+
+        boolean throttled = faults.enabled()
+                && faults.uploadBytesPerSecond() > 0;
+
+        return new CountingInputStream(input, bytes -> {
+            if (throttled) {
+                trace.mark(FaultType.UPLOAD_THROTTLE);
+            }
+
+            trace.recordUpload(bytes);
+        });
     }
 
     private HttpRequest.BodyPublisher requestBody(
             HttpExchange exchange,
-            FaultConfig faults
+            FaultConfig faults,
+            RequestTrace trace
     ) {
         String length = exchange.getRequestHeaders()
                 .getFirst("Content-Length");
@@ -259,10 +369,7 @@ public final class ReverseProxy implements AutoCloseable {
 
         if (encoding != null) {
             return HttpRequest.BodyPublishers.ofInputStream(
-                    () -> BandwidthFault.wrapUpload(
-                            faults,
-                            exchange.getRequestBody()
-                    )
+                    () -> uploadStream(exchange, faults, trace)
             );
         }
 
@@ -280,10 +387,7 @@ public final class ReverseProxy implements AutoCloseable {
 
         return HttpRequest.BodyPublishers.fromPublisher(
                 HttpRequest.BodyPublishers.ofInputStream(
-                        () -> BandwidthFault.wrapUpload(
-                                faults,
-                                exchange.getRequestBody()
-                        )
+                        () -> uploadStream(exchange, faults, trace)
                 ),
                 contentLength
         );
@@ -330,7 +434,8 @@ public final class ReverseProxy implements AutoCloseable {
             HttpResponse<InputStream> response,
             InputStream body,
             FaultConfig faults,
-            RandomGenerator random
+            RandomGenerator random,
+            RequestTrace trace
     ) throws IOException {
 
         Set<String> excluded = HeaderFilter.excludedHeaders(
@@ -394,6 +499,8 @@ public final class ReverseProxy implements AutoCloseable {
             outgoing = corrupted.stream();
             length = corrupted.contentLength();
 
+            trace.mark(FaultType.CORRUPTION);
+
             adjustCorruptedHeaders(
                     exchange,
                     corrupted.mode()
@@ -420,8 +527,24 @@ public final class ReverseProxy implements AutoCloseable {
                 length > 0 ? length : 0
         );
 
+        boolean throttled = faults.enabled()
+                && faults.downloadBytesPerSecond() > 0;
+
         try (OutputStream output = exchange.getResponseBody()) {
-            outgoing.transferTo(output);
+
+            byte[] buffer = new byte[8192];
+
+            int count;
+
+            while ((count = outgoing.read(buffer)) != -1) {
+                output.write(buffer, 0, count);
+
+                if (throttled) {
+                    trace.mark(FaultType.DOWNLOAD_THROTTLE);
+                }
+
+                trace.recordDownload(count);
+            }
         }
     }
 
@@ -441,11 +564,7 @@ public final class ReverseProxy implements AutoCloseable {
         headers.remove("Accept-Ranges");
 
         headers.set("Cache-Control", "no-store");
-
-        headers.set(
-                "X-BreakNet-Fault",
-                "corruption"
-        );
+        headers.set("X-BreakNet-Fault", "corruption");
 
         headers.set(
                 "X-BreakNet-Corruption",

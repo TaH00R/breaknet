@@ -1,0 +1,32 @@
+name: server-meltdown
+repeat: false
+
+steps:
+  - name: Normal operation
+    duration: 5s
+    preset: IDEAL
+
+  - name: Increasing load
+    duration: 10s
+    latencyMs: 500
+    jitterMs: 200
+    failureRate: 0.1
+
+  - name: Server overloaded
+    duration: 10s
+    latencyMs: 1500
+    jitterMs: 500
+    failureRate: 0.4
+
+  - name: Total failure
+    duration: 5s
+    preset: BLACKOUT
+
+  - name: Partial recovery
+    duration: 10s
+    latencyMs: 300
+    failureRate: 0.05
+
+  - name: Fully recovered
+    duration: 5s
+    preset: IDEAL

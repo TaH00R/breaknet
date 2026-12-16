@@ -1,0 +1,26 @@
+name: nightmare
+repeat: true
+
+steps:
+  - name: High latency
+    duration: 10s
+    latencyMs: 2000
+    jitterMs: 1000
+
+  - name: Unreliable responses
+    duration: 10s
+    disconnectRate: 0.3
+    corruptionRate: 0.4
+
+  - name: Limited bandwidth
+    duration: 10s
+    uploadBytesPerSecond: 16384
+    downloadBytesPerSecond: 32768
+
+  - name: Everything breaks
+    duration: 15s
+    preset: NIGHTMARE
+
+  - name: Complete blackout
+    duration: 5s
+    preset: BLACKOUT

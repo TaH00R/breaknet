@@ -1,0 +1,24 @@
+name: mobile-journey
+repeat: true
+
+steps:
+  - name: Healthy WiFi
+    duration: 10s
+    preset: IDEAL
+
+  - name: Mobile data
+    duration: 15s
+    preset: MOBILE_3G
+
+  - name: Unstable WiFi
+    duration: 10s
+    preset: UNSTABLE_WIFI
+    failureRate: 0.25
+
+  - name: Network outage
+    duration: 5s
+    preset: BLACKOUT
+
+  - name: Recovery
+    duration: 10s
+    preset: IDEAL
