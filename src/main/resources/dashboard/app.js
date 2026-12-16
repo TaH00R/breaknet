@@ -147,14 +147,65 @@ function navigate() {
 }
 for (const p of pages) $("nav").append(Object.assign(make("a", p.toLowerCase()), { href: "#" + p }));
 window.onhashchange = navigate;
-for (const key of ["motion", "compact"]) {
-    $(key).checked = localStorage.getItem(key) === "true";
-    $(key).onchange = () => {
-        document.body.classList.toggle(key, $(key).checked);
-        localStorage.setItem(key, $(key).checked);
-    };
-    $(key).onchange();
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const displayDefaults = { motion: "false", compact: "false", "chart-range": "60" };
+const motionNote = $("motion-note").textContent;
+for (const item of $("range").options) $("chart-range").append(item.cloneNode(true));
+
+function updateMotion() {
+    if (reduced.matches || $("motion").checked) $("pulses").replaceChildren();
+    $("motion-note").textContent = reduced.matches
+        ? "Your system already reduces motion."
+        : motionNote;
 }
+
+function applyDisplay(key, value) {
+    if (key === "chart-range") {
+        const valid = Array.from($("range").options).some((item) => item.value === value);
+        $("range").value = $("chart-range").value = valid ? value : displayDefaults[key];
+        if (page === "Overview") overview();
+    } else {
+        $(key).checked = value === "true";
+        if (key === "compact") document.body.classList.toggle("compact", $("compact").checked);
+        else updateMotion();
+    }
+}
+
+function storageUnavailable() {
+    $("preference-status").textContent = "Browser storage unavailable. Changes last until reload.";
+    $("preference-status").className = "amber";
+}
+
+function saveDisplay(key, value) {
+    applyDisplay(key, value);
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        storageUnavailable();
+    }
+}
+
+for (const [key, initial] of Object.entries(displayDefaults)) {
+    let value = initial;
+    try {
+        value = localStorage.getItem(key) ?? initial;
+    } catch {
+        storageUnavailable();
+    }
+    applyDisplay(key, value);
+    $(key).onchange = () => saveDisplay(key, key === "chart-range" ? $(key).value : String($(key).checked));
+}
+$("reset-display").onclick = () => {
+    for (const [key, value] of Object.entries(displayDefaults)) saveDisplay(key, value);
+};
+reduced.addEventListener("change", updateMotion);
+window.addEventListener("storage", ({ key, newValue }) => {
+    if (key === null) {
+        for (const [name, value] of Object.entries(displayDefaults)) applyDisplay(name, value);
+    } else if (Object.hasOwn(displayDefaults, key)) {
+        applyDisplay(key, newValue ?? displayDefaults[key]);
+    }
+});
 
 function controlState(message) {
     const locked = scenario?.state === "RUNNING";
@@ -314,7 +365,6 @@ function colored(text, i) {
     return span;
 }
 labels.forEach((s, i) => $("states").append(colored("● " + s, i)));
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function replay(batch) {
     if (page !== "Overview" || document.hidden || !batch.length) return;
     $("activity").textContent = labels[eventKind(batch[0])] + " #" + batch[0].id;
@@ -446,7 +496,7 @@ function overview() {
         ),
     );
 }
-$("range").onchange = overview;
+$("range").onchange = () => saveDisplay("chart-range", $("range").value);
 let pausedEvents = [],
     traffic = [],
     paused = false,
@@ -1130,7 +1180,13 @@ function telemetry({ metrics: m, events, config: c, scenario: s, info, time, rev
         $("route").textContent = info.proxy + " → " + info.target;
         $("mode").options[0].textContent = "Default · " + info.mode;
         if (info.version) $("brand-version").textContent = "v" + info.version;
-        $("info").replaceChildren(details(info));
+        $("info").replaceChildren(details({
+            "Proxy listener": info.proxy,
+            "Upstream": info.target,
+            "Default corruption": info.mode,
+            "Version": info.version || "Unknown",
+            "Session ID": info.session,
+        }));
         if (page === "Playground") poll();
     }
     $("traffic-command").value = trafficCommand(info.proxy);

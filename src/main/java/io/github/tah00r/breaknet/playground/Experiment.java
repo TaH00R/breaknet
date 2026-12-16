@@ -143,11 +143,12 @@ final class Experiment {
                             config.random(id, i + 100));
                     NANOSECONDS.sleep(Math.min(deadline - System.nanoTime(), MILLISECONDS.toNanos(wait)));
                 }
-                long remaining = deadline - System.nanoTime();
-                if (remaining <= 0 || cancelled) break;
-                long limit = Math.min(remaining, MILLISECONDS.toNanos(config.timeoutMs()));
                 var uri = URI.create("http://127.0.0.1:" + port + prefix + id + "/" + i);
-                var request = HttpRequest.newBuilder(uri).timeout(Duration.ofNanos(limit)).GET().build();
+                var request = HttpRequest.newBuilder(uri).GET().build();
+                long attemptStart = System.nanoTime();
+                long remaining = deadline - attemptStart;
+                if (remaining <= 0 || cancelled) break;
+                long attemptDeadline = attemptStart + Math.min(remaining, MILLISECONDS.toNanos(config.timeoutMs()));
                 int status = 0;
                 boolean invalid = false;
                 String result = "IO";
@@ -155,7 +156,7 @@ final class Experiment {
                 stats.attempt(i);
                 var future = client.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray());
                 try {
-                    var response = future.get(limit, NANOSECONDS);
+                    var response = future.get(attemptDeadline - System.nanoTime(), NANOSECONDS);
                     status = response.statusCode();
                     invalid = status == 200 && !service.valid(response.body());
                     success = status == 200 && !invalid;
@@ -177,7 +178,7 @@ final class Experiment {
             Thread.currentThread().interrupt();
         } finally {
             long end = System.nanoTime();
-            boolean expired = end >= deadline;
+            boolean expired = deadline - end <= 0;
             success &= !expired;
             boolean aborted = cancelled || Thread.currentThread().isInterrupted();
             if (resilientClient && ticket >= 0 && !aborted) breaker.complete(ticket, success);

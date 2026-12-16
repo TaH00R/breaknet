@@ -160,6 +160,11 @@ class PlaygroundTest {
         assertEquals(1,r.resilient().requests());
         assertEquals(1,r.resilient().deadlines());
         assertEquals(1,r.naive().deadlines());
+        for (var client : java.util.List.of(r.naive(), r.resilient())) {
+            assertEquals(1, client.requests());
+            assertEquals("TIMEOUT", client.events().getFirst().result());
+            assertTrue(client.p50() >= 50, "Timed out before the total deadline");
+        }
     }
 
     @Test

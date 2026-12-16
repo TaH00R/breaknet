@@ -214,14 +214,31 @@
                 </div>
             </section>
             <section id="Settings" hidden>
-                <h1>settings</h1>
-                <article>
-                    <h2>Display</h2>
-                    <label><input type="checkbox" id="motion" /> Disable replay motion</label>
-                    <label><input type="checkbox" id="compact" /> Compact traffic rows</label>
-                    <h2>Session</h2>
-                    <dl id="info"></dl>
-                </article>
+                <div class="bar">
+                    <div class="page-title"><small>workspace / preferences</small><h1>settings</h1></div>
+                </div>
+                <div class="columns">
+                    <article>
+                        <div class="bar"><h2>display</h2><button id="reset-display">Restore defaults</button></div>
+                        <label for="motion">
+                            <span>Disable replay motion<small id="motion-note">Hide moving markers on the overview map.</small></span>
+                            <input type="checkbox" id="motion" />
+                        </label>
+                        <label for="compact">
+                            <span>Compact traffic rows<small>Reduce row spacing in request tables.</small></span>
+                            <input type="checkbox" id="compact" />
+                        </label>
+                        <label for="chart-range">
+                            <span>Chart range<small>Time window for overview charts.</small></span>
+                            <select id="chart-range"></select>
+                        </label>
+                        <small id="preference-status" role="status">Changes are saved in this browser.</small>
+                    </article>
+                    <article>
+                        <div class="bar"><h2>session</h2><small>Read only</small></div>
+                        <div id="info">Waiting for telemetry</div>
+                    </article>
+                </div>
             </section>
         </main>
         <div id="tip" hidden></div>

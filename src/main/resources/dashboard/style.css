@@ -326,7 +326,8 @@ tr:hover,
 .selected {
     background: #20262f;
 }
-.compact td {
+.compact #table td,
+.compact #recent td {
     padding-block: 5px;
 }
 aside {
@@ -433,12 +434,38 @@ summary {
 .stats b {
     color: #eef2fa;
 }
-#Settings article {
-    max-width: 660px;
+#Settings .columns {
+    align-items: start;
 }
-#Settings h2,
 #Settings label {
-    margin: 15px 0;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+}
+#Settings label small {
+    display: block;
+    margin-top: 4px;
+}
+#Settings input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+}
+#Settings label > :last-child {
+    flex: none;
+}
+#preference-status {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+}
+#info dl {
+    margin: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    grid-template-columns: minmax(86px, 25%) 1fr;
+    line-height: 1.5;
 }
 #logs .scroll {
     max-height: 240px;
