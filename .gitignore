@@ -21,3 +21,5 @@ benchmarks/results/
 /AGENTS.md
 
 benchmarks/__pycache__/
+
+/dist/

@@ -1,13 +1,13 @@
 package io.github.tah00r.breaknet.cli;
 
-import picocli.CommandLine;
+import io.github.tah00r.breaknet.Version;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Spec;
 import picocli.CommandLine.Model.CommandSpec;
 
 @Command(
         name = "breaknet",
-        version = "BreakNet 0.1.0",
+        version = "BreakNet " + Version.VALUE,
         description = "Bad networks. Better software.",
         mixinStandardHelpOptions = true,
         subcommands = {

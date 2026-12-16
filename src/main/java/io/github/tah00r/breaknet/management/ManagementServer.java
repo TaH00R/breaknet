@@ -70,7 +70,8 @@ public final class ManagementServer implements AutoCloseable {
     public ManagementServer(int port, FaultConfigStore store, MetricsEngine metrics,
                             ScenarioRunner runner, String proxy, String target, String mode) throws IOException {
         info = Map.of("proxy", proxy, "target", target, "mode", mode,
-                "session", java.util.UUID.randomUUID().toString());
+                "session", java.util.UUID.randomUUID().toString(),
+                "version", io.github.tah00r.breaknet.Version.VALUE);
         this.store = Objects.requireNonNull(store);
         this.metrics = Objects.requireNonNull(metrics);
         this.runner = Objects.requireNonNull(runner);

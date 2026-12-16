@@ -32,6 +32,7 @@ function notify(message, error = false) {
 }
 
 async function api(path, method = "GET", body = undefined, type = "application/json") {
+    const requestSession = session;
     const options = {
         method,
         cache: "no-store",
@@ -50,7 +51,9 @@ async function api(path, method = "GET", body = undefined, type = "application/j
         throw new Error(data.error || `HTTP ${response.status}`);
     }
 
-    if (response.headers.has("X-Revision")) revision = +response.headers.get("X-Revision");
+    if (requestSession === session && response.headers.has("X-Revision")) {
+        revision = Math.max(revision, +response.headers.get("X-Revision"));
+    }
     return data;
 }
 
@@ -130,12 +133,19 @@ function download(name, data, type) {
 function navigate() {
     page = pages.find((p) => location.hash === "#" + p) || pages[0];
     for (const p of pages) $(p).hidden = page !== p;
-    for (const a of $("nav").children) a.classList.toggle("active", a.textContent === page);
+    for (const a of $("nav").children) {
+        const active = a.hash === "#" + page;
+        a.classList.toggle("active", active);
+        if (active) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+    }
+    $("inspect").hidden = true;
+    $("tip").hidden = true;
     window.scrollTo(0, 0);
     refresh();
     if (page === "Playground") poll();
 }
-for (const p of pages) $("nav").append(Object.assign(make("a", p), { href: "#" + p }));
+for (const p of pages) $("nav").append(Object.assign(make("a", p.toLowerCase()), { href: "#" + p }));
 window.onhashchange = navigate;
 for (const key of ["motion", "compact"]) {
     $(key).checked = localStorage.getItem(key) === "true";
@@ -151,7 +161,7 @@ function controlState(message) {
     $("controls").disabled = !online || locked || !config;
     $("locked").hidden = !locked;
     $("apply").disabled = writing || !dirty;
-    $("undo").disabled = writing;
+    $("undo").disabled = writing || !dirty;
     $("start").disabled = locked || !online || writing;
     $("pending").textContent = !online
         ? "Disconnected"
@@ -160,7 +170,7 @@ function controlState(message) {
           : writing
             ? "Applying…"
             : message || (rejected ? "Rejected" : dirty ? "Pending" : "Applied");
-    $("pending").className = online && !dirty ? "green" : "amber";
+    $("pending").className = !online || rejected ? "red" : dirty || writing || locked ? "amber" : "green";
 }
 function presetFor(c) {
     return Object.keys(presets).find((p) => Object.keys(c).every((k) => c[k] === presets[p][k])) || "";
@@ -198,12 +208,15 @@ async function apply() {
         draft[k] = +$(k).value / (k.endsWith("Rate") ? 100 : 1);
     }
     const id = edits;
+    const requestSession = session;
     writing = true;
     rejected = false;
     controlState();
     let error;
     try {
-        config = await api("/api/config", "PUT", draft);
+        const next = await api("/api/config", "PUT", draft);
+        if (requestSession !== session) return;
+        config = next;
         if (edits === id) {
             dirty = false;
             fill(config);
@@ -351,14 +364,14 @@ chartDefs.forEach((def) => $("charts").append(figure(...def)));
 function chart(canvas, points, colors, start, end, names, relative = false) {
     const w = canvas.clientWidth,
         h = canvas.clientHeight,
-        d = window.devicePixelRatio || 1;
-    if (!w || !h) return;
+        d = Math.min(window.devicePixelRatio || 1, 2);
+    if (w < 80 || h < 40) return;
     canvas.width = w * d;
     canvas.height = h * d;
     const ctx = canvas.getContext("2d");
     ctx.scale(d, d);
     ctx.font = "10px monospace";
-    const max = relative && names[0] === "Success %" ? 100 : Math.max(1, ...points.flatMap((p) => p.v));
+    const max = (relative && names[0] === "Success %") || names.includes("HTTP errors") ? 100 : Math.max(1, ...points.flatMap((p) => p.v));
     const x = (t) => 48 + ((w - 55) * (t - start)) / Math.max(1, end - start);
     const y = (n) => h - 19 - ((h - 30) * n) / max;
     const time = (t) => (relative ? fixed(t / 1000) + "s" : clock(t));
@@ -370,7 +383,9 @@ function chart(canvas, points, colors, start, end, names, relative = false) {
         ctx.fillStyle = "#9ba9bb";
     }
     ctx.fillText(time(start), 48, h - 3);
-    ctx.fillText(time(end), w - 55, h - 3);
+    ctx.textAlign = "right";
+    ctx.fillText(time(end), w - 7, h - 3);
+    ctx.textAlign = "left";
     colors.forEach((color, i) => {
         ctx.beginPath();
         ctx.lineWidth = 1.6;
@@ -524,8 +539,10 @@ function table(rows, recent = false) {
         const tr = body.insertRow();
         tr.tabIndex = 0;
         tr.onclick = () => {
-            if (recent) location.hash = "Traffic";
-            inspect(e);
+            if (recent && page !== "Traffic") {
+                location.hash = "Traffic";
+                setTimeout(() => inspect(e), 30);
+            } else inspect(e);
         };
         tr.onkeydown = (ev) => {
             if (ev.key === "Enter") tr.click();
@@ -621,6 +638,7 @@ function writeYaml() {
         "\n";
     yamlVersion++;
     $("validation").textContent = "Draft · validate on start";
+    if (scenario) renderScenario(scenario);
 }
 function build() {
     const root = $("builder");
@@ -666,7 +684,7 @@ function build() {
             ["Delete", 0],
         ]) {
             const button = make("button", text);
-            button.disabled = i + move < 0 || i + move >= model.steps.length;
+            button.disabled = i + move < 0 || i + move >= model.steps.length || (!move && model.steps.length === 1);
             button.onclick = () => {
                 model.steps.splice(i, 1);
                 if (move) model.steps.splice(i + move, 0, s);
@@ -718,6 +736,7 @@ $("sync").onclick = async () => {
     }
 };
 $("add").onclick = () => {
+    if (model.steps.length >= 1000) return notify("Maximum 1000 steps", true);
     model.steps.push({ name: "New step", duration: "5s", preset: "IDEAL" });
     writeYaml();
     build();
@@ -774,7 +793,7 @@ function renderScenario(s) {
         .filter(Boolean)
         .join(" / ");
     const timeline = $("timeline");
-    const steps = s.timeline.length ? s.timeline : model.steps;
+    const steps = s.state === "RUNNING" && s.timeline.length ? s.timeline : model.steps;
     const key = JSON.stringify([s.stepIndex, steps]);
     if (key === lastTimeline) return;
     lastTimeline = key;
@@ -870,7 +889,9 @@ function setupExperiment({ profiles, defaults }) {
             .replace("Api", "API");
     const grid = make("div", undefined, "grid");
     for (const [k, label] of Object.entries(experimentLabels)) {
-        const n = Object.assign(input("number", defaults[k]), { id: "exp" + k, required: true });
+        const bounds = { seconds: [1,120], count: [1,3000], concurrency: [1,16], payloadBytes: [1,65536], seed: [-Number.MAX_SAFE_INTEGER,Number.MAX_SAFE_INTEGER], retries: [0,5], backoffMs: [0,2000], maxBackoffMs: [0,5000], timeoutMs: [1,5000], deadlineMs: [1,10000], threshold: [1,3000], cooldownMs: [1,30000], serviceDelayMs: [0,2000], serviceFailurePercent: [0,100] };
+        const [min, max] = bounds[k];
+        const n = Object.assign(input("number", defaults[k]), { id: "exp" + k, required: true, min, max, step: 1 });
         grid.append(labeled(label, n));
     }
     const fallback = input("checkbox", "");
@@ -892,10 +913,10 @@ function renderRun(data) {
     $("runstate").textContent =
         data.state +
         (data.config ? " · " + data.config.profile + " · " + fixed(data.elapsedMs / 1000) + "s" : "");
-    $("run").disabled = $("experiment").disabled = running || commanding;
-    $("cancel").disabled = !running || commanding;
+    $("run").disabled = $("experiment").disabled = running || commanding || !online;
+    $("cancel").disabled = !running || commanding || !online;
     for (const id of ["repeat", "reset", "json", "csv"])
-        $(id).disabled = !data.config || running || commanding;
+        $(id).disabled = !data.config || running || commanding || !online;
     $("clients").replaceChildren();
     $("logs").replaceChildren();
     for (const [i, key] of clients.entries()) {
@@ -992,9 +1013,10 @@ async function poll() {
     if (polling || commanding || page !== "Playground" || document.hidden) return;
     polling = true;
     const version = runVersion;
+    const requestSession = session;
     try {
         const data = await api("/api/playground/status");
-        if (version === runVersion) renderRun(data);
+        if (version === runVersion && requestSession === session) renderRun(data);
     } catch (e) {
         onError(e);
     } finally {
@@ -1002,13 +1024,16 @@ async function poll() {
     }
 }
 async function command(action, body) {
-    if (commanding) return;
+    if (commanding || !online) return;
     commanding = true;
+    const requestSession = session;
+    for (const id of ["run", "repeat", "reset", "cancel", "json", "csv"]) $(id).disabled = true;
+    $("experiment").disabled = true;
     runVersion++;
     try {
         const data = await api("/api/playground/" + action, "POST", body);
         commanding = false;
-        renderRun(data);
+        if (requestSession === session) renderRun(data);
     } catch (e) {
         onError(e);
         commanding = false;
@@ -1023,6 +1048,8 @@ $("run").onclick = () => {
         if (!Number.isSafeInteger(+n.value)) return notify("Use a safe integer for " + k, true);
         c[k] = +n.value;
     }
+    if (c.count > c.seconds * 100) return notify("Maximum 100 planned operations per second", true);
+    if (c.maxBackoffMs < c.backoffMs) return notify("Maximum backoff must be at least the initial backoff", true);
     command("start", c);
 };
 $("repeat").onclick = () => {
@@ -1043,7 +1070,7 @@ $("csv").onclick = () => {
     );
 };
 setInterval(() => {
-    if (result?.state === "RUNNING") poll();
+    if (page === "Playground" && online && (result?.state === "RUNNING" || !result)) poll();
 }, 650);
 
 let interrupted = true;
@@ -1058,6 +1085,15 @@ function refresh() {
 }
 function telemetry({ metrics: m, events, config: c, scenario: s, info, time, revision: r }) {
     if (session !== info.session) {
+        dirty = false;
+        rejected = false;
+        queued = false;
+        edits++;
+        clearTimeout(debounce);
+        config = null;
+        result = null;
+        runVersion++;
+        $("pulses").replaceChildren();
         lastTimeline = null;
         $("activity").textContent = "";
         revision = 0;
@@ -1072,9 +1108,13 @@ function telemetry({ metrics: m, events, config: c, scenario: s, info, time, rev
         $("inspect").hidden = true;
         $("route").textContent = info.proxy + " → " + info.target;
         $("mode").options[0].textContent = "Default · " + info.mode;
+        if (info.version) $("brand-version").textContent = "v" + info.version;
         $("info").replaceChildren(details(info));
+        if (page === "Playground") poll();
     }
+    const reconnected = !online;
     online = true;
+    if (reconnected && page === "Playground") poll();
     $("connection").textContent = "Connected";
     $("connection").className = "green";
     $("uptime").textContent = duration(m.uptimeSeconds);
@@ -1083,8 +1123,17 @@ function telemetry({ metrics: m, events, config: c, scenario: s, info, time, rev
         const changed = JSON.stringify(config) !== JSON.stringify(c);
         revision = r;
         config = c;
-        if (!dirty && changed) fill(c);
+        if (s.state === "RUNNING" && dirty) {
+            dirty = false;
+            rejected = false;
+            clearTimeout(debounce);
+            fill(c);
+        } else if (!dirty && changed) fill(c);
         $("current").textContent = presetFor(c) || "CUSTOM";
+        const state = $("route-state");
+        state.textContent = c.enabled && c.blackout ? "blackout / requests rejected at proxy" : c.enabled ? "fault engine enabled / HTTP traffic" : "passthrough / faults disabled";
+        state.className = "route-state " + (c.enabled && c.blackout ? "red" : c.enabled ? "amber" : "green");
+        $("map").classList.toggle("blackout", c.enabled && c.blackout);
     }
     controlState();
     const total = Math.max(1, m.completedRequests);
@@ -1117,13 +1166,17 @@ function telemetry({ metrics: m, events, config: c, scenario: s, info, time, rev
 }
 function connect() {
     const source = new EventSource("/api/stream");
-    source.addEventListener("telemetry", (e) => telemetry(JSON.parse(e.data)));
+    source.addEventListener("telemetry", (e) => {
+        try { telemetry(JSON.parse(e.data)); } catch (error) { onError(error); }
+    });
     source.onerror = () => {
         interrupted = true;
         online = false;
         $("connection").textContent = "Disconnected";
         $("connection").className = "red";
         $("start").disabled = $("stop").disabled = true;
+        for (const id of ["run", "repeat", "reset", "cancel", "json", "csv"]) $(id).disabled = true;
+        $("experiment").disabled = true;
         controlState();
         if (source.readyState === EventSource.CLOSED) setTimeout(connect, 3000);
     };

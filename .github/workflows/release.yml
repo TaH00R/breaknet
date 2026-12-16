@@ -1,0 +1,39 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+  package:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: mvn -B clean verify
+      - run: python scripts/package.py
+      - name: validate tag
+        run: |
+          version=$(java -jar target/breaknet.jar --version)
+          test "$GITHUB_REF_NAME" = "v${version#BreakNet }"
+      - name: check artifacts
+        working-directory: dist
+        run: sha256sum -c SHA256SUMS
+      - name: create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --draft --title "BreakNet $GITHUB_REF_NAME" --notes-file CHANGELOG.md

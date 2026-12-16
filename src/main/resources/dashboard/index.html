@@ -10,15 +10,15 @@
     </head>
     <body>
         <header>
-            <b class="brand"><img src="/logo.svg" width="32" height="32" alt="" />BREAKNET</b>
-            <nav id="nav"></nav>
+            <b class="brand"><img src="/logo.svg" width="32" height="32" alt="BREAKNET" />breaknet<span class="brand-dot">.</span></b><small id="brand-version" class="brand-version"></small>
+            <nav id="nav" aria-label="Workspace"></nav>
             <span id="connection">Connecting</span><time id="uptime"></time>
         </header>
         <div id="notice" role="alert" hidden></div>
         <main>
             <section id="Overview">
                 <div class="bar">
-                    <h1>Network overview</h1>
+                    <div class="page-title"><small>workspace / live</small><h1>network overview</h1></div>
                     <code id="route"></code><b id="current"></b>
                 </div>
                 <div class="metrics" id="metrics"></div>
@@ -26,8 +26,8 @@
                     <div class="stack">
                         <article>
                             <div class="bar">
-                                <h2>HTTP event replay</h2>
-                                <small>Illustrative timing · no packet capture</small
+                                <h2>network route</h2>
+                                <small>HTTP event replay · illustrative timing</small
                                 ><output id="activity"></output>
                             </div>
                             <svg
@@ -79,11 +79,11 @@
                                 </g>
                                 <g id="pulses"></g>
                             </svg>
-                            <div class="legend" id="states"></div>
+                            <div class="legend" id="states"></div><div id="route-state" class="route-state">waiting for telemetry</div>
                         </article>
                         <article>
                             <div class="bar">
-                                <h2>Signals</h2>
+                                <h2>signals</h2>
                                 <small id="samples"></small
                                 ><select id="range" aria-label="Chart range">
                                     <option value="60">Last 1 min</option>
@@ -95,7 +95,7 @@
                         </article>
                         <article>
                             <div class="bar">
-                                <h2>Recent activity</h2>
+                                <h2>recent activity</h2>
                                 <a href="#Traffic">Inspect traffic →</a>
                             </div>
                             <div id="recent" class="scroll"></div>
@@ -103,7 +103,7 @@
                     </div>
                     <article class="rail">
                         <div class="bar">
-                            <h2>Fault engine</h2>
+                            <h2>fault engine</h2>
                             <output id="pending"></output>
                         </div>
                         <fieldset id="controls" disabled>
@@ -113,7 +113,7 @@
                             </div>
                             <select id="preset" aria-label="Fault preset"></select>
                             <div id="fields"></div>
-                            <div class="bar">
+                            <div class="bar actions">
                                 <label><input type="checkbox" id="live" /> Live apply</label
                                 ><button id="undo">Revert</button
                                 ><button id="apply" class="primary">Apply</button>
@@ -125,7 +125,7 @@
             </section>
             <section id="Traffic" hidden>
                 <div class="bar">
-                    <h1>Traffic inspector</h1>
+                    <h1>traffic inspector</h1>
                     <small id="count"></small><button id="pause">Pause</button
                     ><button id="clear">Clear view</button>
                 </div>
@@ -139,7 +139,7 @@
             </section>
             <section id="Scenarios" hidden>
                 <div class="bar">
-                    <h1>Scenarios</h1>
+                    <h1>scenarios</h1>
                     <output id="phase"></output><button id="stop">Stop</button
                     ><button id="start" class="primary">Start scenario</button>
                 </div>
@@ -174,7 +174,7 @@
             </section>
             <section id="Playground" hidden>
                 <div class="bar">
-                    <h1>Chaos Playground</h1>
+                    <h1>chaos playground</h1>
                     <output id="runstate"></output><button id="reset">Reset</button
                     ><button id="repeat">Repeat</button><button id="cancel">Cancel</button
                     ><button id="run" class="primary">Run experiment</button>
@@ -206,7 +206,7 @@
                 </div>
             </section>
             <section id="Settings" hidden>
-                <h1>Settings</h1>
+                <h1>settings</h1>
                 <article>
                     <h2>Display</h2>
                     <label><input type="checkbox" id="motion" /> Disable replay motion</label>

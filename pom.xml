@@ -8,7 +8,7 @@
 
     <groupId>io.github.tah00r</groupId>
     <artifactId>breaknet</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
 
     <name>BreakNet</name>
     <description>Programmable network fault injection proxy</description>
@@ -35,10 +35,10 @@
         </dependency>
 
         <dependency>
-    <groupId>com.fasterxml.jackson.dataformat</groupId>
-    <artifactId>jackson-dataformat-yaml</artifactId>
-    <version>2.21.6</version>
-</dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-yaml</artifactId>
+            <version>2.21.6</version>
+        </dependency>
 
     </dependencies>
 

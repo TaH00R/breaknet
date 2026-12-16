@@ -289,7 +289,7 @@ public final class ProxyCommand implements Callable<Integer> {
             Scenario scenario
     ) {
         System.out.println();
-        System.out.println("BREAKNET v0.1.0");
+        System.out.println("BREAKNET v" + io.github.tah00r.breaknet.Version.VALUE);
         System.out.println("Bad networks. Better software.");
         System.out.println();
 

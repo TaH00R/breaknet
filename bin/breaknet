@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+if ! command -v java >/dev/null 2>&1; then
+    printf '%s\n' 'breaknet requires java 21 or newer' >&2
+    exit 127
+fi
+exec java -jar "$root/breaknet.jar" "$@"
