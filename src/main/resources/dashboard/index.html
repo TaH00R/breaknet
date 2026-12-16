@@ -80,6 +80,14 @@
                                 <g id="pulses"></g>
                             </svg>
                             <div class="legend" id="states"></div><div id="route-state" class="route-state">waiting for telemetry</div>
+                            <div id="traffic-welcome" class="traffic-welcome" hidden>
+                                <div><strong>waiting for traffic</strong><p>Send a request through the proxy to see live events. Make sure your upstream server is running.</p></div>
+                                <div class="traffic-command">
+                                    <input id="traffic-command" aria-label="Example curl command" readonly />
+                                    <button id="copy-traffic" type="button">Copy</button>
+                                </div>
+                                <p>Want to experiment without an upstream? <a href="#Playground">Open the playground →</a></p>
+                            </div>
                         </article>
                         <article>
                             <div class="bar">

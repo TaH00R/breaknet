@@ -1083,6 +1083,27 @@ function refresh() {
     if (page === "Traffic") showTraffic();
     if (page === "Playground" && result) renderRun(result);
 }
+function trafficCommand(address) {
+    const split = address.lastIndexOf(":");
+    let host = address.slice(0, split).replace(/^\[|\]$/g, "");
+    const port = address.slice(split + 1);
+    if (host === "0.0.0.0") host = "127.0.0.1";
+    if (host === "::" || host === "0:0:0:0:0:0:0:0") host = "::1";
+    if (host.includes(":")) host = `[${host}]`;
+    return `curl -i --max-time 10 "http://${host}:${port}/"`;
+}
+$("traffic-command").onclick = () => $("traffic-command").select();
+$("copy-traffic").onclick = async () => {
+    const field = $("traffic-command");
+    try {
+        await navigator.clipboard.writeText(field.value);
+        notify("Command copied");
+    } catch {
+        field.focus();
+        field.select();
+        notify("Command selected. Copy it with Ctrl+C or Cmd+C.");
+    }
+};
 function telemetry({ metrics: m, events, config: c, scenario: s, info, time, revision: r }) {
     if (session !== info.session) {
         dirty = false;
@@ -1112,6 +1133,8 @@ function telemetry({ metrics: m, events, config: c, scenario: s, info, time, rev
         $("info").replaceChildren(details(info));
         if (page === "Playground") poll();
     }
+    $("traffic-command").value = trafficCommand(info.proxy);
+    $("traffic-welcome").hidden = m.totalRequests !== 0;
     const reconnected = !online;
     online = true;
     if (reconnected && page === "Playground") poll();
@@ -1172,6 +1195,7 @@ function connect() {
     source.onerror = () => {
         interrupted = true;
         online = false;
+        $("traffic-welcome").hidden = true;
         $("connection").textContent = "Disconnected";
         $("connection").className = "red";
         $("start").disabled = $("stop").disabled = true;
