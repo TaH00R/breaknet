@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 365" width="820" height="365">
+<rect width="100%" height="100%" fill="#10151c"/>
+<g font-family="monospace" font-size="12" fill="#cfd8e5">
+<text x="22" y="28" font-size="16">Endurance CPU (% of one core)</text>
+<text x="24" y="53" fill="#65c4ef">Process CPU</text>
+<path d="M78 285H805" stroke="#33404e"/>
+<text x="70" y="289" text-anchor="end">0</text>
+<path d="M78 243H805" stroke="#33404e"/>
+<text x="70" y="247" text-anchor="end">11.92</text>
+<path d="M78 201H805" stroke="#33404e"/>
+<text x="70" y="205" text-anchor="end">23.84</text>
+<path d="M78 159H805" stroke="#33404e"/>
+<text x="70" y="163" text-anchor="end">35.75</text>
+<path d="M78 117H805" stroke="#33404e"/>
+<text x="70" y="121" text-anchor="end">47.67</text>
+<path d="M78 75H805" stroke="#33404e"/>
+<text x="70" y="79" text-anchor="end">59.59</text>
+<text x="131.42857142857144" y="308" text-anchor="middle">5.0</text>
+<rect x="110.42857142857144" y="90.55555555555554" width="41" height="194.44444444444446" fill="#65c4ef"><title>Process CPU 55.176 % of one core</title></rect>
+<text x="234.28571428571428" y="308" text-anchor="middle">10.1</text>
+<rect x="213.28571428571428" y="193.39013506350074" width="41" height="91.60986493649928" fill="#65c4ef"><title>Process CPU 25.995 % of one core</title></rect>
+<text x="337.14285714285717" y="308" text-anchor="middle">15.1</text>
+<rect x="316.14285714285717" y="257.55974873562474" width="41" height="27.44025126437524" fill="#65c4ef"><title>Process CPU 7.7865 % of one core</title></rect>
+<text x="440.0" y="308" text-anchor="middle">22.7</text>
+<rect x="419.0" y="144.12778578766967" width="41" height="140.87221421233033" fill="#65c4ef"><title>Process CPU 39.974 % of one core</title></rect>
+<text x="542.8571428571429" y="308" text-anchor="middle">28.1</text>
+<rect x="521.8571428571429" y="140.63686617815765" width="41" height="144.36313382184235" fill="#65c4ef"><title>Process CPU 40.965 % of one core</title></rect>
+<text x="645.7142857142858" y="308" text-anchor="middle">30.0</text>
+<rect x="624.7142857142858" y="190.20806232988156" width="41" height="94.79193767011843" fill="#65c4ef"><title>Process CPU 26.898 % of one core</title></rect>
+<text x="748.5714285714286" y="308" text-anchor="middle">30.2</text>
+<rect x="727.5714285714286" y="285.0" width="41" height="0.0" fill="#65c4ef"><title>Process CPU 0 % of one core</title></rect>
+<text x="22" y="342">7 observations | elapsed seconds | sampled phases</text></g></svg>

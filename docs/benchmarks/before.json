@@ -1,0 +1,115 @@
+{
+  "baseline": [
+    {"case": "direct", "run": 1, "n": 127248, "ok": 127248, "errors": 0, "status": {"200": 127248}, "seconds": 2.000111186, "rps": 63620.46314759224, "goodput": 63620.46314759224, "bytesPerSecond": 1717752.5049849905, "mean": 0.1255284394725261, "p50": 0.102103, "p90": 0.194604, "p95": 0.251814, "p99": 0.519847, "p999": 1.262648, "max": 3.404872, "cpuPct": 229.57631475360708, "rssMiB": 194.9453125, "threads": 37, "fds": 17, "connections": 9, "clients": 8, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 190602, "ok": 190602, "errors": 0, "status": {"200": 190602}, "seconds": 2.000108012, "rps": 95295.85345213846, "goodput": 95295.85345213846, "bytesPerSecond": 2572988.0432077385, "mean": 0.08386673601011532, "p50": 0.077706, "p90": 0.110999, "p95": 0.121015, "p99": 0.155398, "p999": 0.580029, "max": 3.650299, "cpuPct": 226.46346164697223, "rssMiB": 179.52734375, "threads": 37, "fds": 17, "connections": 9, "clients": 8, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 3, "n": 178275, "ok": 178275, "errors": 0, "status": {"200": 178275}, "seconds": 2.000231218, "rps": 89127.19609398676, "goodput": 89127.19609398676, "bytesPerSecond": 2406434.2945376425, "mean": 0.0897034150217361, "p50": 0.079624, "p90": 0.117814, "p95": 0.134905, "p99": 0.251468, "p999": 0.818612, "max": 3.544392, "cpuPct": 217.38104468126048, "rssMiB": 179.5390625, "threads": 37, "fds": 17, "connections": 9, "clients": 8, "path": "/json", "rate": 0},
+    {"case": "cli", "run": 1, "n": 384, "ok": 384, "errors": 0, "status": {"200": 384}, "seconds": 2.028631518, "rps": 189.29016757985715, "goodput": 189.29016757985715, "bytesPerSecond": 5110.834524656143, "mean": 42.24372269270834, "p50": 42.045004, "p90": 42.974912, "p95": 43.02547, "p99": 43.879252, "max": 43.915973, "cpuPct": 43.81589638502753, "rssMiB": 115.5390625, "threads": 53, "fds": 29, "connections": 17, "clients": 8, "path": "/json", "rate": 0},
+    {"case": "cli", "run": 2, "n": 384, "ok": 384, "errors": 0, "status": {"200": 384}, "seconds": 2.01866444, "rps": 190.22478049893226, "goodput": 190.22478049893226, "bytesPerSecond": 5136.069073471172, "mean": 42.0497433203125, "p50": 41.989586, "p90": 42.811059, "p95": 42.959554, "p99": 43.728253, "max": 44.00432, "cpuPct": 30.179798629048324, "rssMiB": 116.484375, "threads": 54, "fds": 29, "connections": 17, "clients": 8, "path": "/json", "rate": 0},
+    {"case": "cli", "run": 3, "n": 384, "ok": 384, "errors": 0, "status": {"200": 384}, "seconds": 2.009596369, "rps": 191.08314780200521, "goodput": 191.08314780200521, "bytesPerSecond": 5159.244990654141, "mean": 41.84673058854166, "p50": 41.95133, "p90": 42.243581, "p95": 42.753643, "p99": 42.953111, "max": 43.023501, "cpuPct": 28.824771074737093, "rssMiB": 126.640625, "threads": 56, "fds": 29, "connections": 17, "clients": 8, "path": "/json", "rate": 0},
+    {"case": "dashboard", "run": 1, "n": 384, "ok": 384, "errors": 0, "status": {"200": 384}, "seconds": 2.025423921, "rps": 189.58994016936964, "goodput": 189.58994016936964, "bytesPerSecond": 5118.92838457298, "mean": 42.191218953125, "p50": 42.039296, "p90": 42.979755, "p95": 43.118193, "p99": 43.899362, "max": 43.970238, "cpuPct": 43.88430344213393, "rssMiB": 154.5078125, "threads": 57, "fds": 32, "connections": 18, "clients": 8, "path": "/json", "rate": 0, "outcomes": {"BLACKOUT": 0, "FORWARDED": 384, "INTERRUPTED": 0, "PROXY_ERROR": 0, "INVALID_REQUEST": 0, "DROPPED": 0, "TIMEOUT": 0, "INJECTED_ERROR": 0, "REJECTED": 0, "UPSTREAM_ERROR": 0}, "history": 576, "peakActiveSample": null},
+    {"case": "dashboard", "run": 2, "n": 384, "ok": 384, "errors": 0, "status": {"200": 384}, "seconds": 2.015470688, "rps": 190.5262141922056, "goodput": 190.5262141922056, "bytesPerSecond": 5144.207783189551, "mean": 41.9858124921875, "p50": 41.980937, "p90": 42.829131, "p95": 42.929319, "p99": 43.001731, "max": 43.921717, "cpuPct": 29.235854681508997, "rssMiB": 152.0703125, "threads": 58, "fds": 32, "connections": 18, "clients": 8, "path": "/json", "rate": 0, "outcomes": {"BLACKOUT": 0, "FORWARDED": 384, "INTERRUPTED": 0, "PROXY_ERROR": 0, "INVALID_REQUEST": 0, "DROPPED": 0, "TIMEOUT": 0, "INJECTED_ERROR": 0, "REJECTED": 0, "UPSTREAM_ERROR": 0}, "history": 960, "peakActiveSample": null},
+    {"case": "dashboard", "run": 3, "n": 384, "ok": 384, "errors": 0, "status": {"200": 384}, "seconds": 2.01273351, "rps": 190.78531663141038, "goodput": 190.78531663141038, "bytesPerSecond": 5151.20354904808, "mean": 41.918840885416664, "p50": 41.979877, "p90": 42.669205, "p95": 42.930524, "p99": 43.226732, "max": 43.91265, "cpuPct": 28.287097149168677, "rssMiB": 159.9609375, "threads": 59, "fds": 32, "connections": 18, "clients": 8, "path": "/json", "rate": 0, "outcomes": {"BLACKOUT": 0, "FORWARDED": 384, "INTERRUPTED": 0, "PROXY_ERROR": 0, "INVALID_REQUEST": 0, "DROPPED": 0, "TIMEOUT": 0, "INJECTED_ERROR": 0, "REJECTED": 0, "UPSTREAM_ERROR": 0}, "history": 1344, "peakActiveSample": null},
+    {"case": "sse", "run": 1, "n": 384, "ok": 384, "errors": 0, "status": {"200": 384}, "seconds": 2.025745631, "rps": 189.55983126590291, "goodput": 189.55983126590291, "bytesPerSecond": 5118.115444179379, "mean": 42.18777430729166, "p50": 42.036488, "p90": 42.967651, "p95": 43.031598, "p99": 44.040682, "max": 45.050546, "cpuPct": 45.88108958839734, "rssMiB": 154.79296875, "threads": 58, "fds": 33, "connections": 19, "clients": 8, "path": "/json", "rate": 0, "outcomes": {"BLACKOUT": 0, "INTERRUPTED": 0, "PROXY_ERROR": 0, "REJECTED": 0, "INJECTED_ERROR": 0, "DROPPED": 0, "INVALID_REQUEST": 0, "FORWARDED": 384, "TIMEOUT": 0, "UPSTREAM_ERROR": 0}, "history": 576, "peakActiveSample": null},
+    {"case": "sse", "run": 2, "n": 384, "ok": 384, "errors": 0, "status": {"200": 384}, "seconds": 2.01795224, "rps": 190.29191691870764, "goodput": 190.29191691870764, "bytesPerSecond": 5137.881756805106, "mean": 42.02865476302084, "p50": 42.011823, "p90": 42.87135, "p95": 42.947559, "p99": 43.128024, "max": 43.865301, "cpuPct": 28.222131720813962, "rssMiB": 148.4453125, "threads": 58, "fds": 33, "connections": 19, "clients": 8, "path": "/json", "rate": 0, "outcomes": {"BLACKOUT": 0, "INTERRUPTED": 0, "PROXY_ERROR": 0, "REJECTED": 0, "INJECTED_ERROR": 0, "DROPPED": 0, "INVALID_REQUEST": 0, "FORWARDED": 384, "TIMEOUT": 0, "UPSTREAM_ERROR": 0}, "history": 960, "peakActiveSample": null},
+    {"case": "sse", "run": 3, "n": 384, "ok": 384, "errors": 0, "status": {"200": 384}, "seconds": 2.009319696, "rps": 191.10945896983833, "goodput": 191.10945896983833, "bytesPerSecond": 5159.955392185635, "mean": 41.84133900520833, "p50": 41.958941, "p90": 42.178945, "p95": 42.761678, "p99": 42.858058, "max": 43.035954, "cpuPct": 25.85302447004651, "rssMiB": 149.0234375, "threads": 61, "fds": 33, "connections": 19, "clients": 8, "path": "/json", "rate": 0, "outcomes": {"BLACKOUT": 0, "INTERRUPTED": 0, "PROXY_ERROR": 0, "REJECTED": 0, "INJECTED_ERROR": 0, "DROPPED": 0, "INVALID_REQUEST": 0, "FORWARDED": 384, "TIMEOUT": 0, "UPSTREAM_ERROR": 0}, "history": 1344, "peakActiveSample": null}
+  ],
+  "environment": {
+    "timestamp": "2026-12-16T19:35:49.922922+00:00",
+    "revision": "cfc3d7ee588af83be99899d88bb20af59daf87bd",
+    "dirty": true,
+    "changedFiles": 1,
+    "jarSha256": "4606287ac2c29db290140a28ffc08dad667ba44f95c6800049f0e520b3ac581a",
+    "version": "0.1.0-SNAPSHOT",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "physical": 8,
+    "logical": 12,
+    "ramBytes": 16448667648,
+    "os": "Linux",
+    "kernel": "7.3.8-1-cachyos",
+    "architecture": "x86_64",
+    "governor": "powersave",
+    "frequencyMHz": {
+      "current": 1710.4487500000002,
+      "min": 400.0,
+      "max": 4200.0
+    },
+    "ports": "32768\t60999",
+    "limits": {
+      "RLIMIT_NOFILE": [
+        1048576,
+        1048576
+      ],
+      "RLIMIT_NPROC": [
+        62629,
+        62629
+      ]
+    },
+    "java": [
+      "java.vendor = Arch Linux",
+      "java.version = 21.0.13.1"
+    ],
+    "jvm": [
+      "-Xms32m",
+      "-Xmx384m",
+      "-Djava.net.preferIPv4Stack=true"
+    ],
+    "upstreamExtra": [
+      "-Dsun.net.httpserver.nodelay=true"
+    ],
+    "maven": "Apache Maven 3.10.2",
+    "python": "3.12.16",
+    "psutil": "7.2.2",
+    "uv": "uv 0.13.15 (4beab0863 2026-12-12 x86_64-unknown-linux-gnu)",
+    "options": {
+      "profile": "standard",
+      "suite": [
+        "baseline"
+      ],
+      "warmup": 1,
+      "duration": 2,
+      "repetitions": 3,
+      "concurrency": [
+        1,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "count": 10000,
+      "seed": 42,
+      "upstream_port": 0,
+      "proxy_port": 0,
+      "management_port": 0
+    }
+  },
+  "summary": {
+    "baseline": {
+      "rows": 12,
+      "direct /json 8 0": {
+        "median": 89127.19609398676,
+        "min": 63620.46314759224,
+        "max": 95295.85345213846
+      },
+      "cli /json 8 0": {
+        "median": 190.22478049893226,
+        "min": 189.29016757985715,
+        "max": 191.08314780200521
+      },
+      "dashboard /json 8 0": {
+        "median": 190.5262141922056,
+        "min": 189.58994016936964,
+        "max": 190.78531663141038
+      },
+      "sse /json 8 0": {
+        "median": 190.29191691870764,
+        "min": 189.55983126590291,
+        "max": 191.10945896983833
+      }
+    }
+  }
+}

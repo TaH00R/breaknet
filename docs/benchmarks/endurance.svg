@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 365" width="820" height="365">
+<rect width="100%" height="100%" fill="#10151c"/>
+<g font-family="monospace" font-size="12" fill="#cfd8e5">
+<text x="22" y="28" font-size="16">Endurance completion rate (req/s)</text>
+<text x="24" y="53" fill="#65c4ef">Completed</text>
+<path d="M78 285H805" stroke="#33404e"/>
+<text x="70" y="289" text-anchor="end">0</text>
+<path d="M78 243H805" stroke="#33404e"/>
+<text x="70" y="247" text-anchor="end">43.2</text>
+<path d="M78 201H805" stroke="#33404e"/>
+<text x="70" y="205" text-anchor="end">86.4</text>
+<path d="M78 159H805" stroke="#33404e"/>
+<text x="70" y="163" text-anchor="end">129.6</text>
+<path d="M78 117H805" stroke="#33404e"/>
+<text x="70" y="121" text-anchor="end">172.8</text>
+<path d="M78 75H805" stroke="#33404e"/>
+<text x="70" y="79" text-anchor="end">216</text>
+<text x="140.0" y="308" text-anchor="middle">5.0</text>
+<rect x="119.0" y="90.60009816789744" width="41" height="194.39990183210256" fill="#65c4ef"><title>Completed 199.96 req/s</title></rect>
+<text x="260.0" y="308" text-anchor="middle">10.1</text>
+<rect x="239.0" y="90.55555555555557" width="41" height="194.44444444444443" fill="#65c4ef"><title>Completed 200.01 req/s</title></rect>
+<text x="380.0" y="308" text-anchor="middle">15.1</text>
+<rect x="359.0" y="277.0297720252673" width="41" height="7.9702279747327225" fill="#65c4ef"><title>Completed 8.1983 req/s</title></rect>
+<text x="500.0" y="308" text-anchor="middle">22.7</text>
+<rect x="479.0" y="153.71601467612174" width="41" height="131.28398532387826" fill="#65c4ef"><title>Completed 135.04 req/s</title></rect>
+<text x="620.0" y="308" text-anchor="middle">28.1</text>
+<rect x="599.0" y="90.61801398519563" width="41" height="194.38198601480437" fill="#65c4ef"><title>Completed 199.94 req/s</title></rect>
+<text x="740.0" y="308" text-anchor="middle">30.0</text>
+<rect x="719.0" y="90.61777654354978" width="41" height="194.38222345645022" fill="#65c4ef"><title>Completed 199.94 req/s</title></rect>
+<text x="22" y="342">7 observations | elapsed seconds | sampled phases | mixed payloads</text></g></svg>

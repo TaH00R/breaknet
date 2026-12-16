@@ -117,3 +117,9 @@ JDK HttpServer dispatches to virtual threads with semaphore admission. The proxy
 The unauthenticated management listener binds to IPv4 loopback and checks Host and Origin. It limits concurrent handlers to 64 and SSE streams to 16, with 1 MiB input limits, same-origin CSP and fixed resource paths. Never expose it through a public tunnel. Other local processes can use the API. The proxy forwards real traffic, including credentials needed by your target. Dashboard events omit headers, bodies and query strings. Paths can still contain sensitive values. Use test data. Playground history stays in memory for one run with up to 100 events per client, 500 history samples and 128 breaker transitions.
 
 See the [verification report](docs/verification.md) for measurements, screenshots and limitations.
+
+## Performance benchmarks
+
+The [Phase 13 report](BENCHMARKS.md) compares direct HTTP and proxied requests, measures injection accuracy and resource use, and covers all eight Playground profiles. The [runner guide](benchmarks/README.md) explains workload limits, measurement conditions and raw output. Start with `uv run python benchmarks/run.py --profile smoke` after building.
+
+The CLI requests TCP_NODELAY from the JDK HTTP server by default. To compare with the previous socket behavior on a supporting JDK, use `java -Dsun.net.httpserver.nodelay=false -jar target/breaknet.jar proxy --target http://127.0.0.1:8080`. This implementation-specific property applies to HTTP servers in that JVM. Other JVMs may ignore it.

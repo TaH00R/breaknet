@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 365" width="820" height="365">
+<rect width="100%" height="100%" fill="#10151c"/>
+<g font-family="monospace" font-size="12" fill="#cfd8e5">
+<text x="22" y="28" font-size="16">Upload rate (KiB/s)</text>
+<text x="24" y="53" fill="#65c4ef">Configured</text>
+<text x="249" y="53" fill="#ff696e">Measured</text>
+<path d="M78 285H805" stroke="#33404e"/>
+<text x="70" y="289" text-anchor="end">0</text>
+<path d="M78 243H805" stroke="#33404e"/>
+<text x="70" y="247" text-anchor="end">3539</text>
+<path d="M78 201H805" stroke="#33404e"/>
+<text x="70" y="205" text-anchor="end">7078</text>
+<path d="M78 159H805" stroke="#33404e"/>
+<text x="70" y="163" text-anchor="end">1.062e+04</text>
+<path d="M78 117H805" stroke="#33404e"/>
+<text x="70" y="121" text-anchor="end">1.416e+04</text>
+<path d="M78 75H805" stroke="#33404e"/>
+<text x="70" y="79" text-anchor="end">1.769e+04</text>
+<text x="131.42857142857144" y="308" text-anchor="middle">64</text>
+<rect x="90.2857142857143" y="284.2404513888889" width="40.142857142857146" height="0.759548611111111" fill="#65c4ef"><title>Configured 64 KiB/s</title></rect>
+<rect x="131.42857142857144" y="284.2765135309418" width="40.142857142857146" height="0.723486469058147" fill="#ff696e"><title>Measured 60.961 KiB/s</title></rect>
+<text x="234.28571428571428" y="308" text-anchor="middle">128</text>
+<rect x="193.14285714285714" y="283.48090277777777" width="40.142857142857146" height="1.519097222222222" fill="#65c4ef"><title>Configured 128 KiB/s</title></rect>
+<rect x="234.28571428571428" y="283.486944119403" width="40.142857142857146" height="1.5130558805970078" fill="#ff696e"><title>Measured 127.49 KiB/s</title></rect>
+<text x="337.14285714285717" y="308" text-anchor="middle">256</text>
+<rect x="296.0" y="281.96180555555554" width="40.142857142857146" height="3.038194444444444" fill="#65c4ef"><title>Configured 256 KiB/s</title></rect>
+<rect x="337.14285714285717" y="281.9708053896812" width="40.142857142857146" height="3.029194610318812" fill="#ff696e"><title>Measured 255.24 KiB/s</title></rect>
+<text x="440.0" y="308" text-anchor="middle">512</text>
+<rect x="398.85714285714283" y="278.9236111111111" width="40.142857142857146" height="6.076388888888888" fill="#65c4ef"><title>Configured 512 KiB/s</title></rect>
+<rect x="440.0" y="278.9519021933999" width="40.142857142857146" height="6.048097806600071" fill="#ff696e"><title>Measured 509.62 KiB/s</title></rect>
+<text x="542.8571428571429" y="308" text-anchor="middle">1024</text>
+<rect x="501.7142857142857" y="272.84722222222223" width="40.142857142857146" height="12.152777777777777" fill="#65c4ef"><title>Configured 1024 KiB/s</title></rect>
+<rect x="542.8571428571429" y="272.8779525660757" width="40.142857142857146" height="12.122047433924292" fill="#ff696e"><title>Measured 1021.4 KiB/s</title></rect>
+<text x="645.7142857142858" y="308" text-anchor="middle">4096</text>
+<rect x="604.5714285714287" y="236.38888888888889" width="40.142857142857146" height="48.61111111111111" fill="#65c4ef"><title>Configured 4096 KiB/s</title></rect>
+<rect x="645.7142857142858" y="236.65674314741898" width="40.142857142857146" height="48.34325685258102" fill="#ff696e"><title>Measured 4073.4 KiB/s</title></rect>
+<text x="748.5714285714286" y="308" text-anchor="middle">16384</text>
+<rect x="707.4285714285714" y="90.55555555555557" width="40.142857142857146" height="194.44444444444443" fill="#65c4ef"><title>Configured 16384 KiB/s</title></rect>
+<rect x="748.5714285714286" y="94.3408544397974" width="40.142857142857146" height="190.6591455602026" fill="#ff696e"><title>Measured 16065 KiB/s</title></rect>
+<text x="22" y="342">Single fixed-length transfer per rate | SHA-256 verified</text></g></svg>

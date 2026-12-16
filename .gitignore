@@ -19,3 +19,5 @@ Thumbs.db
 dependency-reduced-pom.xml
 benchmarks/results/
 /AGENTS.md
+
+benchmarks/__pycache__/

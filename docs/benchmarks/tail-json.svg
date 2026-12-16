@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 365" width="880" height="365">
+<rect width="100%" height="100%" fill="#10151c"/>
+<g font-family="monospace" font-size="12" fill="#cfd8e5">
+<text x="22" y="28" font-size="16">Proxy tail latency /json (ms)</text>
+<text x="24" y="53" fill="#65c4ef">P95</text>
+<text x="249" y="53" fill="#ff696e">P99</text>
+<path d="M78 285H865" stroke="#33404e"/>
+<text x="70" y="289" text-anchor="end">0</text>
+<path d="M78 243H865" stroke="#33404e"/>
+<text x="70" y="247" text-anchor="end">229.1</text>
+<path d="M78 201H865" stroke="#33404e"/>
+<text x="70" y="205" text-anchor="end">458.2</text>
+<path d="M78 159H865" stroke="#33404e"/>
+<text x="70" y="163" text-anchor="end">687.3</text>
+<path d="M78 117H865" stroke="#33404e"/>
+<text x="70" y="121" text-anchor="end">916.4</text>
+<path d="M78 75H865" stroke="#33404e"/>
+<text x="70" y="79" text-anchor="end">1145</text>
+<text x="119.0" y="308" text-anchor="middle">1</text>
+<rect x="87.8" y="284.7148909597812" width="30.200000000000003" height="0.2851090402187898" fill="#65c4ef"><title>P95 1.5552 ms</title></rect>
+<rect x="119.0" y="284.63882367641764" width="30.200000000000003" height="0.36117632358234836" fill="#ff696e"><title>P99 1.9701 ms</title></rect>
+<text x="197.0" y="308" text-anchor="middle">4</text>
+<rect x="165.8" y="284.82516477942346" width="30.200000000000003" height="0.17483522057655615" fill="#65c4ef"><title>P95 0.95366 ms</title></rect>
+<rect x="197.0" y="284.6463645892842" width="30.200000000000003" height="0.3536354107157879" fill="#ff696e"><title>P99 1.929 ms</title></rect>
+<text x="275.0" y="308" text-anchor="middle">8</text>
+<rect x="243.8" y="284.85327018498606" width="30.200000000000003" height="0.14672981501391674" fill="#65c4ef"><title>P95 0.80036 ms</title></rect>
+<rect x="275.0" y="284.6868998604732" width="30.200000000000003" height="0.3131001395267845" fill="#ff696e"><title>P99 1.7079 ms</title></rect>
+<text x="353.0" y="308" text-anchor="middle">16</text>
+<rect x="321.8" y="284.62170734601585" width="30.200000000000003" height="0.3782926539841453" fill="#65c4ef"><title>P95 2.0635 ms</title></rect>
+<rect x="353.0" y="284.4265238704775" width="30.200000000000003" height="0.5734761295224525" fill="#ff696e"><title>P99 3.1281 ms</title></rect>
+<text x="431.0" y="308" text-anchor="middle">32</text>
+<rect x="399.8" y="284.4120559252475" width="30.200000000000003" height="0.5879440747524816" fill="#65c4ef"><title>P95 3.207 ms</title></rect>
+<rect x="431.0" y="284.1948657915726" width="30.200000000000003" height="0.805134208427385" fill="#ff696e"><title>P99 4.3917 ms</title></rect>
+<text x="509.0" y="308" text-anchor="middle">64</text>
+<rect x="477.8" y="284.0807148174374" width="30.200000000000003" height="0.9192851825625673" fill="#65c4ef"><title>P95 5.0144 ms</title></rect>
+<rect x="509.0" y="283.76162620347924" width="30.200000000000003" height="1.238373796520738" fill="#ff696e"><title>P99 6.7549 ms</title></rect>
+<text x="587.0" y="308" text-anchor="middle">128</text>
+<rect x="555.8" y="280.6376619302395" width="30.200000000000003" height="4.362338069760456" fill="#65c4ef"><title>P95 23.795 ms</title></rect>
+<rect x="587.0" y="279.5583738407043" width="30.200000000000003" height="5.441626159295683" fill="#ff696e"><title>P99 29.682 ms</title></rect>
+<text x="665.0" y="308" text-anchor="middle">256</text>
+<rect x="633.8" y="278.32942998936426" width="30.200000000000003" height="6.670570010635732" fill="#65c4ef"><title>P95 36.386 ms</title></rect>
+<rect x="665.0" y="276.57086355268046" width="30.200000000000003" height="8.429136447319543" fill="#ff696e"><title>P99 45.978 ms</title></rect>
+<text x="743.0" y="308" text-anchor="middle">512</text>
+<rect x="711.8" y="277.5374786745359" width="30.200000000000003" height="7.4625213254640945" fill="#65c4ef"><title>P95 40.705 ms</title></rect>
+<rect x="743.0" y="275.6557913851698" width="30.200000000000003" height="9.344208614830208" fill="#ff696e"><title>P99 50.969 ms</title></rect>
+<text x="821.0" y="308" text-anchor="middle">1024</text>
+<rect x="789.8" y="276.3434011641425" width="30.200000000000003" height="8.656598835857519" fill="#65c4ef"><title>P95 47.219 ms</title></rect>
+<rect x="821.0" y="90.5555555555556" width="30.200000000000003" height="194.4444444444444" fill="#ff696e"><title>P99 1060.6 ms</title></rect>
+<text x="22" y="342">Concurrency | 1,037,702 attempts | median per level | HTTP/1.1 closed loop</text></g></svg>

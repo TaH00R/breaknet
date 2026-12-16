@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 365" width="820" height="365">
+<rect width="100%" height="100%" fill="#10151c"/>
+<g font-family="monospace" font-size="12" fill="#cfd8e5">
+<text x="22" y="28" font-size="16">Small JSON latency (ms)</text>
+<text x="24" y="53" fill="#65c4ef">Median</text>
+<text x="249" y="53" fill="#ff696e">P99</text>
+<path d="M78 285H805" stroke="#33404e"/>
+<text x="70" y="289" text-anchor="end">0</text>
+<path d="M78 243H805" stroke="#33404e"/>
+<text x="70" y="247" text-anchor="end">0.6057</text>
+<path d="M78 201H805" stroke="#33404e"/>
+<text x="70" y="205" text-anchor="end">1.211</text>
+<path d="M78 159H805" stroke="#33404e"/>
+<text x="70" y="163" text-anchor="end">1.817</text>
+<path d="M78 117H805" stroke="#33404e"/>
+<text x="70" y="121" text-anchor="end">2.423</text>
+<path d="M78 75H805" stroke="#33404e"/>
+<text x="70" y="79" text-anchor="end">3.028</text>
+<text x="170.0" y="308" text-anchor="middle">direct</text>
+<rect x="128.0" y="273.10169441824127" width="41" height="11.898305581758716" fill="#65c4ef"><title>Median 0.17158 ms</title></rect>
+<rect x="170.0" y="248.17140275179753" width="41" height="36.82859724820248" fill="#ff696e"><title>P99 0.53108 ms</title></rect>
+<text x="350.0" y="308" text-anchor="middle">cli</text>
+<rect x="308.0" y="219.1464634846816" width="41" height="65.8535365153184" fill="#65c4ef"><title>Median 0.94963 ms</title></rect>
+<rect x="350.0" y="90.55555555555557" width="41" height="194.44444444444443" fill="#ff696e"><title>P99 2.8039 ms</title></rect>
+<text x="530.0" y="308" text-anchor="middle">dashboard</text>
+<rect x="488.0" y="228.6813628259074" width="41" height="56.318637174092615" fill="#65c4ef"><title>Median 0.81213 ms</title></rect>
+<rect x="530.0" y="127.51112668440757" width="41" height="157.48887331559243" fill="#ff696e"><title>P99 2.271 ms</title></rect>
+<text x="710.0" y="308" text-anchor="middle">sse</text>
+<rect x="668.0" y="229.23426438266245" width="41" height="55.765735617337555" fill="#65c4ef"><title>Median 0.80416 ms</title></rect>
+<rect x="710.0" y="130.8168164259047" width="41" height="154.1831835740953" fill="#ff696e"><title>P99 2.2234 ms</title></rect>
+<text x="22" y="342">8 workers | medians of 12 total measurement windows across modes</text></g></svg>

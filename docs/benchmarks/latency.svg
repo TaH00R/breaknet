@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 868 365" width="868" height="365">
+<rect width="100%" height="100%" fill="#10151c"/>
+<g font-family="monospace" font-size="12" fill="#cfd8e5">
+<text x="22" y="28" font-size="16">Artificial delay and observed response time (ms)</text>
+<text x="24" y="53" fill="#65c4ef">Configured</text>
+<text x="249" y="53" fill="#ff696e">Recorded</text>
+<text x="474" y="53" fill="#71dcaa">Client mean</text>
+<path d="M78 285H853" stroke="#33404e"/>
+<text x="70" y="289" text-anchor="end">0</text>
+<path d="M78 243H853" stroke="#33404e"/>
+<text x="70" y="247" text-anchor="end">216.4</text>
+<path d="M78 201H853" stroke="#33404e"/>
+<text x="70" y="205" text-anchor="end">432.8</text>
+<path d="M78 159H853" stroke="#33404e"/>
+<text x="70" y="163" text-anchor="end">649.2</text>
+<path d="M78 117H853" stroke="#33404e"/>
+<text x="70" y="121" text-anchor="end">865.6</text>
+<path d="M78 75H853" stroke="#33404e"/>
+<text x="70" y="79" text-anchor="end">1082</text>
+<text x="128.0" y="308" text-anchor="middle">0</text>
+<rect x="89.6" y="285.0" width="24.600000000000005" height="0.0" fill="#65c4ef"><title>Configured 0 ms</title></rect>
+<rect x="115.2" y="285.0" width="24.600000000000005" height="0.0" fill="#ff696e"><title>Recorded 0 ms</title></rect>
+<rect x="140.8" y="284.42552233045427" width="24.600000000000005" height="0.5744776695457405" fill="#71dcaa"><title>Client mean 2.9599 ms</title></rect>
+<text x="224.0" y="308" text-anchor="middle">10</text>
+<rect x="185.6" y="283.0591198410515" width="24.600000000000005" height="1.9408801589485216" fill="#65c4ef"><title>Configured 10 ms</title></rect>
+<rect x="211.2" y="283.0591198410515" width="24.600000000000005" height="1.9408801589485216" fill="#ff696e"><title>Recorded 10 ms</title></rect>
+<rect x="236.8" y="282.6204337532499" width="24.600000000000005" height="2.3795662467501004" fill="#71dcaa"><title>Client mean 12.26 ms</title></rect>
+<text x="320.0" y="308" text-anchor="middle">25</text>
+<rect x="281.6" y="280.1477996026287" width="24.600000000000005" height="4.852200397371304" fill="#65c4ef"><title>Configured 25 ms</title></rect>
+<rect x="307.2" y="280.1477996026287" width="24.600000000000005" height="4.852200397371304" fill="#ff696e"><title>Recorded 25 ms</title></rect>
+<rect x="332.8" y="279.7309592758398" width="24.600000000000005" height="5.269040724160223" fill="#71dcaa"><title>Client mean 27.148 ms</title></rect>
+<text x="416.0" y="308" text-anchor="middle">50</text>
+<rect x="377.6" y="275.2955992052574" width="24.600000000000005" height="9.704400794742607" fill="#65c4ef"><title>Configured 50 ms</title></rect>
+<rect x="403.2" y="275.2955992052574" width="24.600000000000005" height="9.704400794742607" fill="#ff696e"><title>Recorded 50 ms</title></rect>
+<rect x="428.8" y="274.92703220838484" width="24.600000000000005" height="10.07296779161513" fill="#71dcaa"><title>Client mean 51.899 ms</title></rect>
+<text x="512.0" y="308" text-anchor="middle">100</text>
+<rect x="473.6" y="265.5911984105148" width="24.600000000000005" height="19.408801589485215" fill="#65c4ef"><title>Configured 100 ms</title></rect>
+<rect x="499.2" y="265.5911984105148" width="24.600000000000005" height="19.408801589485215" fill="#ff696e"><title>Recorded 100 ms</title></rect>
+<rect x="524.8" y="265.2068854156147" width="24.600000000000005" height="19.793114584385307" fill="#71dcaa"><title>Client mean 101.98 ms</title></rect>
+<text x="608.0" y="308" text-anchor="middle">250</text>
+<rect x="569.6" y="236.47799602628697" width="24.600000000000005" height="48.52200397371304" fill="#65c4ef"><title>Configured 250 ms</title></rect>
+<rect x="595.2" y="236.47799602628697" width="24.600000000000005" height="48.52200397371304" fill="#ff696e"><title>Recorded 250 ms</title></rect>
+<rect x="620.8" y="236.10455056648243" width="24.600000000000005" height="48.895449433517584" fill="#71dcaa"><title>Client mean 251.92 ms</title></rect>
+<text x="704.0" y="308" text-anchor="middle">500</text>
+<rect x="665.6" y="187.95599205257392" width="24.600000000000005" height="97.04400794742608" fill="#65c4ef"><title>Configured 500 ms</title></rect>
+<rect x="691.2" y="187.95599205257392" width="24.600000000000005" height="97.04400794742608" fill="#ff696e"><title>Recorded 500 ms</title></rect>
+<rect x="716.8" y="187.52492656222802" width="24.600000000000005" height="97.47507343777197" fill="#71dcaa"><title>Client mean 502.22 ms</title></rect>
+<text x="800.0" y="308" text-anchor="middle">1000</text>
+<rect x="761.6" y="90.91198410514784" width="24.600000000000005" height="194.08801589485216" fill="#65c4ef"><title>Configured 1000 ms</title></rect>
+<rect x="787.2" y="90.91198410514784" width="24.600000000000005" height="194.08801589485216" fill="#ff696e"><title>Recorded 1000 ms</title></rect>
+<rect x="812.8" y="90.5555555555556" width="24.600000000000005" height="194.4444444444444" fill="#71dcaa"><title>Client mean 1001.8 ms</title></rect>
+<text x="22" y="342">Configured delay (ms) | 16 workers | 1152 requests</text></g></svg>

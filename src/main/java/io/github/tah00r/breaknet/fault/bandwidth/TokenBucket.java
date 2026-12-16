@@ -1,16 +1,30 @@
 package io.github.tah00r.breaknet.fault.bandwidth;
 
 import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
 public final class TokenBucket {
 
     private final long bytesPerSecond;
     private final long capacity;
 
+    @FunctionalInterface
+    interface Sleeper {
+        void sleep(long nanos) throws InterruptedException;
+    }
+
+    private final LongSupplier clock;
+    private final Sleeper sleeper;
     private double tokens;
     private long lastRefill;
 
     public TokenBucket(long bytesPerSecond) {
+        this(bytesPerSecond, System::nanoTime, TimeUnit.NANOSECONDS::sleep);
+    }
+
+    TokenBucket(long bytesPerSecond, LongSupplier clock, Sleeper sleeper) {
+        this.clock = clock;
+        this.sleeper = sleeper;
         if (bytesPerSecond <= 0) {
             throw new IllegalArgumentException(
                     "Bandwidth must be positive"
@@ -25,7 +39,7 @@ public final class TokenBucket {
         );
 
         this.tokens = 0;
-        this.lastRefill = System.nanoTime();
+        this.lastRefill = clock.getAsLong();
     }
 
     public int chunkSize() {
@@ -58,12 +72,13 @@ public final class TokenBucket {
     private void acquireChunk(int bytes)
             throws InterruptedException {
 
+        boolean waiting = false;
         while (true) {
             if (Thread.interrupted()) {
                 throw new InterruptedException();
             }
 
-            refill();
+            refill(waiting ? bytes : 0);
 
             if (tokens >= bytes) {
                 tokens -= bytes;
@@ -80,18 +95,19 @@ public final class TokenBucket {
                     )
             );
 
-            TimeUnit.NANOSECONDS.sleep(waitNanos);
+            sleeper.sleep(waitNanos);
+            waiting = true;
         }
     }
 
-    private void refill() {
-        long now = System.nanoTime();
+    private void refill(int pendingBytes) {
+        long now = clock.getAsLong();
 
         double elapsed =
                 (now - lastRefill) / 1_000_000_000.0;
 
         tokens = Math.min(
-                capacity,
+                capacity + pendingBytes,
                 tokens + elapsed * bytesPerSecond
         );
 

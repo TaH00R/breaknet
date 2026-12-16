@@ -1,0 +1,388 @@
+{
+  "environment": {
+    "timestamp": "2026-12-16T19:37:50.651654+00:00",
+    "revision": "cfc3d7ee588af83be99899d88bb20af59daf87bd",
+    "dirty": true,
+    "changedFiles": 4,
+    "jarSha256": "50c130a1847d0f2bfed5542f61b3f5b9262e506ff9b35bd2ece5aebd628134af",
+    "version": "0.1.0-SNAPSHOT",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "physical": 8,
+    "logical": 12,
+    "ramBytes": 16448667648,
+    "os": "Linux",
+    "kernel": "7.3.8-1-cachyos",
+    "architecture": "x86_64",
+    "governor": "powersave",
+    "frequencyMHz": {
+      "current": 2612.8858333333333,
+      "min": 400.0,
+      "max": 4200.0
+    },
+    "ports": "32768\t60999",
+    "limits": {
+      "RLIMIT_NOFILE": [
+        1048576,
+        1048576
+      ],
+      "RLIMIT_NPROC": [
+        62629,
+        62629
+      ]
+    },
+    "java": [
+      "java.vendor = Arch Linux",
+      "java.version = 21.0.13.1"
+    ],
+    "jvm": [
+      "-Xms32m",
+      "-Xmx384m",
+      "-Djava.net.preferIPv4Stack=true"
+    ],
+    "upstreamExtra": [
+      "-Dsun.net.httpserver.nodelay=true"
+    ],
+    "maven": "Apache Maven 3.10.2",
+    "python": "3.12.16",
+    "psutil": "7.2.2",
+    "uv": "uv 0.13.15 (4beab0863 2026-12-12 x86_64-unknown-linux-gnu)",
+    "options": {
+      "nodelay": null,
+      "profile": "standard",
+      "suite": [
+        "throughput"
+      ],
+      "warmup": 0.5,
+      "duration": 1.0,
+      "repetitions": 2,
+      "concurrency": [
+        1,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "count": 10000,
+      "seed": 42,
+      "upstream_port": 0,
+      "proxy_port": 0,
+      "management_port": 0
+    }
+  },
+  "summary": {
+    "throughput": {
+      "rows": 84,
+      "direct /json 1 0": {
+        "median": 4373.940556606856,
+        "min": 2767.3780511546493,
+        "max": 5980.503062059064
+      },
+      "proxy /json 1 0": {
+        "median": 1272.7235431828794,
+        "min": 861.6152749938708,
+        "max": 1683.831811371888
+      },
+      "direct /json 4 0": {
+        "median": 25964.70384559572,
+        "min": 15431.155837374145,
+        "max": 36498.251853817295
+      },
+      "proxy /json 4 0": {
+        "median": 6056.488660249115,
+        "min": 5777.925259678298,
+        "max": 6335.052060819931
+      },
+      "direct /json 8 0": {
+        "median": 54080.28824569896,
+        "min": 52962.58494719911,
+        "max": 55197.99154419881
+      },
+      "proxy /json 8 0": {
+        "median": 15349.077140347248,
+        "min": 13434.075142971546,
+        "max": 17264.07913772295
+      },
+      "direct /json 16 0": {
+        "median": 56799.82271645694,
+        "min": 54877.877827728356,
+        "max": 58721.76760518553
+      },
+      "proxy /json 16 0": {
+        "median": 15558.755647914582,
+        "min": 13135.359785677289,
+        "max": 17982.151510151878
+      },
+      "direct /json 32 0": {
+        "median": 56136.19810803741,
+        "min": 52625.13115312315,
+        "max": 59647.26506295168
+      },
+      "proxy /json 32 0": {
+        "median": 18946.50453732928,
+        "min": 16698.49412164963,
+        "max": 21194.514953008937
+      },
+      "direct /json 64 0": {
+        "median": 54543.251025833495,
+        "min": 54181.351782555736,
+        "max": 54905.15026911125
+      },
+      "proxy /json 64 0": {
+        "median": 21524.187173309238,
+        "min": 19828.497462647116,
+        "max": 23219.87688397136
+      },
+      "direct /json 128 0": {
+        "median": 54627.95493798774,
+        "min": 51859.68950305258,
+        "max": 57396.22037292291
+      },
+      "proxy /json 128 0": {
+        "median": 10832.15174537446,
+        "min": 9417.330306244248,
+        "max": 12246.973184504674
+      },
+      "direct /json 256 0": {
+        "median": 23259.18607867553,
+        "min": 20010.821978904056,
+        "max": 26507.550178447007
+      },
+      "proxy /json 256 0": {
+        "median": 13928.765717919006,
+        "min": 11193.952748777674,
+        "max": 16663.578687060337
+      },
+      "direct /json 512 0": {
+        "median": 19786.5820181599,
+        "min": 15309.53694607969,
+        "max": 24263.627090240112
+      },
+      "proxy /json 512 0": {
+        "median": 14616.38340834681,
+        "min": 8773.373903879048,
+        "max": 20459.392912814572
+      },
+      "direct /json 1024 0": {
+        "median": 24973.41980453853,
+        "min": 24849.203675615478,
+        "max": 25097.635933461585
+      },
+      "proxy /json 1024 0": {
+        "median": 9581.604153806431,
+        "min": 9510.188676990876,
+        "max": 9653.019630621984
+      },
+      "direct /bytes/16384 1 0": {
+        "median": 14569.327926247004,
+        "min": 14421.723374625157,
+        "max": 14716.932477868851
+      },
+      "proxy /bytes/16384 1 0": {
+        "median": 4418.594504422153,
+        "min": 3984.4812631682876,
+        "max": 4852.707745676017
+      },
+      "direct /bytes/16384 4 0": {
+        "median": 28470.173038755143,
+        "min": 28003.84535613445,
+        "max": 28936.500721375833
+      },
+      "proxy /bytes/16384 4 0": {
+        "median": 9353.98644186019,
+        "min": 9260.706646020324,
+        "max": 9447.266237700058
+      },
+      "direct /bytes/16384 8 0": {
+        "median": 35126.91363817487,
+        "min": 34855.27986516605,
+        "max": 35398.547411183696
+      },
+      "proxy /bytes/16384 8 0": {
+        "median": 11833.632309313463,
+        "min": 11544.43490871545,
+        "max": 12122.829709911479
+      },
+      "direct /bytes/16384 16 0": {
+        "median": 35799.880241296625,
+        "min": 34796.98369359258,
+        "max": 36802.77678900067
+      },
+      "proxy /bytes/16384 16 0": {
+        "median": 15523.811109932729,
+        "min": 14080.714675011057,
+        "max": 16966.9075448544
+      },
+      "direct /bytes/16384 32 0": {
+        "median": 43897.33286866676,
+        "min": 42515.58115367075,
+        "max": 45279.08458366277
+      },
+      "proxy /bytes/16384 32 0": {
+        "median": 15234.38573787393,
+        "min": 12847.777287632258,
+        "max": 17620.9941881156
+      },
+      "direct /bytes/16384 64 0": {
+        "median": 43942.96035480029,
+        "min": 42360.59610196911,
+        "max": 45525.324607631475
+      },
+      "proxy /bytes/16384 64 0": {
+        "median": 19734.231959546363,
+        "min": 19213.68670580294,
+        "max": 20254.77721328979
+      },
+      "direct /bytes/16384 128 0": {
+        "median": 39270.81283284523,
+        "min": 37798.03178157515,
+        "max": 40743.59388411531
+      },
+      "proxy /bytes/16384 128 0": {
+        "median": 19529.837025667064,
+        "min": 19167.934804824607,
+        "max": 19891.73924650952
+      },
+      "direct /bytes/16384 256 0": {
+        "median": 30070.509934255897,
+        "min": 28116.032254916485,
+        "max": 32024.98761359531
+      },
+      "proxy /bytes/16384 256 0": {
+        "median": 14753.886149584569,
+        "min": 14574.325862054608,
+        "max": 14933.44643711453
+      },
+      "direct /bytes/16384 512 0": {
+        "median": 23194.371237037813,
+        "min": 22167.94674755481,
+        "max": 24220.795726520813
+      },
+      "proxy /bytes/16384 512 0": {
+        "median": 13769.993787690259,
+        "min": 12155.516999126667,
+        "max": 15384.470576253852
+      },
+      "direct /bytes/16384 1024 0": {
+        "median": 18603.850519706757,
+        "min": 17786.100481336023,
+        "max": 19421.600558077494
+      },
+      "proxy /bytes/16384 1024 0": {
+        "median": 7822.934910196456,
+        "min": 7153.71280833475,
+        "max": 8492.157012058162
+      },
+      "scheduled /json 32 500": {
+        "median": 500.82888683257454,
+        "min": 500.82888683257454,
+        "max": 500.82888683257454
+      },
+      "scheduled /json 32 2000": {
+        "median": 2000.1781158612175,
+        "min": 2000.1781158612175,
+        "max": 2000.1781158612175
+      },
+      "scheduled /json 32 5000": {
+        "median": 4999.833020576612,
+        "min": 4999.833020576612,
+        "max": 4999.833020576612
+      },
+      "overload /json 32 0": {
+        "median": 27389.13100867714,
+        "min": 27389.13100867714,
+        "max": 27389.13100867714
+      }
+    }
+  },
+  "throughput": [
+    {"case": "direct", "run": 1, "n": 2768, "ok": 2768, "errors": 0, "status": {"200": 2768}, "seconds": 1.000224743, "rps": 2767.3780511546493, "goodput": 2767.3780511546493, "bytesPerSecond": 74719.20738117554, "mean": 0.36078249602601153, "p50": 0.31532, "p90": 0.614312, "p95": 0.741328, "p99": 1.124947, "p999": 2.641916, "max": 3.535584, "cpuPct": 106.19541974736718, "rssMiB": 116.84375, "threads": 31, "fds": 10, "connections": 2, "clients": 1, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 5981, "ok": 5981, "errors": 0, "status": {"200": 5981}, "seconds": 1.000083093, "rps": 5980.503062059064, "goodput": 5980.503062059064, "bytesPerSecond": 161473.58267559475, "mean": 0.16676905751546564, "p50": 0.139133, "p90": 0.274941, "p95": 0.320834, "p99": 0.454083, "p999": 1.91577, "max": 2.48228, "cpuPct": 133.24294198451744, "rssMiB": 136.37890625, "threads": 31, "fds": 10, "connections": 2, "clients": 1, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 862, "ok": 862, "errors": 0, "status": {"200": 862}, "seconds": 1.000446516, "rps": 861.6152749938708, "goodput": 861.6152749938708, "bytesPerSecond": 23263.61242483451, "mean": 1.1591516554524364, "p50": 1.019327, "p90": 1.924577, "p95": 2.074, "p99": 2.57513, "max": 4.748833, "cpuPct": 228.8594286875575, "rssMiB": 126.00390625, "threads": 42, "fds": 18, "connections": 4, "clients": 1, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 862, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 1116, "peakActiveSample": 1},
+    {"case": "proxy", "run": 2, "n": 1685, "ok": 1685, "errors": 0, "status": {"200": 1685}, "seconds": 1.000693768, "rps": 1683.831811371888, "goodput": 1683.831811371888, "bytesPerSecond": 45463.45890704098, "mean": 0.5929267091988131, "p50": 0.536699, "p90": 0.921685, "p95": 1.036337, "p99": 1.365047, "p999": 2.12412, "max": 2.591838, "cpuPct": 242.62234447294713, "rssMiB": 148.8359375, "threads": 42, "fds": 18, "connections": 4, "clients": 1, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 1685, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 2801, "peakActiveSample": 1},
+    {"case": "direct", "run": 1, "n": 15434, "ok": 15434, "errors": 0, "status": {"200": 15434}, "seconds": 1.000184313, "rps": 15431.155837374145, "goodput": 15431.155837374145, "bytesPerSecond": 416641.2076091019, "mean": 0.2584838948425554, "p50": 0.195842, "p90": 0.388115, "p95": 0.525603, "p99": 1.573057, "p999": 2.675353, "max": 5.541374, "cpuPct": 184.59887353342782, "rssMiB": 210.9375, "threads": 30, "fds": 14, "connections": 6, "clients": 4, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 36504, "ok": 36504, "errors": 0, "status": {"200": 36504}, "seconds": 1.000157491, "rps": 36498.251853817295, "goodput": 36498.251853817295, "bytesPerSecond": 985452.8000530669, "mean": 0.1092503903133903, "p50": 0.099908, "p90": 0.144809, "p95": 0.166773, "p99": 0.226611, "p999": 1.030474, "max": 3.196854, "cpuPct": 182.48290885766426, "rssMiB": 210.97265625, "threads": 30, "fds": 14, "connections": 6, "clients": 4, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 5779, "ok": 5779, "errors": 0, "status": {"200": 5779}, "seconds": 1.000186008, "rps": 5777.925259678298, "goodput": 5777.925259678298, "bytesPerSecond": 156003.98201131404, "mean": 0.691917927669147, "p50": 0.648434, "p90": 0.836902, "p95": 0.957913, "p99": 1.934613, "p999": 2.555511, "max": 2.797614, "cpuPct": 586.4418684376791, "rssMiB": 178.7109375, "threads": 52, "fds": 24, "connections": 10, "clients": 4, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 5779, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 4},
+    {"case": "proxy", "run": 2, "n": 6336, "ok": 6336, "errors": 0, "status": {"200": 6336}, "seconds": 1.000149634, "rps": 6335.052060819931, "goodput": 6335.052060819931, "bytesPerSecond": 171046.40564213815, "mean": 0.6311066254734848, "p50": 0.58059, "p90": 0.817075, "p95": 0.949415, "p99": 1.923298, "p999": 2.524642, "max": 3.796801, "cpuPct": 563.7480991984677, "rssMiB": 220.99609375, "threads": 52, "fds": 24, "connections": 10, "clients": 4, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 6336, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 4},
+    {"case": "direct", "run": 1, "n": 52972, "ok": 52972, "errors": 0, "status": {"200": 52972}, "seconds": 1.000177768, "rps": 52962.58494719911, "goodput": 52962.58494719911, "bytesPerSecond": 1429989.793574376, "mean": 0.15087984539001736, "p50": 0.140345, "p90": 0.198644, "p95": 0.216821, "p99": 0.279689, "p999": 0.938349, "max": 1.989754, "cpuPct": 222.61715671188787, "rssMiB": 208.47265625, "threads": 34, "fds": 21, "connections": 13, "clients": 8, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 55206, "ok": 55206, "errors": 0, "status": {"200": 55206}, "seconds": 1.000145086, "rps": 55197.99154419881, "goodput": 55197.99154419881, "bytesPerSecond": 1490345.771693368, "mean": 0.1448171298590733, "p50": 0.135021, "p90": 0.188794, "p95": 0.205849, "p99": 0.26588, "p999": 0.891243, "max": 4.073885, "cpuPct": 226.80232560959536, "rssMiB": 208.4765625, "threads": 34, "fds": 21, "connections": 13, "clients": 8, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 13440, "ok": 13440, "errors": 0, "status": {"200": 13440}, "seconds": 1.000441032, "rps": 13434.075142971546, "goodput": 13434.075142971546, "bytesPerSecond": 362720.02886023175, "mean": 0.5951622811755952, "p50": 0.542084, "p90": 0.807731, "p95": 0.931391, "p99": 1.850426, "p999": 3.040171, "max": 3.545447, "cpuPct": 579.6830362756673, "rssMiB": 245.00390625, "threads": 60, "fds": 32, "connections": 18, "clients": 8, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 13440, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 8},
+    {"case": "proxy", "run": 2, "n": 17268, "ok": 17268, "errors": 0, "status": {"200": 17268}, "seconds": 1.000227111, "rps": 17264.07913772295, "goodput": 17264.07913772295, "bytesPerSecond": 466130.1367185197, "mean": 0.463165262450776, "p50": 0.427309, "p90": 0.585882, "p95": 0.669327, "p99": 1.565274, "p999": 2.215255, "max": 4.297226, "cpuPct": 452.45039586962326, "rssMiB": 245.58203125, "threads": 58, "fds": 32, "connections": 18, "clients": 8, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 17268, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 8},
+    {"case": "direct", "run": 1, "n": 58736, "ok": 58736, "errors": 0, "status": {"200": 58736}, "seconds": 1.00024237, "rps": 58721.76760518553, "goodput": 58721.76760518553, "bytesPerSecond": 1585487.7253400092, "mean": 0.2722777166473713, "p50": 0.262691, "p90": 0.365646, "p95": 0.407645, "p99": 0.575368, "p999": 1.345817, "max": 2.134291, "cpuPct": 247.97376938268619, "rssMiB": 204.53125, "threads": 37, "fds": 33, "connections": 25, "clients": 16, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 54895, "ok": 54895, "errors": 0, "status": {"200": 54895}, "seconds": 1.000312005, "rps": 54877.877827728356, "goodput": 54877.877827728356, "bytesPerSecond": 1481702.7013486656, "mean": 0.29136751786137166, "p50": 0.280101, "p90": 0.391078, "p95": 0.438862, "p99": 0.710735, "p999": 1.347759, "max": 1.994045, "cpuPct": 247.00466396713182, "rssMiB": 204.53125, "threads": 37, "fds": 33, "connections": 25, "clients": 16, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 13147, "ok": 13147, "errors": 0, "status": {"200": 13147}, "seconds": 1.000886174, "rps": 13135.359785677289, "goodput": 13135.359785677289, "bytesPerSecond": 354654.71421328676, "mean": 1.217147164828478, "p50": 1.059217, "p90": 1.862866, "p95": 2.433531, "p99": 3.657703, "p999": 5.494581, "max": 6.324904, "cpuPct": 351.72187350816677, "rssMiB": 258.734375, "threads": 65, "fds": 48, "connections": 34, "clients": 16, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 13147, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 12},
+    {"case": "proxy", "run": 2, "n": 17990, "ok": 17990, "errors": 0, "status": {"200": 17990}, "seconds": 1.00043646, "rps": 17982.151510151878, "goodput": 17982.151510151878, "bytesPerSecond": 485518.09077410074, "mean": 0.8892454292384658, "p50": 0.779233, "p90": 1.312961, "p95": 1.693373, "p99": 2.598514, "p999": 3.833528, "max": 5.491231, "cpuPct": 417.29244141592284, "rssMiB": 254.53515625, "threads": 65, "fds": 48, "connections": 34, "clients": 16, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 17990, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 10},
+    {"case": "direct", "run": 1, "n": 52647, "ok": 52647, "errors": 0, "status": {"200": 52647}, "seconds": 1.000415559, "rps": 52625.13115312315, "goodput": 52625.13115312315, "bytesPerSecond": 1420878.5411343249, "mean": 0.6076396960130682, "p50": 0.562735, "p90": 0.8975, "p95": 1.032582, "p99": 1.565539, "p999": 2.328976, "max": 3.252571, "cpuPct": 240.34778849341862, "rssMiB": 208.38671875, "threads": 39, "fds": 57, "connections": 49, "clients": 32, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 59677, "ok": 59677, "errors": 0, "status": {"200": 59677}, "seconds": 1.000498513, "rps": 59647.26506295168, "goodput": 59647.26506295168, "bytesPerSecond": 1610476.1566996954, "mean": 0.5361459768755132, "p50": 0.48902, "p90": 0.780663, "p95": 0.907297, "p99": 1.234423, "p999": 2.064826, "max": 2.652471, "cpuPct": 232.39516151544737, "rssMiB": 208.38671875, "threads": 39, "fds": 57, "connections": 49, "clients": 32, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 16718, "ok": 16718, "errors": 0, "status": {"200": 16718}, "seconds": 1.001168122, "rps": 16698.49412164963, "goodput": 16698.49412164963, "bytesPerSecond": 450859.3412845401, "mean": 1.9149032982414165, "p50": 1.639223, "p90": 3.111999, "p95": 3.832317, "p99": 5.498421, "p999": 7.840043, "max": 9.670149, "cpuPct": 374.3835784311776, "rssMiB": 256.08203125, "threads": 79, "fds": 80, "connections": 66, "clients": 32, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 16718, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 27},
+    {"case": "proxy", "run": 2, "n": 21222, "ok": 21222, "errors": 0, "status": {"200": 21222}, "seconds": 1.0012968, "rps": 21194.514953008937, "goodput": 21194.514953008937, "bytesPerSecond": 572251.9037312414, "mean": 1.508595009047215, "p50": 1.394888, "p90": 2.187796, "p95": 2.581735, "p99": 3.285021, "p999": 4.308762, "max": 5.906787, "cpuPct": 482.9291558789935, "rssMiB": 256.38671875, "threads": 79, "fds": 80, "connections": 66, "clients": 32, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 21222, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 28},
+    {"case": "direct", "run": 1, "n": 54966, "ok": 54966, "errors": 0, "status": {"200": 54966}, "seconds": 1.00110827, "rps": 54905.15026911125, "goodput": 54905.15026911125, "bytesPerSecond": 1482439.0572660037, "mean": 1.1646415784848816, "p50": 1.034275, "p90": 1.768114, "p95": 2.066499, "p99": 2.752374, "p999": 3.919969, "max": 5.342646, "cpuPct": 212.05341349183362, "rssMiB": 208.40234375, "threads": 38, "fds": 105, "connections": 97, "clients": 64, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 54244, "ok": 54244, "errors": 0, "status": {"200": 54244}, "seconds": 1.001156269, "rps": 54181.351782555736, "goodput": 54181.351782555736, "bytesPerSecond": 1462896.4981290048, "mean": 1.1800524135388246, "p50": 1.02557, "p90": 1.808601, "p95": 2.135986, "p99": 3.318276, "p999": 4.576802, "max": 5.938661, "cpuPct": 207.15636942312713, "rssMiB": 208.40625, "threads": 38, "fds": 105, "connections": 97, "clients": 64, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 19863, "ok": 19863, "errors": 0, "status": {"200": 19863}, "seconds": 1.001740048, "rps": 19828.497462647116, "goodput": 19828.497462647116, "bytesPerSecond": 535369.4314914721, "mean": 3.224032781704677, "p50": 2.987727, "p90": 4.72664, "p95": 5.469226, "p99": 7.282817, "p999": 9.743159, "max": 11.293993, "cpuPct": 511.87545133088645, "rssMiB": 274.03515625, "threads": 100, "fds": 144, "connections": 130, "clients": 64, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 19863, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 53},
+    {"case": "proxy", "run": 2, "n": 23256, "ok": 23256, "errors": 0, "status": {"200": 23256}, "seconds": 1.001555698, "rps": 23219.87688397136, "goodput": 23219.87688397136, "bytesPerSecond": 626936.6758672267, "mean": 2.75331294375645, "p50": 2.563007, "p90": 3.957857, "p95": 4.559522, "p99": 6.226961, "p999": 8.283424, "max": 11.565687, "cpuPct": 503.2165752662817, "rssMiB": 274.26171875, "threads": 100, "fds": 144, "connections": 130, "clients": 64, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 23256, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 59},
+    {"case": "direct", "run": 1, "n": 51986, "ok": 51986, "errors": 0, "status": {"200": 51986}, "seconds": 1.00243562, "rps": 51859.68950305258, "goodput": 51859.68950305258, "bytesPerSecond": 1400211.6165824195, "mean": 2.4648697316392876, "p50": 2.239649, "p90": 3.63219, "p95": 4.419031, "p99": 5.632178, "p999": 7.942597, "max": 10.066531, "cpuPct": 200.31684412736203, "rssMiB": 208.5625, "threads": 37, "fds": 201, "connections": 193, "clients": 128, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 57486, "ok": 57486, "errors": 0, "status": {"200": 57486}, "seconds": 1.001564208, "rps": 57396.22037292291, "goodput": 57396.22037292291, "bytesPerSecond": 1549697.9500689185, "mean": 2.227620474306788, "p50": 2.047486, "p90": 2.848745, "p95": 3.891704, "p99": 5.317257, "p999": 6.679533, "max": 9.082462, "cpuPct": 205.52322662478963, "rssMiB": 208.5625, "threads": 37, "fds": 201, "connections": 193, "clients": 128, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 9491, "ok": 9491, "errors": 0, "status": {"200": 9491}, "seconds": 1.007822779, "rps": 9417.330306244248, "goodput": 9417.330306244248, "bytesPerSecond": 254267.91826859472, "mean": 13.53569617174165, "p50": 11.89977, "p90": 23.325386, "p95": 27.927885, "p99": 34.399949, "p999": 42.414744, "max": 54.259009, "cpuPct": 523.4138567461697, "rssMiB": 325.86328125, "threads": 109, "fds": 216, "connections": 202, "clients": 128, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 9491, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 121},
+    {"case": "proxy", "run": 2, "n": 12361, "ok": 12361, "errors": 0, "status": {"200": 12361}, "seconds": 1.009310612, "rps": 12246.973184504674, "goodput": 12246.973184504674, "bytesPerSecond": 330668.2759816262, "mean": 10.400851795566702, "p50": 9.315485, "p90": 17.129897, "p95": 19.662123, "p99": 24.964325, "p999": 34.577779, "max": 44.515861, "cpuPct": 632.6580391667928, "rssMiB": 330.4296875, "threads": 112, "fds": 216, "connections": 202, "clients": 128, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 12361, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 125},
+    {"case": "direct", "run": 1, "n": 20141, "ok": 20141, "errors": 0, "status": {"200": 20141}, "seconds": 1.006505381, "rps": 20010.821978904056, "goodput": 20010.821978904056, "bytesPerSecond": 540292.1934304095, "mean": 12.701141235986297, "p50": 9.929389, "p90": 23.309784, "p95": 27.21655, "p99": 38.283941, "p999": 55.039986, "max": 61.417845, "cpuPct": 113.62301551440258, "rssMiB": 209.43359375, "threads": 37, "fds": 209, "connections": 201, "clients": 256, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 26701, "ok": 26701, "errors": 0, "status": {"200": 26701}, "seconds": 1.007297914, "rps": 26507.550178447007, "goodput": 26507.550178447007, "bytesPerSecond": 715703.8548180693, "mean": 9.609137421332534, "p50": 7.00947, "p90": 18.062768, "p95": 20.087055, "p99": 23.612573, "p999": 28.205838, "max": 34.292635, "cpuPct": 133.3925473721957, "rssMiB": 209.45703125, "threads": 37, "fds": 209, "connections": 201, "clients": 256, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 11333, "ok": 11331, "errors": 2, "status": {"200": 11331, "502": 2}, "seconds": 1.01242164, "rps": 11193.952748777674, "goodput": 11191.97728724961, "bytesPerSecond": 302240.6751400533, "mean": 22.73416395314568, "p50": 20.679529, "p90": 39.94364, "p95": 46.047672, "p99": 58.324054, "p999": 78.578782, "max": 91.781894, "cpuPct": 545.6834202396132, "rssMiB": 427.0625, "threads": 135, "fds": 288, "connections": 274, "clients": 256, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 11331, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 2}, "history": 4096, "peakActiveSample": 254},
+    {"case": "proxy", "run": 2, "n": 16879, "ok": 16877, "errors": 2, "status": {"200": 16877, "502": 2}, "seconds": 1.012927674, "rps": 16663.578687060337, "goodput": 16661.604212424747, "bytesPerSecond": 449920.5734999003, "mean": 15.263744985662658, "p50": 14.815525, "p90": 23.680225, "p95": 26.723506, "p99": 33.631834, "p999": 39.953851, "max": 45.348484, "cpuPct": 473.62872216114465, "rssMiB": 427.0703125, "threads": 133, "fds": 288, "connections": 274, "clients": 256, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 16877, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 2}, "history": 4096, "peakActiveSample": 251},
+    {"case": "direct", "run": 1, "n": 15697, "ok": 15697, "errors": 0, "status": {"200": 15697}, "seconds": 1.025308607, "rps": 15309.53694607969, "goodput": 15309.53694607969, "bytesPerSecond": 413357.4975441516, "mean": 32.99716485608715, "p50": 32.873134, "p90": 52.435854, "p95": 59.554635, "p99": 85.186416, "p999": 100.822293, "max": 111.589672, "cpuPct": 101.94169660212613, "rssMiB": 209.515625, "threads": 37, "fds": 209, "connections": 201, "clients": 512, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 24718, "ok": 24718, "errors": 0, "status": {"200": 24718}, "seconds": 1.018726504, "rps": 24263.627090240112, "goodput": 24263.627090240112, "bytesPerSecond": 655117.9314364829, "mean": 20.94913340189336, "p50": 22.397263, "p90": 33.150357, "p95": 35.615059, "p99": 39.505336, "p999": 46.497498, "max": 53.019082, "cpuPct": 145.6035789883819, "rssMiB": 209.5390625, "threads": 37, "fds": 209, "connections": 201, "clients": 512, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 16554, "ok": 16551, "errors": 3, "status": {"200": 16551, "502": 3}, "seconds": 1.886845378, "rps": 8773.373903879048, "goodput": 8771.783948477838, "bytesPerSecond": 236884.27531553674, "mean": 34.08118566412952, "p50": 30.483406, "p90": 44.610007, "p95": 50.44152, "p99": 62.975687, "p999": 1045.67504, "max": 1054.869316, "cpuPct": 264.870628105112, "rssMiB": 501.5703125, "threads": 149, "fds": 288, "connections": 274, "clients": 512, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 16551, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 3}, "history": 4096, "peakActiveSample": 457},
+    {"case": "proxy", "run": 2, "n": 21835, "ok": 21835, "errors": 0, "status": {"200": 21835}, "seconds": 1.067235968, "rps": 20459.392912814572, "goodput": 20459.392912814572, "bytesPerSecond": 552403.6086459934, "mean": 24.034085252209756, "p50": 18.720675, "p90": 27.861971, "p95": 30.969284, "p99": 38.962988, "p999": 1065.017162, "max": 1065.54087, "cpuPct": 477.0784268753443, "rssMiB": 512.45703125, "threads": 151, "fds": 288, "connections": 274, "clients": 512, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 21835, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 375},
+    {"case": "direct", "run": 1, "n": 25795, "ok": 25795, "errors": 0, "status": {"200": 25795}, "seconds": 1.027786046, "rps": 25097.635933461585, "goodput": 25097.635933461585, "bytesPerSecond": 677636.1702034628, "mean": 40.1210383924404, "p50": 43.764525, "p90": 52.749204, "p95": 55.586045, "p99": 63.275622, "p999": 67.008028, "max": 81.470352, "cpuPct": 142.51018332725522, "rssMiB": 229.11328125, "threads": 37, "fds": 209, "connections": 201, "clients": 1024, "path": "/json", "rate": 0},
+    {"case": "direct", "run": 2, "n": 25428, "ok": 25427, "errors": 1, "status": {"-1": 1, "200": 25427}, "seconds": 1.023292349, "rps": 24849.203675615478, "goodput": 24848.226437780195, "bytesPerSecond": 670902.1138200653, "mean": 40.675532976954536, "p50": 43.133307, "p90": 55.275739, "p95": 58.387596, "p99": 64.803923, "p999": 84.321935, "max": 91.29534, "cpuPct": 148.53163114771124, "rssMiB": 229.16015625, "threads": 37, "fds": 209, "connections": 201, "clients": 1024, "path": "/json", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 19933, "ok": 19933, "errors": 0, "status": {"200": 19933}, "seconds": 2.064949701, "rps": 9653.019630621984, "goodput": 9653.019630621984, "bytesPerSecond": 260631.5300267936, "mean": 55.55166763457583, "p50": 34.438424, "p90": 49.1246, "p95": 52.512463, "p99": 1049.847663, "p999": 2062.595732, "max": 2063.325753, "cpuPct": 260.23214850466235, "rssMiB": 510.91015625, "threads": 163, "fds": 288, "connections": 274, "clients": 1024, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 19933, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 659},
+    {"case": "proxy", "run": 2, "n": 19768, "ok": 19763, "errors": 5, "status": {"200": 19763, "502": 5}, "seconds": 2.078612809, "rps": 9510.188676990876, "goodput": 9507.783226597061, "bytesPerSecond": 256779.9051795413, "mean": 55.603106258296236, "p50": 26.062782, "p90": 37.833817, "p95": 41.924878, "p99": 1071.403033, "p999": 1270.256395, "max": 2076.736259, "cpuPct": 247.86591011169637, "rssMiB": 544.66015625, "threads": 164, "fds": 288, "connections": 274, "clients": 1024, "path": "/json", "rate": 0, "outcomes": {"FORWARDED": 19763, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 5}, "history": 4096, "peakActiveSample": 462},
+    {"case": "direct", "run": 1, "n": 14423, "ok": 14423, "errors": 0, "status": {"200": 14423}, "seconds": 1.000088521, "rps": 14421.723374625157, "goodput": 14421.723374625157, "bytesPerSecond": 236285515.76985857, "mean": 0.06929673438258337, "p50": 0.059692, "p90": 0.093948, "p95": 0.115975, "p99": 0.171972, "p999": 0.698946, "max": 2.714526, "cpuPct": 49.882928507966895, "rssMiB": 232.23828125, "threads": 39, "fds": 209, "connections": 201, "clients": 1, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 14718, "ok": 14718, "errors": 0, "status": {"200": 14718}, "seconds": 1.000072537, "rps": 14716.932477868851, "goodput": 14716.932477868851, "bytesPerSecond": 241122221.71740326, "mean": 0.06790974955836392, "p50": 0.059889, "p90": 0.085801, "p95": 0.104098, "p99": 0.167477, "p999": 0.562489, "max": 5.322309, "cpuPct": 48.88200109791887, "rssMiB": 232.25390625, "threads": 37, "fds": 209, "connections": 201, "clients": 1, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 3986, "ok": 3986, "errors": 0, "status": {"200": 3986}, "seconds": 1.000381163, "rps": 3984.4812631682876, "goodput": 3984.4812631682876, "bytesPerSecond": 65281741.01574922, "mean": 0.25090026216758654, "p50": 0.203244, "p90": 0.422963, "p95": 0.493727, "p99": 0.762849, "p999": 2.277941, "max": 2.831347, "cpuPct": 79.7528051436649, "rssMiB": 544.7265625, "threads": 164, "fds": 288, "connections": 274, "clients": 1, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 3986, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 1},
+    {"case": "proxy", "run": 2, "n": 4853, "ok": 4853, "errors": 0, "status": {"200": 4853}, "seconds": 1.000060225, "rps": 4852.707745676017, "goodput": 4852.707745676017, "bytesPerSecond": 79506763.70515586, "mean": 0.2060071448588502, "p50": 0.18252, "p90": 0.298599, "p95": 0.344971, "p99": 0.444531, "p999": 1.5992, "max": 3.221042, "cpuPct": 83.72732021238754, "rssMiB": 544.75, "threads": 164, "fds": 288, "connections": 274, "clients": 1, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 4853, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 0},
+    {"case": "direct", "run": 1, "n": 28006, "ok": 28006, "errors": 0, "status": {"200": 28006}, "seconds": 1.000076941, "rps": 28003.84535613445, "goodput": 28003.84535613445, "bytesPerSecond": 458815002.31490684, "mean": 0.14275417378418911, "p50": 0.130672, "p90": 0.176273, "p95": 0.19719, "p99": 0.322396, "p999": 1.864205, "max": 3.195212, "cpuPct": 137.50962513835154, "rssMiB": 232.30859375, "threads": 37, "fds": 209, "connections": 201, "clients": 4, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 28941, "ok": 28941, "errors": 0, "status": {"200": 28941}, "seconds": 1.000155488, "rps": 28936.500721375833, "goodput": 28936.500721375833, "bytesPerSecond": 474095627.81902164, "mean": 0.1381518607857365, "p50": 0.125418, "p90": 0.170833, "p95": 0.192862, "p99": 0.310114, "p999": 1.713748, "max": 2.748487, "cpuPct": 143.13244576271438, "rssMiB": 232.31640625, "threads": 37, "fds": 209, "connections": 201, "clients": 4, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 9267, "ok": 9267, "errors": 0, "status": {"200": 9267}, "seconds": 1.000679576, "rps": 9260.706646020324, "goodput": 9260.706646020324, "bytesPerSecond": 151727417.688397, "mean": 0.4317818252940542, "p50": 0.390146, "p90": 0.555291, "p95": 0.657102, "p99": 1.215389, "p999": 2.739097, "max": 3.270935, "cpuPct": 231.10657088570292, "rssMiB": 549.6953125, "threads": 164, "fds": 288, "connections": 274, "clients": 4, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 9267, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 4},
+    {"case": "proxy", "run": 2, "n": 9449, "ok": 9449, "errors": 0, "status": {"200": 9449}, "seconds": 1.00018352, "rps": 9447.266237700058, "goodput": 9447.266237700058, "bytesPerSecond": 154784010.03847775, "mean": 0.4232545145518044, "p50": 0.387805, "p90": 0.535807, "p95": 0.609731, "p99": 1.081515, "p999": 2.770697, "max": 3.791178, "cpuPct": 230.36605312502937, "rssMiB": 549.71484375, "threads": 164, "fds": 288, "connections": 274, "clients": 4, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 9449, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 4},
+    {"case": "direct", "run": 1, "n": 34861, "ok": 34861, "errors": 0, "status": {"200": 34861}, "seconds": 1.000164111, "rps": 34855.27986516605, "goodput": 34855.27986516605, "bytesPerSecond": 571068905.3108805, "mean": 0.22939175743667709, "p50": 0.205332, "p90": 0.287817, "p95": 0.329457, "p99": 0.769421, "p999": 2.61069, "max": 3.305809, "cpuPct": 188.9034184896587, "rssMiB": 243.54296875, "threads": 37, "fds": 209, "connections": 201, "clients": 8, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 35405, "ok": 35405, "errors": 0, "status": {"200": 35405}, "seconds": 1.000182284, "rps": 35398.547411183696, "goodput": 35398.547411183696, "bytesPerSecond": 579969800.7848337, "mean": 0.2258695378053947, "p50": 0.199168, "p90": 0.279413, "p95": 0.316754, "p99": 0.910809, "p999": 2.679451, "max": 3.242285, "cpuPct": 191.36077812336455, "rssMiB": 243.54296875, "threads": 37, "fds": 209, "connections": 201, "clients": 8, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 12130, "ok": 12130, "errors": 0, "status": {"200": 12130}, "seconds": 1.00059147, "rps": 12122.829709911479, "goodput": 12122.829709911479, "bytesPerSecond": 198620441.96718967, "mean": 0.6595488736191262, "p50": 0.575865, "p90": 0.895202, "p95": 1.145395, "p99": 2.232978, "p999": 4.637153, "max": 5.738451, "cpuPct": 325.59630905362354, "rssMiB": 549.73046875, "threads": 164, "fds": 288, "connections": 274, "clients": 8, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 12130, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 8},
+    {"case": "proxy", "run": 2, "n": 11552, "ok": 11552, "errors": 0, "status": {"200": 11552}, "seconds": 1.000655302, "rps": 11544.43490871545, "goodput": 11544.43490871545, "bytesPerSecond": 189144021.54439393, "mean": 0.6926817323407203, "p50": 0.613999, "p90": 0.957902, "p95": 1.201658, "p99": 2.187401, "p999": 3.614774, "max": 4.393926, "cpuPct": 319.59660464854227, "rssMiB": 549.73046875, "threads": 164, "fds": 288, "connections": 274, "clients": 8, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 11552, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 7},
+    {"case": "direct", "run": 1, "n": 36818, "ok": 36818, "errors": 0, "status": {"200": 36818}, "seconds": 1.000413643, "rps": 36802.77678900067, "goodput": 36802.77678900067, "bytesPerSecond": 602976694.910987, "mean": 0.43452409397577274, "p50": 0.379506, "p90": 0.558609, "p95": 0.658391, "p99": 2.020213, "p999": 3.503177, "max": 4.888616, "cpuPct": 215.8065972858877, "rssMiB": 243.578125, "threads": 37, "fds": 209, "connections": 201, "clients": 16, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 34857, "ok": 34857, "errors": 0, "status": {"200": 34857}, "seconds": 1.001724756, "rps": 34796.98369359258, "goodput": 34796.98369359258, "bytesPerSecond": 570113780.8358208, "mean": 0.45954595447112484, "p50": 0.398311, "p90": 0.596689, "p95": 0.713622, "p99": 2.074015, "p999": 3.804742, "max": 6.008715, "cpuPct": 206.69644879633387, "rssMiB": 243.578125, "threads": 37, "fds": 209, "connections": 201, "clients": 16, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 16978, "ok": 16978, "errors": 0, "status": {"200": 16978}, "seconds": 1.00065377, "rps": 16966.9075448544, "goodput": 16966.9075448544, "bytesPerSecond": 277985813.2148945, "mean": 0.9425077992107432, "p50": 0.860732, "p90": 1.248949, "p95": 1.485677, "p99": 2.661103, "p999": 4.0457, "max": 5.396375, "cpuPct": 443.0856833083842, "rssMiB": 549.8984375, "threads": 164, "fds": 288, "connections": 274, "clients": 16, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 16978, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 16},
+    {"case": "proxy", "run": 2, "n": 14093, "ok": 14093, "errors": 0, "status": {"200": 14093}, "seconds": 1.000872493, "rps": 14080.714675011057, "goodput": 14080.714675011057, "bytesPerSecond": 230698429.23538116, "mean": 1.1354525906478392, "p50": 1.017466, "p90": 1.632853, "p95": 1.996909, "p99": 3.222788, "p999": 5.129878, "max": 7.431133, "cpuPct": 379.1491817516575, "rssMiB": 549.90625, "threads": 164, "fds": 288, "connections": 274, "clients": 16, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 14093, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 11},
+    {"case": "direct", "run": 1, "n": 45303, "ok": 45303, "errors": 0, "status": {"200": 45303}, "seconds": 1.000528178, "rps": 45279.08458366277, "goodput": 45279.08458366277, "bytesPerSecond": 741852521.8187308, "mean": 0.7063495408251109, "p50": 0.640319, "p90": 0.884316, "p95": 1.027582, "p99": 2.293315, "p999": 3.429412, "max": 4.809283, "cpuPct": 234.60684216576269, "rssMiB": 263.69921875, "threads": 37, "fds": 209, "connections": 201, "clients": 32, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 42604, "ok": 42604, "errors": 0, "status": {"200": 42604}, "seconds": 1.002079681, "rps": 42515.58115367075, "goodput": 42515.58115367075, "bytesPerSecond": 696575281.6217415, "mean": 0.7520819327997371, "p50": 0.644678, "p90": 0.979336, "p95": 1.229664, "p99": 3.039741, "p999": 4.719301, "max": 6.001736, "cpuPct": 220.8447548365708, "rssMiB": 263.70703125, "threads": 37, "fds": 209, "connections": 201, "clients": 32, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 17646, "ok": 17646, "errors": 0, "status": {"200": 17646}, "seconds": 1.001419092, "rps": 17620.9941881156, "goodput": 17620.9941881156, "bytesPerSecond": 288702368.778086, "mean": 1.8142906222940043, "p50": 1.658913, "p90": 2.567376, "p95": 3.073719, "p99": 4.37257, "p999": 6.51904, "max": 7.810503, "cpuPct": 446.9425927384057, "rssMiB": 549.92578125, "threads": 164, "fds": 288, "connections": 274, "clients": 32, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 17646, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 26},
+    {"case": "proxy", "run": 2, "n": 12876, "ok": 12876, "errors": 0, "status": {"200": 12876}, "seconds": 1.0021967, "rps": 12847.777287632258, "goodput": 12847.777287632258, "bytesPerSecond": 210497983.0805669, "mean": 2.48623657323703, "p50": 2.205067, "p90": 3.805751, "p95": 4.65433, "p99": 6.875862, "p999": 9.701437, "max": 12.984551, "cpuPct": 377.3388640122432, "rssMiB": 549.96484375, "threads": 164, "fds": 288, "connections": 274, "clients": 32, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 12876, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 19},
+    {"case": "direct", "run": 1, "n": 42398, "ok": 42398, "errors": 0, "status": {"200": 42398}, "seconds": 1.000882988, "rps": 42360.59610196911, "goodput": 42360.59610196911, "bytesPerSecond": 694036006.5346619, "mean": 1.5096798007453183, "p50": 1.378526, "p90": 2.138051, "p95": 3.105742, "p99": 4.177825, "p999": 5.106252, "max": 6.578102, "cpuPct": 200.8231939570831, "rssMiB": 263.71484375, "threads": 37, "fds": 209, "connections": 201, "clients": 64, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 45612, "ok": 45612, "errors": 0, "status": {"200": 45612}, "seconds": 1.001903894, "rps": 45525.324607631475, "goodput": 45525.324607631475, "bytesPerSecond": 745886918.3714341, "mean": 1.4045061832851005, "p50": 1.279468, "p90": 1.90704, "p95": 2.9455, "p99": 4.083027, "p999": 5.18322, "max": 6.174061, "cpuPct": 202.90075269664277, "rssMiB": 263.71875, "threads": 37, "fds": 209, "connections": 201, "clients": 64, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 19258, "ok": 19258, "errors": 0, "status": {"200": 19258}, "seconds": 1.00230634, "rps": 19213.68670580294, "goodput": 19213.68670580294, "bytesPerSecond": 314797042.98787534, "mean": 3.326459678159726, "p50": 3.075228, "p90": 4.755072, "p95": 5.540834, "p99": 7.233729, "p999": 9.290352, "max": 11.748606, "cpuPct": 456.28520069994687, "rssMiB": 549.98046875, "threads": 164, "fds": 288, "connections": 274, "clients": 64, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 19258, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 34},
+    {"case": "proxy", "run": 2, "n": 20339, "ok": 20339, "errors": 0, "status": {"200": 20339}, "seconds": 1.004158169, "rps": 20254.77721328979, "goodput": 20254.77721328979, "bytesPerSecond": 331854269.86253995, "mean": 3.1556487559860367, "p50": 2.943682, "p90": 4.476737, "p95": 5.162804, "p99": 6.629832, "p999": 7.964735, "max": 10.152848, "cpuPct": 475.1530666925172, "rssMiB": 549.99609375, "threads": 164, "fds": 288, "connections": 274, "clients": 64, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 20339, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 31},
+    {"case": "direct", "run": 1, "n": 40856, "ok": 40856, "errors": 0, "status": {"200": 40856}, "seconds": 1.002758866, "rps": 40743.59388411531, "goodput": 40743.59388411531, "bytesPerSecond": 667543042.1973453, "mean": 3.133269116188565, "p50": 2.75493, "p90": 4.802787, "p95": 5.443875, "p99": 6.744144, "p999": 8.530446, "max": 10.461001, "cpuPct": 181.68442399414286, "rssMiB": 263.71875, "threads": 37, "fds": 209, "connections": 201, "clients": 128, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 37904, "ok": 37904, "errors": 0, "status": {"200": 37904}, "seconds": 1.002803538, "rps": 37798.03178157515, "goodput": 37798.03178157515, "bytesPerSecond": 619282952.7093272, "mean": 3.3815938605951876, "p50": 3.027993, "p90": 4.838979, "p95": 5.80055, "p99": 7.19748, "p999": 10.1746, "max": 10.690481, "cpuPct": 179.56712206303112, "rssMiB": 263.71875, "threads": 37, "fds": 209, "connections": 201, "clients": 128, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 19278, "ok": 19278, "errors": 0, "status": {"200": 19278}, "seconds": 1.005742152, "rps": 19167.934804824607, "goodput": 19167.934804824607, "bytesPerSecond": 314047443.84224635, "mean": 6.6527646667185385, "p50": 5.93238, "p90": 10.194047, "p95": 11.885321, "p99": 15.981369, "p999": 19.77419, "max": 23.877712, "cpuPct": 483.8233571502127, "rssMiB": 550.09375, "threads": 164, "fds": 288, "connections": 274, "clients": 128, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 19278, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 127},
+    {"case": "proxy", "run": 2, "n": 19967, "ok": 19967, "errors": 0, "status": {"200": 19967}, "seconds": 1.003783518, "rps": 19891.73924650952, "goodput": 19891.73924650952, "bytesPerSecond": 325906255.814812, "mean": 6.422229496168678, "p50": 5.838747, "p90": 9.544947, "p95": 10.847627, "p99": 13.197046, "p999": 15.905326, "max": 19.625402, "cpuPct": 488.5241239030144, "rssMiB": 550.18359375, "threads": 164, "fds": 288, "connections": 274, "clients": 128, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 19967, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 126},
+    {"case": "direct", "run": 1, "n": 28297, "ok": 28297, "errors": 0, "status": {"200": 28297}, "seconds": 1.006436461, "rps": 28116.032254916485, "goodput": 28116.032254916485, "bytesPerSecond": 460653072.4645517, "mean": 9.073300653779553, "p50": 6.161507, "p90": 17.677774, "p95": 20.364345, "p99": 23.132071, "p999": 25.016172, "max": 27.472703, "cpuPct": 170.2984318827879, "rssMiB": 263.7421875, "threads": 37, "fds": 209, "connections": 201, "clients": 256, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 32296, "ok": 32296, "errors": 0, "status": {"200": 32296}, "seconds": 1.008462529, "rps": 32024.98761359531, "goodput": 32024.98761359531, "bytesPerSecond": 524697397.06114554, "mean": 7.954241159028982, "p50": 5.320879, "p90": 15.257804, "p95": 16.652127, "p99": 19.702366, "p999": 21.585919, "max": 25.818155, "cpuPct": 184.67386881630966, "rssMiB": 263.74609375, "threads": 37, "fds": 209, "connections": 201, "clients": 256, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 14821, "ok": 14821, "errors": 0, "status": {"200": 14821}, "seconds": 1.016925252, "rps": 14574.325862054608, "goodput": 14574.325862054608, "bytesPerSecond": 238785754.9239027, "mean": 17.39950084602928, "p50": 16.270109, "p90": 27.112937, "p95": 31.113756, "p99": 40.394157, "p999": 51.176979, "max": 67.272162, "cpuPct": 410.71202196676165, "rssMiB": 550.23828125, "threads": 164, "fds": 288, "connections": 274, "clients": 256, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 14821, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 141},
+    {"case": "proxy", "run": 2, "n": 15086, "ok": 15086, "errors": 0, "status": {"200": 15086}, "seconds": 1.010215563, "rps": 14933.44643711453, "goodput": 14933.44643711453, "bytesPerSecond": 244669586.42568445, "mean": 17.0425183052499, "p50": 16.041875, "p90": 26.150735, "p95": 28.793928, "p99": 35.536598, "p999": 42.354572, "max": 51.438871, "cpuPct": 451.64003811435816, "rssMiB": 547.07421875, "threads": 164, "fds": 288, "connections": 274, "clients": 256, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 15086, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 189},
+    {"case": "direct", "run": 1, "n": 22568, "ok": 22568, "errors": 0, "status": {"200": 22568}, "seconds": 1.018046473, "rps": 22167.94674755481, "goodput": 22167.94674755481, "bytesPerSecond": 363199639.51193804, "mean": 22.871709945320806, "p50": 25.64349, "p90": 34.701224, "p95": 36.596762, "p99": 40.9463, "p999": 44.142037, "max": 57.613163, "cpuPct": 168.36191387095903, "rssMiB": 339.078125, "threads": 39, "fds": 209, "connections": 201, "clients": 512, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 24699, "ok": 24699, "errors": 0, "status": {"200": 24699}, "seconds": 1.019743541, "rps": 24220.795726520813, "goodput": 24220.795726520813, "bytesPerSecond": 396833517.183317, "mean": 20.91387662460019, "p50": 23.499094, "p90": 32.371855, "p95": 34.028715, "p99": 37.100722, "p999": 39.99464, "max": 50.893969, "cpuPct": 162.24335140884506, "rssMiB": 301.44921875, "threads": 39, "fds": 209, "connections": 201, "clients": 512, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 16276, "ok": 16276, "errors": 0, "status": {"200": 16276}, "seconds": 1.057949958, "rps": 15384.470576253852, "goodput": 15384.470576253852, "bytesPerSecond": 252059165.92134312, "mean": 31.82290382028754, "p50": 30.513299, "p90": 44.623411, "p95": 49.330399, "p99": 60.073265, "p999": 1054.528723, "max": 1056.222251, "cpuPct": 454.4058228868898, "rssMiB": 559.63671875, "threads": 168, "fds": 288, "connections": 274, "clients": 512, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 16276, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 444},
+    {"case": "proxy", "run": 2, "n": 12628, "ok": 12628, "errors": 0, "status": {"200": 12628}, "seconds": 1.03886984, "rps": 12155.516999126667, "goodput": 12155.516999126667, "bytesPerSecond": 199155990.5136913, "mean": 41.1957020130662, "p50": 40.613921, "p90": 59.634813, "p95": 65.349957, "p99": 81.62904, "p999": 98.768674, "max": 1035.873086, "cpuPct": 436.7665577277355, "rssMiB": 572.9921875, "threads": 168, "fds": 288, "connections": 274, "clients": 512, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 12628, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 459},
+    {"case": "direct", "run": 1, "n": 18703, "ok": 18703, "errors": 0, "status": {"200": 18703}, "seconds": 1.051551464, "rps": 17786.100481336023, "goodput": 17786.100481336023, "bytesPerSecond": 291407470.2862094, "mean": 56.29722984457039, "p50": 60.867107, "p90": 73.578212, "p95": 76.854206, "p99": 81.487891, "p999": 87.286326, "max": 98.251819, "cpuPct": 180.11830796121225, "rssMiB": 391.3046875, "threads": 39, "fds": 209, "connections": 201, "clients": 1024, "path": "/bytes/16384", "rate": 0},
+    {"case": "direct", "run": 2, "n": 20211, "ok": 20211, "errors": 0, "status": {"200": 20211}, "seconds": 1.040645437, "rps": 19421.600558077494, "goodput": 19421.600558077494, "bytesPerSecond": 318203503.54354167, "mean": 51.680142531344316, "p50": 56.595825, "p90": 68.435299, "p95": 71.311689, "p99": 77.501518, "p999": 83.007678, "max": 87.833245, "cpuPct": 189.64842409063618, "rssMiB": 405.7734375, "threads": 40, "fds": 209, "connections": 201, "clients": 1024, "path": "/bytes/16384", "rate": 0},
+    {"case": "proxy", "run": 1, "n": 14450, "ok": 14449, "errors": 1, "status": {"200": 14449, "502": 1}, "seconds": 2.019930124, "rps": 7153.71280833475, "goodput": 7153.217741704415, "bytesPerSecond": 117198333.83701742, "mean": 78.97902800103806, "p50": 61.455316, "p90": 82.649365, "p95": 89.298843, "p99": 1064.508012, "p999": 1070.457371, "max": 1071.765438, "cpuPct": 246.31430446876215, "rssMiB": 646.23046875, "threads": 170, "fds": 288, "connections": 274, "clients": 1024, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 14449, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 1}, "history": 4096, "peakActiveSample": 738},
+    {"case": "proxy", "run": 2, "n": 15512, "ok": 15512, "errors": 0, "status": {"200": 15512}, "seconds": 1.826626613, "rps": 8492.157012058162, "goodput": 8492.157012058162, "bytesPerSecond": 139135500.48556092, "mean": 72.91703693901496, "p50": 46.106892, "p90": 66.30268, "p95": 72.642203, "p99": 1073.265035, "p999": 1078.453613, "max": 1079.367821, "cpuPct": 252.62006900415648, "rssMiB": 646.48828125, "threads": 170, "fds": 288, "connections": 274, "clients": 1024, "path": "/bytes/16384", "rate": 0, "outcomes": {"FORWARDED": 15512, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 614},
+    {"case": "scheduled", "n": 500, "ok": 500, "errors": 0, "status": {"200": 500}, "seconds": 0.99834497, "rps": 500.82888683257454, "goodput": 500.82888683257454, "bytesPerSecond": 13522.379944479511, "mean": 0.6120100359999999, "p50": 0.334663, "p90": 0.5488, "p95": 0.70931, "p99": 9.831094, "max": 10.727554, "cpuPct": 9.9743012626985, "rssMiB": 646.4921875, "threads": 170, "fds": 288, "connections": 274, "clients": 32, "path": "/json", "rate": 500, "outcomes": {"FORWARDED": 500, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 0},
+    {"case": "scheduled", "n": 2000, "ok": 2000, "errors": 0, "status": {"200": 2000}, "seconds": 0.99991095, "rps": 2000.1781158612175, "goodput": 2000.1781158612175, "bytesPerSecond": 54004.80912825287, "mean": 0.281212072, "p50": 0.275773, "p90": 0.375586, "p95": 0.394545, "p99": 0.489833, "p999": 1.627854, "max": 2.370659, "cpuPct": 30.9642145953553, "rssMiB": 514.15234375, "threads": 170, "fds": 288, "connections": 274, "clients": 32, "path": "/json", "rate": 2000, "outcomes": {"FORWARDED": 2000, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 0},
+    {"case": "scheduled", "n": 5000, "ok": 5000, "errors": 0, "status": {"200": 5000}, "seconds": 1.000033397, "rps": 4999.833020576612, "goodput": 4999.833020576612, "bytesPerSecond": 134995.49155556853, "mean": 0.1952661954, "p50": 0.1712, "p90": 0.270548, "p95": 0.320652, "p99": 0.449129, "p999": 1.046616, "max": 1.667823, "cpuPct": 52.93189945902072, "rssMiB": 514.22265625, "threads": 170, "fds": 288, "connections": 274, "clients": 32, "path": "/json", "rate": 5000, "outcomes": {"FORWARDED": 5000, "INVALID_REQUEST": 0, "TIMEOUT": 0, "INTERRUPTED": 0, "REJECTED": 0, "DROPPED": 0, "INJECTED_ERROR": 0, "BLACKOUT": 0, "PROXY_ERROR": 0, "UPSTREAM_ERROR": 0}, "history": 4096, "peakActiveSample": 1},
+    {"case": "overload", "n": 28120, "ok": 131, "errors": 27989, "status": {"200": 131, "503": 27989}, "seconds": 1.026684636, "rps": 27389.13100867714, "goodput": 127.59516935052295, "bytesPerSecond": 930337.2881095691, "mean": 1.140915256081081, "p50": 0.814305, "p90": 1.744181, "p95": 2.300865, "p99": 3.884316, "p999": 30.683445, "max": 112.5999, "cpuPct": 669.7359174371029, "rssMiB": 169.10546875, "threads": 56, "fds": 52, "connections": 38, "clients": 32, "path": "/json", "rate": 0, "outcomes": {"INVALID_REQUEST": 0, "PROXY_ERROR": 0, "INJECTED_ERROR": 0, "UPSTREAM_ERROR": 0, "FORWARDED": 131, "REJECTED": 27989, "INTERRUPTED": 0, "BLACKOUT": 0, "DROPPED": 0, "TIMEOUT": 0}, "history": 4096, "peakActiveSample": 8}
+  ]
+}

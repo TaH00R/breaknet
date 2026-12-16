@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 365" width="880" height="365">
+<rect width="100%" height="100%" fill="#10151c"/>
+<g font-family="monospace" font-size="12" fill="#cfd8e5">
+<text x="22" y="28" font-size="16">Successful throughput /bytes/16384 (req/s)</text>
+<text x="24" y="53" fill="#65c4ef">Direct</text>
+<text x="249" y="53" fill="#ff696e">Proxy</text>
+<path d="M78 285H865" stroke="#33404e"/>
+<text x="70" y="289" text-anchor="end">0</text>
+<path d="M78 243H865" stroke="#33404e"/>
+<text x="70" y="247" text-anchor="end">9492</text>
+<path d="M78 201H865" stroke="#33404e"/>
+<text x="70" y="205" text-anchor="end">1.898e+04</text>
+<path d="M78 159H865" stroke="#33404e"/>
+<text x="70" y="163" text-anchor="end">2.848e+04</text>
+<path d="M78 117H865" stroke="#33404e"/>
+<text x="70" y="121" text-anchor="end">3.797e+04</text>
+<path d="M78 75H865" stroke="#33404e"/>
+<text x="70" y="79" text-anchor="end">4.746e+04</text>
+<text x="119.0" y="308" text-anchor="middle">1</text>
+<rect x="87.8" y="220.5317700110625" width="30.200000000000003" height="64.46822998893751" fill="#65c4ef"><title>Direct 14569 req/s</title></rect>
+<rect x="119.0" y="265.44803657512836" width="30.200000000000003" height="19.551963424871662" fill="#ff696e"><title>Proxy 4418.6 req/s</title></rect>
+<text x="197.0" y="308" text-anchor="middle">4</text>
+<rect x="165.8" y="159.02152847553407" width="30.200000000000003" height="125.97847152446595" fill="#65c4ef"><title>Direct 28470 req/s</title></rect>
+<rect x="197.0" y="243.60928161546397" width="30.200000000000003" height="41.39071838453603" fill="#ff696e"><title>Proxy 9354 req/s</title></rect>
+<text x="275.0" y="308" text-anchor="middle">8</text>
+<rect x="243.8" y="129.56592928025702" width="30.200000000000003" height="155.43407071974298" fill="#65c4ef"><title>Direct 35127 req/s</title></rect>
+<rect x="275.0" y="232.63702669174114" width="30.200000000000003" height="52.36297330825885" fill="#ff696e"><title>Proxy 11834 req/s</title></rect>
+<text x="353.0" y="308" text-anchor="middle">16</text>
+<rect x="321.8" y="126.58810038076683" width="30.200000000000003" height="158.41189961923317" fill="#65c4ef"><title>Direct 35800 req/s</title></rect>
+<rect x="353.0" y="216.30825045560175" width="30.200000000000003" height="68.69174954439826" fill="#ff696e"><title>Proxy 15524 req/s</title></rect>
+<text x="431.0" y="308" text-anchor="middle">32</text>
+<rect x="399.8" y="90.75745390562113" width="30.200000000000003" height="194.24254609437887" fill="#65c4ef"><title>Direct 43897 req/s</title></rect>
+<rect x="431.0" y="217.58893694608193" width="30.200000000000003" height="67.41106305391807" fill="#ff696e"><title>Proxy 15234 req/s</title></rect>
+<text x="509.0" y="308" text-anchor="middle">64</text>
+<rect x="477.8" y="90.55555555555557" width="30.200000000000003" height="194.44444444444443" fill="#65c4ef"><title>Direct 43943 req/s</title></rect>
+<rect x="509.0" y="197.67744050628988" width="30.200000000000003" height="87.3225594937101" fill="#ff696e"><title>Proxy 19734 req/s</title></rect>
+<text x="587.0" y="308" text-anchor="middle">128</text>
+<rect x="555.8" y="111.22947287778257" width="30.200000000000003" height="173.77052712221743" fill="#65c4ef"><title>Direct 39271 req/s</title></rect>
+<rect x="587.0" y="198.58187341305188" width="30.200000000000003" height="86.4181265869481" fill="#ff696e"><title>Proxy 19530 req/s</title></rect>
+<text x="665.0" y="308" text-anchor="middle">256</text>
+<rect x="633.8" y="151.94015261789687" width="30.200000000000003" height="133.05984738210313" fill="#65c4ef"><title>Direct 30071 req/s</title></rect>
+<rect x="665.0" y="219.71511312416237" width="30.200000000000003" height="65.28488687583763" fill="#ff696e"><title>Proxy 14754 req/s</title></rect>
+<text x="743.0" y="308" text-anchor="middle">512</text>
+<rect x="711.8" y="182.3665726430434" width="30.200000000000003" height="102.6334273569566" fill="#65c4ef"><title>Direct 23194 req/s</title></rect>
+<rect x="743.0" y="224.06876618160305" width="30.200000000000003" height="60.93123381839694" fill="#ff696e"><title>Proxy 13770 req/s</title></rect>
+<text x="821.0" y="308" text-anchor="middle">1024</text>
+<rect x="789.8" y="202.67929721565275" width="30.200000000000003" height="82.32070278434725" fill="#65c4ef"><title>Direct 18604 req/s</title></rect>
+<rect x="821.0" y="250.38517002999117" width="30.200000000000003" height="34.61482997000882" fill="#ff696e"><title>Proxy 7822.7 req/s</title></rect>
+<text x="22" y="342">Concurrency | 909,925 attempts | median per level | HTTP/1.1 closed loop</text></g></svg>

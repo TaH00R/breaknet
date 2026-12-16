@@ -1,0 +1,143 @@
+{
+  "bandwidth": [
+    {"case": "upload", "configuredKiB": 64, "measuredKiB": 60.96138330367893, "chunked": false, "clients": 1, "errorPct": -4.747838588001674, "transfers": [{"seconds": 1.5747674150006787, "bytesPerDirection": 98304, "sha256": "f39e9f45bf8c7f0acf2b3ec3c812290a6d97f47b5606780cdbd728c348e54758", "direction": "upload", "measuredKiB": 60.96138330367893}], "cpuPct": 6.982079838325599, "rssMiB": 99.95703125, "threads": 39, "fds": 17, "connections": 3},
+    {"case": "download", "configuredKiB": 64, "measuredKiB": 63.89849494031407, "chunked": false, "clients": 1, "errorPct": -0.15860165575926066, "transfers": [{"seconds": 1.5023828040029912, "bytesPerDirection": 98304, "sha256": "f39e9f45bf8c7f0acf2b3ec3c812290a6d97f47b5606780cdbd728c348e54758", "direction": "download", "measuredKiB": 63.89849494031407}], "cpuPct": 1.3308257904893332, "rssMiB": 100.125, "threads": 40, "fds": 17, "connections": 3},
+    {"case": "upload", "configuredKiB": 128, "measuredKiB": 127.49095310246422, "chunked": false, "clients": 1, "errorPct": -0.3976928886998299, "transfers": [{"seconds": 1.5059892120007135, "bytesPerDirection": 196608, "sha256": "11e854215bcfa5e4643afc5f40018131e35c127dd2baed9685f76431d1a9ea7b", "direction": "upload", "measuredKiB": 127.49095310246422}], "cpuPct": 1.9915393592750636, "rssMiB": 100.203125, "threads": 40, "fds": 17, "connections": 3},
+    {"case": "download", "configuredKiB": 128, "measuredKiB": 127.78564290648501, "chunked": false, "clients": 1, "errorPct": -0.1674664793085867, "transfers": [{"seconds": 1.5025162109996018, "bytesPerDirection": 196608, "sha256": "11e854215bcfa5e4643afc5f40018131e35c127dd2baed9685f76431d1a9ea7b", "direction": "download", "measuredKiB": 127.78564290648501}], "cpuPct": 0.6653113816975825, "rssMiB": 100.265625, "threads": 40, "fds": 18, "connections": 3},
+    {"case": "upload", "configuredKiB": 256, "measuredKiB": 255.24166883381187, "chunked": false, "clients": 1, "errorPct": -0.2962231117922376, "transfers": [{"seconds": 1.5044565480020538, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "upload", "measuredKiB": 255.24166883381187}], "cpuPct": 2.658150478846462, "rssMiB": 100.46484375, "threads": 40, "fds": 17, "connections": 3},
+    {"case": "download", "configuredKiB": 256, "measuredKiB": 255.605144920789, "chunked": false, "clients": 1, "errorPct": -0.15424026531679624, "transfers": [{"seconds": 1.502317178001249, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "download", "measuredKiB": 255.605144920789}], "cpuPct": 2.661708567256073, "rssMiB": 100.61328125, "threads": 40, "fds": 17, "connections": 3},
+    {"case": "upload", "configuredKiB": 512, "measuredKiB": 509.61617724001144, "chunked": false, "clients": 1, "errorPct": -0.4655903828102659, "transfers": [{"seconds": 1.5070165240031201, "bytesPerDirection": 786432, "sha256": "222428124c1fa78d62a874b1ada312b25e22ca1135f3e3ebe4a73f0490977695", "direction": "upload", "measuredKiB": 509.61617724001144}], "cpuPct": 2.653440507545943, "rssMiB": 100.875, "threads": 40, "fds": 17, "connections": 3},
+    {"case": "download", "configuredKiB": 512, "measuredKiB": 510.44331429588374, "chunked": false, "clients": 1, "errorPct": -0.30404017658520743, "transfers": [{"seconds": 1.5045745110001008, "bytesPerDirection": 786432, "sha256": "222428124c1fa78d62a874b1ada312b25e22ca1135f3e3ebe4a73f0490977695", "direction": "download", "measuredKiB": 510.44331429588374}], "cpuPct": 4.650140606369777, "rssMiB": 101.171875, "threads": 40, "fds": 17, "connections": 3},
+    {"case": "upload", "configuredKiB": 1024, "measuredKiB": 1021.4106436667089, "chunked": false, "clients": 1, "errorPct": -0.2528668294229597, "transfers": [{"seconds": 1.5038026180009183, "bytesPerDirection": 1572864, "sha256": "4ef208d95d55b7431e25910c9d38496994c931af47f4e448fb894611eb1c69ae", "direction": "upload", "measuredKiB": 1021.4106436667089}], "cpuPct": 4.65374241732092, "rssMiB": 103.44140625, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "download", "configuredKiB": 1024, "measuredKiB": 1021.9781694879077, "chunked": false, "clients": 1, "errorPct": -0.19744438594651026, "transfers": [{"seconds": 1.502967525000713, "bytesPerDirection": 1572864, "sha256": "4ef208d95d55b7431e25910c9d38496994c931af47f4e448fb894611eb1c69ae", "direction": "download", "measuredKiB": 1021.9781694879077}], "cpuPct": 6.647073354419139, "rssMiB": 103.85546875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "upload", "configuredKiB": 4096, "measuredKiB": 4073.430447116679, "chunked": false, "clients": 1, "errorPct": -0.5510144746904588, "transfers": [{"seconds": 1.5083110119994672, "bytesPerDirection": 6291456, "sha256": "c126bea7f5169cf05030eb29025a1f351e177d6f1efdd4e56919ab1c170f965f", "direction": "upload", "measuredKiB": 4073.430447116679}], "cpuPct": 9.278564595451314, "rssMiB": 108.1015625, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "download", "configuredKiB": 4096, "measuredKiB": 4087.2643743184585, "chunked": false, "clients": 1, "errorPct": -0.21327211136575874, "transfers": [{"seconds": 1.5032059190016298, "bytesPerDirection": 6291456, "sha256": "c126bea7f5169cf05030eb29025a1f351e177d6f1efdd4e56919ab1c170f965f", "direction": "download", "measuredKiB": 4087.2643743184585}], "cpuPct": 8.628902487777871, "rssMiB": 110.8515625, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "upload", "configuredKiB": 16384, "measuredKiB": 16065.048552985849, "chunked": false, "clients": 1, "errorPct": -1.9467251404672314, "transfers": [{"seconds": 1.5297806240014324, "bytesPerDirection": 25165824, "sha256": "cd02b02a6b19e0c10dcc9203daae0f981d53e02570c457af704eedd8b6abbdcb", "direction": "upload", "measuredKiB": 16065.048552985849}], "cpuPct": 28.10277085529449, "rssMiB": 114.55859375, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "download", "configuredKiB": 16384, "measuredKiB": 16310.979756098737, "chunked": false, "clients": 1, "errorPct": -0.44568019959266847, "transfers": [{"seconds": 1.5067151310031477, "bytesPerDirection": 25165824, "sha256": "cd02b02a6b19e0c10dcc9203daae0f981d53e02570c457af704eedd8b6abbdcb", "direction": "download", "measuredKiB": 16310.979756098737}], "cpuPct": 28.9711863385545, "rssMiB": 115.11328125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "upload", "configuredKiB": 256, "measuredKiB": 255.41126953159562, "chunked": true, "clients": 1, "errorPct": -0.2299728392204603, "transfers": [{"seconds": 1.5034575440004119, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "upload", "measuredKiB": 255.41126953159562}], "cpuPct": 1.3298478747524811, "rssMiB": 115.203125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "download", "configuredKiB": 256, "measuredKiB": 255.33963315080496, "chunked": true, "clients": 1, "errorPct": -0.25795580046681366, "transfers": [{"seconds": 1.5038793439998699, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "download", "measuredKiB": 255.33963315080496}], "cpuPct": 1.3293049385246798, "rssMiB": 115.2578125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "both", "configuredKiB": 512, "measuredKiB": 255.81522142521283, "chunked": false, "clients": 1, "errorPct": null, "transfers": [{"seconds": 3.0021669380003004, "bytesPerDirection": 786432, "sha256": "222428124c1fa78d62a874b1ada312b25e22ca1135f3e3ebe4a73f0490977695", "direction": "both", "measuredKiB": 255.81522142521283}], "cpuPct": 1.3319936318987797, "rssMiB": 115.29296875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "download", "configuredKiB": 256, "measuredKiB": 255.5816772945093, "chunked": false, "clients": 3, "errorPct": -0.1634073068323083, "transfers": [{"seconds": 1.502622459000122, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "download", "measuredKiB": 255.55321478125785}, {"seconds": 1.502476535999449, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "download", "measuredKiB": 255.57803453121002}, {"seconds": 1.5022664119969704, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "download", "measuredKiB": 255.61378257105997}], "cpuPct": 3.9912372519141694, "rssMiB": 115.5546875, "threads": 43, "fds": 19, "connections": 5},
+    {"case": "upload", "configuredKiB": 256, "measuredKiB": 255.4359813696446, "chunked": false, "clients": 3, "errorPct": -0.22031977748258047, "transfers": [{"seconds": 1.5035906929988414, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "upload", "measuredKiB": 255.38865183724297}, {"seconds": 1.503200155999366, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "upload", "measuredKiB": 255.45500276023253}, {"seconds": 1.5031455110001843, "bytesPerDirection": 393216, "sha256": "c403526fc3d40eeedcad1239be986bf6be65fb10413f08898bbebe5f1a45c8b3", "direction": "upload", "measuredKiB": 255.46428951145828}], "cpuPct": 1.9947018949037125, "rssMiB": 115.8046875, "threads": 44, "fds": 19, "connections": 5},
+    {"case": "download", "configuredKiB": 0, "measuredKiB": 312765.8559097574, "chunked": false, "clients": 1, "errorPct": null, "transfers": [{"seconds": 0.0049110220024886075, "bytesPerDirection": 1572864, "sha256": "4ef208d95d55b7431e25910c9d38496994c931af47f4e448fb894611eb1c69ae", "direction": "download", "measuredKiB": 312765.8559097574}], "cpuPct": 168.1534232553789, "rssMiB": 115.8515625, "threads": 44, "fds": 19, "connections": 5},
+    {"case": "simultaneous", "configuredKiB": 512, "measuredKiB": 511.03382800171823, "chunked": false, "clients": 2, "errorPct": -0.18870546841440738, "transfers": [{"seconds": 1.503399810000701, "bytesPerDirection": 786432, "sha256": "222428124c1fa78d62a874b1ada312b25e22ca1135f3e3ebe4a73f0490977695", "direction": "upload", "measuredKiB": 510.8421558199092}, {"seconds": 1.5022724800001015, "bytesPerDirection": 786432, "sha256": "222428124c1fa78d62a874b1ada312b25e22ca1135f3e3ebe4a73f0490977695", "direction": "download", "measuredKiB": 511.22550018352734}], "cpuPct": 3.3247093277026027, "rssMiB": 115.9296875, "threads": 44, "fds": 19, "connections": 5},
+    {"case": "cancel", "releaseMs": 163.62622100132285, "active": 0, "outcome": "PROXY_ERROR"}
+  ],
+  "corruption": [
+    {"case": "gated", "path": "/gate", "beforeRelease": 8192, "total": 1048576},
+    {"case": "clean", "path": "/json", "n": 300, "probability": 0, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [27], "meanMs": 1.2347785133655027, "rssMiB": 107.63671875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "BIT_FLIP", "path": "/json", "n": 300, "probability": 0.5, "modified": 146, "observed": 0.4866666666666667, "flagged": 146, "invalid": 146, "badLength": 0, "lengths": [27], "meanMs": 1.1376064767076361, "rssMiB": 137.02734375, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "TRUNCATE", "path": "/json", "n": 300, "probability": 0.5, "modified": 167, "observed": 0.5566666666666666, "flagged": 167, "invalid": 167, "badLength": 0, "lengths": [13, 27], "meanMs": 0.633045556860452, "rssMiB": 137.8046875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "INVALID_JSON", "path": "/json", "n": 300, "probability": 0.5, "modified": 136, "observed": 0.4533333333333333, "flagged": 136, "invalid": 136, "badLength": 0, "lengths": [10, 27], "meanMs": 0.6862997400579237, "rssMiB": 139.0703125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "EMPTY", "path": "/json", "n": 300, "probability": 0.5, "modified": 167, "observed": 0.5566666666666666, "flagged": 167, "invalid": 167, "badLength": 0, "lengths": [0, 27], "meanMs": 0.5990456732858244, "rssMiB": 142.00390625, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "RANDOM", "path": "/json", "n": 300, "probability": 0.5, "modified": 143, "observed": 0.4766666666666667, "flagged": 143, "invalid": 143, "badLength": 0, "lengths": [0, 10, 13, 27], "meanMs": 0.5106347065642088, "rssMiB": 143.7578125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "clean", "path": "/gzip", "n": 3, "probability": 0, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [47], "meanMs": 0.6667763324609647, "rssMiB": 143.7578125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "BIT_FLIP", "path": "/gzip", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 3, "badLength": 0, "lengths": [47], "meanMs": 1.0926856654502142, "rssMiB": 143.7578125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "TRUNCATE", "path": "/gzip", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 3, "badLength": 0, "lengths": [23], "meanMs": 0.8732356667072357, "rssMiB": 143.796875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "INVALID_JSON", "path": "/gzip", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 3, "badLength": 0, "lengths": [10], "meanMs": 1.2324546672365007, "rssMiB": 144.61328125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "EMPTY", "path": "/gzip", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 3, "badLength": 0, "lengths": [0], "meanMs": 0.6661756657801258, "rssMiB": 144.62109375, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "RANDOM", "path": "/gzip", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 3, "badLength": 0, "lengths": [0, 23, 47], "meanMs": 0.723248998838244, "rssMiB": 144.68359375, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "clean", "path": "/stream/1024", "n": 3, "probability": 0, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [1024], "meanMs": 1.5696443333581556, "rssMiB": 144.73828125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "BIT_FLIP", "path": "/stream/1024", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [1024], "meanMs": 1.1651340015911653, "rssMiB": 144.796875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "TRUNCATE", "path": "/stream/1024", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [0], "meanMs": 0.6311936655644482, "rssMiB": 144.8046875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "INVALID_JSON", "path": "/stream/1024", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [10], "meanMs": 0.5499286659566375, "rssMiB": 144.81640625, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "EMPTY", "path": "/stream/1024", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [0], "meanMs": 0.5022000004828442, "rssMiB": 144.828125, "threads": 42, "fds": 17, "connections": 2},
+    {"case": "RANDOM", "path": "/stream/1024", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [10, 1024], "meanMs": 1.4674493334799383, "rssMiB": 144.86328125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "clean", "path": "/empty", "n": 3, "probability": 0, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [0], "meanMs": 1.722246001008898, "rssMiB": 144.93359375, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "BIT_FLIP", "path": "/empty", "n": 3, "probability": 1, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [0], "meanMs": 0.5162579994551683, "rssMiB": 144.94921875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "TRUNCATE", "path": "/empty", "n": 3, "probability": 1, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [0], "meanMs": 0.7147910012766564, "rssMiB": 144.96875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "INVALID_JSON", "path": "/empty", "n": 3, "probability": 1, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [0], "meanMs": 0.9311410006678974, "rssMiB": 145.0078125, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "EMPTY", "path": "/empty", "n": 3, "probability": 1, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [0], "meanMs": 0.738297665520804, "rssMiB": 145.046875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "RANDOM", "path": "/empty", "n": 3, "probability": 1, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [0], "meanMs": 0.6241329998980897, "rssMiB": 145.0546875, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "clean", "path": "/bytes/1048576", "n": 3, "probability": 0, "modified": 0, "observed": 0.0, "flagged": 0, "invalid": 0, "badLength": 0, "lengths": [1048576], "meanMs": 2.014275665715104, "rssMiB": 145.06640625, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "BIT_FLIP", "path": "/bytes/1048576", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [1048576], "meanMs": 2.063850001529014, "rssMiB": 145.0859375, "threads": 42, "fds": 17, "connections": 3},
+    {"case": "TRUNCATE", "path": "/bytes/1048576", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [524288], "meanMs": 1.8025680001301225, "rssMiB": 145.12109375, "threads": 42, "fds": 16, "connections": 2},
+    {"case": "INVALID_JSON", "path": "/bytes/1048576", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [10], "meanMs": 0.9572876660968177, "rssMiB": 145.13671875, "threads": 42, "fds": 16, "connections": 2},
+    {"case": "EMPTY", "path": "/bytes/1048576", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [0], "meanMs": 1.0563606665527914, "rssMiB": 145.16015625, "threads": 42, "fds": 16, "connections": 2},
+    {"case": "RANDOM", "path": "/bytes/1048576", "n": 3, "probability": 1, "modified": 3, "observed": 1.0, "flagged": 3, "invalid": 0, "badLength": 0, "lengths": [10, 1048576], "meanMs": 2.274817667057505, "rssMiB": 145.19140625, "threads": 42, "fds": 17, "connections": 3}
+  ],
+  "environment": {
+    "timestamp": "2026-12-16T19:44:20.813959+00:00",
+    "revision": "cfc3d7ee588af83be99899d88bb20af59daf87bd",
+    "dirty": true,
+    "changedFiles": 6,
+    "jarSha256": "e1a788f8e5a3e45db6425db272408b1f66621e6de50a757d9f01143fa1db95a6",
+    "version": "0.1.0-SNAPSHOT",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "physical": 8,
+    "logical": 12,
+    "ramBytes": 16448667648,
+    "os": "Linux",
+    "kernel": "7.3.8-1-cachyos",
+    "architecture": "x86_64",
+    "governor": "powersave",
+    "frequencyMHz": {
+      "current": 2226.5865833333332,
+      "min": 400.0,
+      "max": 4200.0
+    },
+    "ports": "32768\t60999",
+    "limits": {
+      "RLIMIT_NOFILE": [
+        1048576,
+        1048576
+      ],
+      "RLIMIT_NPROC": [
+        62629,
+        62629
+      ]
+    },
+    "java": [
+      "java.vendor = Arch Linux",
+      "java.version = 21.0.13.1"
+    ],
+    "jvm": [
+      "-Xms32m",
+      "-Xmx384m",
+      "-Djava.net.preferIPv4Stack=true"
+    ],
+    "upstreamExtra": [
+      "-Dsun.net.httpserver.nodelay=true"
+    ],
+    "maven": "Apache Maven 3.10.2",
+    "python": "3.12.16",
+    "psutil": "7.2.2",
+    "uv": "uv 0.13.15 (4beab0863 2026-12-12 x86_64-unknown-linux-gnu)",
+    "options": {
+      "nodelay": null,
+      "profile": "standard",
+      "suite": [
+        "bandwidth",
+        "corruption"
+      ],
+      "warmup": 1,
+      "duration": 2,
+      "repetitions": 3,
+      "concurrency": [
+        1,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "count": 10000,
+      "seed": 42,
+      "upstream_port": 0,
+      "proxy_port": 0,
+      "management_port": 0
+    }
+  },
+  "summary": {
+    "bandwidth": {
+      "rows": 22
+    },
+    "corruption": {
+      "rows": 31
+    }
+  }
+}
